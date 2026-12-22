@@ -82,12 +82,15 @@
   --ink: #12332c;
   --deep: #12332c;
   --paper: #f7f5ef;
-  --ch-professional: #1e40af;
+  /* Division accents: primary is the text-safe shade, 2 is the vivid partner tone */
+  --ch-professional: #8f6410;
   --ch-professional-2: #bf8a1e;
-  --ch-manpower: #b3261e;
-  --ch-manpower-2: #1e3a8a;
-  --ch-hospitality: #0d6f86;
-  --ch-hospitality-2: #1e3a8a;
+  --ch-manpower: #b8502c;
+  --ch-manpower-2: #d97557;
+  --ch-hospitality: #0b7a8c;
+  --ch-hospitality-2: #17a1b3;
+  /* Parent emblem globe stroke (adapts to theme) */
+  --logo-globe: #0f6b52;
   --sidebar: #0e2a24;
   --sidebar-foreground: #e7f1ec;
   --sidebar-primary: #0f6b52;
@@ -125,12 +128,13 @@ html.dark .site-theme {
   --ink: #e9f2ed;
   --deep: #12332c;
   --paper: #0d1b16;
-  --ch-professional: #86adff;
-  --ch-professional-2: #e3b45a;
-  --ch-manpower: #ff9084;
-  --ch-manpower-2: #92a9ff;
+  --ch-professional: #e3b45a;
+  --ch-professional-2: #f0c87e;
+  --ch-manpower: #ff9a7c;
+  --ch-manpower-2: #ffc0ab;
   --ch-hospitality: #6bd6e8;
-  --ch-hospitality-2: #92a9ff;
+  --ch-hospitality-2: #9fe7f1;
+  --logo-globe: #58c79e;
 }
 
 @layer base {

@@ -9,9 +9,9 @@ import { chapterLogo, type ChapterAccent } from "@/lib/chapters";
 /**
  * The CMS stores the accent as one of three keys (kept for compatibility);
  * on the portal each key maps to its division's own brand colors:
- *   brass      → Professional  (blue + gold)
- *   steel      → Manpower      (red + blue)
- *   terracotta → Hospitality   (aqua + blue)
+ *   brass      → Professional  (gold; deep text shade + vivid bar)
+ *   steel      → Manpower      (terracotta)
+ *   terracotta → Hospitality   (teal)
  */
 export const ACCENT_STYLES: Record<
   ChapterAccent,
@@ -20,18 +20,18 @@ export const ACCENT_STYLES: Record<
   brass: {
     text: "text-ch-professional",
     bar: "bg-[linear-gradient(90deg,var(--ch-professional),var(--ch-professional-2))]",
-    dot: "bg-ch-professional",
+    dot: "bg-ch-professional-2",
     soft: "bg-ch-professional/10",
   },
   steel: {
     text: "text-ch-manpower",
-    bar: "bg-[linear-gradient(90deg,var(--ch-manpower-2),var(--ch-manpower))]",
+    bar: "bg-[linear-gradient(90deg,var(--ch-manpower),var(--ch-manpower-2))]",
     dot: "bg-ch-manpower",
     soft: "bg-ch-manpower/10",
   },
   terracotta: {
     text: "text-ch-hospitality",
-    bar: "bg-[linear-gradient(90deg,var(--ch-hospitality-2),var(--ch-hospitality))]",
+    bar: "bg-[linear-gradient(90deg,var(--ch-hospitality),var(--ch-hospitality-2))]",
     dot: "bg-ch-hospitality",
     soft: "bg-ch-hospitality/10",
   },
@@ -70,7 +70,7 @@ export function ChapterCard({
               width={logo.width}
               height={logo.height}
               loading="eager"
-              className="h-7 w-auto object-contain"
+              className="h-8 w-auto object-contain"
             />
           </span>
           <ArrowUpRight

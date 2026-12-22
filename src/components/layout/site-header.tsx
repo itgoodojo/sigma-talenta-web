@@ -213,7 +213,7 @@ export function SiteHeader() {
                 <DropdownMenuContent
                   align="center"
                   sideOffset={12}
-                  className="w-[22rem] rounded-2xl border border-border/80 bg-popover/95 p-2 shadow-[0_24px_60px_-24px_rgba(18,51,44,0.45)] backdrop-blur-xl"
+                  className="w-[23.5rem] rounded-2xl border border-border/80 bg-popover/95 p-2 shadow-[0_24px_60px_-24px_rgba(18,51,44,0.45)] backdrop-blur-xl"
                 >
                   <div className="px-2.5 pb-1.5 pt-1.5">
                     <span className="font-mono text-[0.65rem] font-medium uppercase tracking-[0.18em] text-muted-foreground">
@@ -232,14 +232,14 @@ export function SiteHeader() {
                           href={localePath(locale, `/${slug}`)}
                           className="flex items-center gap-3 rounded-xl px-2.5 py-2.5"
                         >
-                          <span className="flex h-11 w-[4.7rem] shrink-0 items-center justify-center rounded-lg border border-border bg-white px-2">
+                          <span className="flex h-11 w-auto shrink-0 items-center justify-center rounded-lg border border-border bg-white px-2">
                             <Image
                               src={logo.src}
                               alt={logo.alt}
                               width={logo.width}
                               height={logo.height}
                               loading="eager"
-                              className="h-6 w-auto object-contain"
+                              className="h-7 w-auto object-contain"
                             />
                           </span>
                           <span className="min-w-0 flex-1">
@@ -365,13 +365,13 @@ export function SiteHeader() {
                         onClick={() => setOpen(false)}
                         className="flex items-center gap-3 rounded-2xl px-4 py-2.5 transition-colors hover:bg-muted/60"
                       >
-                        <span className="flex h-11 w-[4.7rem] shrink-0 items-center justify-center rounded-lg border border-border bg-white px-2">
+                        <span className="flex h-11 w-auto shrink-0 items-center justify-center rounded-lg border border-border bg-white px-2">
                           <Image
                             src={logo.src}
                             alt={logo.alt}
                             width={logo.width}
                             height={logo.height}
-                            className="h-6 w-auto object-contain"
+                            className="h-7 w-auto object-contain"
                           />
                         </span>
                         <span className="min-w-0 flex-1">

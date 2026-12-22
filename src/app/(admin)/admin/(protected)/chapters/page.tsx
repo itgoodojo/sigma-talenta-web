@@ -22,9 +22,9 @@ export const metadata: Metadata = {
 };
 
 const ACCENT_LABELS: Record<string, string> = {
-  brass: "Professional (blue & gold)",
-  steel: "Manpower (red & blue)",
-  terracotta: "Hospitality (aqua & blue)",
+  brass: "Professional (gold)",
+  steel: "Manpower (terracotta)",
+  terracotta: "Hospitality (teal)",
 };
 
 export default async function AdminChaptersPage({

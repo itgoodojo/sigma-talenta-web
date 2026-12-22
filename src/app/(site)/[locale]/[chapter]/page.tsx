@@ -163,14 +163,14 @@ export default async function ChapterPage({
             </span>
           </nav>
 
-          <span className="mx-auto mt-8 flex h-14 w-32 items-center justify-center rounded-xl border border-border bg-white px-3">
+          <span className="mx-auto mt-8 flex h-16 w-44 items-center justify-center rounded-xl border border-border bg-white px-3">
             <Image
               src={logo.src}
               alt={logo.alt}
               width={logo.width}
               height={logo.height}
               loading="eager"
-              className="h-8 w-auto object-contain"
+              className="h-9 w-auto object-contain"
             />
           </span>
 

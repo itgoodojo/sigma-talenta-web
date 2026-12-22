@@ -193,13 +193,13 @@ export interface ChapterLogo {
 /** Brand lockups per division (from public/brand/). */
 export const CHAPTER_LOGOS: Record<ChapterSlug, ChapterLogo> = {
   professional: {
-    src: "/brand/professional.webp",
-    alt: "Sigma Talenta Professional",
-    width: 520,
-    height: 128,
+    src: "/brand/professional.svg",
+    alt: "Sigma Talenta Professional Services",
+    width: 500,
+    height: 120,
   },
   manpower: {
-    src: "/brand/manpower.png",
+    src: "/brand/manpower.svg",
     alt: "Sigma Talenta Manpower Services",
     width: 500,
     height: 120,

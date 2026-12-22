@@ -16,7 +16,7 @@ COPY . .
 # An unpassed build-arg becomes "" (not undefined), which would inline an empty
 # base URL and break fetch() at runtime — so default them and verify below.
 ARG NEXT_PUBLIC_API_URL=https://api.sigma-talenta.com
-ARG NEXT_PUBLIC_SITE_URL=https://sigma-talenta.com
+ARG NEXT_PUBLIC_SITE_URL=https://test.sigma-talenta.com
 ENV NEXT_PUBLIC_API_URL=$NEXT_PUBLIC_API_URL
 ENV NEXT_PUBLIC_SITE_URL=$NEXT_PUBLIC_SITE_URL
 ENV NEXT_TELEMETRY_DISABLED=1
