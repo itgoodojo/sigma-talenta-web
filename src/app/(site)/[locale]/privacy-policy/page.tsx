@@ -38,13 +38,13 @@ export default async function PrivacyPolicyPage({
       <section className="relative overflow-hidden border-b border-border bg-paper">
         <div aria-hidden className="hero-grid-light pointer-events-none absolute inset-0" />
         <Container className="relative py-12 sm:py-16">
-          <p className="font-mono text-[0.7rem] font-medium uppercase tracking-[0.22em] text-brass-deep">
+          <p className="font-mono text-[0.7rem] font-medium uppercase tracking-[0.22em] text-brand-deep">
             {dict.legal.eyebrow}
           </p>
-          <h1 className="mt-4 max-w-3xl font-heading text-4xl font-semibold leading-[1.05] tracking-[-0.02em] text-navy sm:text-5xl">
+          <h1 className="mt-4 max-w-3xl font-heading text-4xl font-semibold leading-[1.05] tracking-[-0.02em] text-ink sm:text-5xl">
             {doc.title}
           </h1>
-          <p className="mt-4 font-mono text-xs text-foreground/60">
+          <p className="mt-4 font-mono text-xs text-foreground/75">
             {doc.updatedLabel}: {doc.updated}
           </p>
         </Container>
@@ -58,8 +58,8 @@ export default async function PrivacyPolicyPage({
             <div className="mt-10 space-y-9">
               {doc.sections.map((section, index) => (
                 <section key={section.heading} className="border-t border-border pt-6">
-                  <h2 className="font-heading text-xl font-semibold tracking-[-0.01em] text-navy">
-                    <span className="mr-3 font-mono text-xs font-medium text-brass-deep">
+                  <h2 className="font-heading text-xl font-semibold tracking-[-0.01em] text-ink">
+                    <span className="mr-3 font-mono text-xs font-medium text-brand-deep">
                       {String(index + 1).padStart(2, "0")}
                     </span>
                     {section.heading}

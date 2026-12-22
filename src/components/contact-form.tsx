@@ -39,8 +39,8 @@ function ContactFormInner({
   if (state.ok) {
     return (
       <div role="status" className="rounded-2xl border border-border bg-card p-6 sm:p-8">
-        <CheckCircle2 aria-hidden className="size-6 text-brass-deep" />
-        <h2 className="mt-4 font-heading text-xl font-semibold text-navy">
+        <CheckCircle2 aria-hidden className="size-6 text-brand-deep" />
+        <h2 className="mt-4 font-heading text-xl font-semibold text-ink">
           {t.successTitle}
         </h2>
         <p className="mt-2 text-sm leading-relaxed text-foreground/70">
@@ -48,7 +48,7 @@ function ContactFormInner({
         </p>
         <Button
           type="button"
-          variant="brass-outline"
+          variant="brand-outline"
           size="cta"
           className="mt-6"
           onClick={onReset}
@@ -64,10 +64,10 @@ function ContactFormInner({
       action={action}
       className="rounded-2xl border border-border bg-card p-6 sm:p-8"
     >
-      <h2 className="font-heading text-xl font-semibold tracking-[-0.01em] text-navy">
+      <h2 className="font-heading text-xl font-semibold tracking-[-0.01em] text-ink">
         {t.title}
       </h2>
-      <p className="mt-1.5 text-sm text-foreground/65">{t.lead}</p>
+      <p className="mt-1.5 text-sm text-foreground/75">{t.lead}</p>
 
       {errorMessage ? (
         <p
@@ -96,7 +96,7 @@ function ContactFormInner({
       <div className="mt-6 grid gap-5 sm:grid-cols-2">
         <div>
           <label htmlFor="contact-name" className={labelClass}>
-            {t.name} <span className="text-brass-deep">*</span>
+            {t.name} <span className="text-brand-deep">*</span>
           </label>
           <input
             id="contact-name"
@@ -112,7 +112,7 @@ function ContactFormInner({
 
         <div>
           <label htmlFor="contact-email" className={labelClass}>
-            {t.email} <span className="text-brass-deep">*</span>
+            {t.email} <span className="text-brand-deep">*</span>
           </label>
           <input
             id="contact-email"
@@ -127,7 +127,7 @@ function ContactFormInner({
 
         <div>
           <label htmlFor="contact-whatsapp" className={labelClass}>
-            {t.whatsapp} <span className="text-brass-deep">*</span>
+            {t.whatsapp} <span className="text-brand-deep">*</span>
           </label>
           <input
             id="contact-whatsapp"
@@ -141,7 +141,7 @@ function ContactFormInner({
             aria-describedby="contact-whatsapp-hint"
             className={`${fieldClass} mt-1.5 h-10`}
           />
-          <p id="contact-whatsapp-hint" className="mt-1.5 text-xs text-foreground/60">
+          <p id="contact-whatsapp-hint" className="mt-1.5 text-xs text-foreground/75">
             {t.whatsappHint}
           </p>
         </div>
@@ -180,7 +180,7 @@ function ContactFormInner({
 
         <div className="sm:col-span-2">
           <label htmlFor="contact-message" className={labelClass}>
-            {t.message} <span className="text-brass-deep">*</span>
+            {t.message} <span className="text-brand-deep">*</span>
           </label>
           <textarea
             id="contact-message"
@@ -192,13 +192,13 @@ function ContactFormInner({
             aria-describedby="contact-message-hint"
             className={`${fieldClass} mt-1.5 py-2.5`}
           />
-          <p id="contact-message-hint" className="mt-1.5 text-xs text-foreground/60">
+          <p id="contact-message-hint" className="mt-1.5 text-xs text-foreground/75">
             {t.messageHint}
           </p>
         </div>
       </div>
 
-      <Button type="submit" variant="brass" size="cta" disabled={pending} className="mt-7">
+      <Button type="submit" variant="brand" size="cta" disabled={pending} className="mt-7">
         {pending ? t.submitting : t.submit}
         <Send aria-hidden />
       </Button>

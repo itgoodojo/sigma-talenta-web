@@ -45,10 +45,10 @@ export default async function AboutPage({
       <section className="relative overflow-hidden border-b border-border bg-paper">
         <div aria-hidden className="hero-grid-light pointer-events-none absolute inset-0" />
         <Container className="relative py-12 sm:py-16">
-          <p className="font-mono text-[0.7rem] font-medium uppercase tracking-[0.22em] text-brass-deep">
+          <p className="font-mono text-[0.7rem] font-medium uppercase tracking-[0.22em] text-brand-deep">
             {eyebrow}
           </p>
-          <h1 className="mt-4 max-w-3xl font-heading text-4xl font-semibold leading-[1.05] tracking-[-0.02em] text-navy sm:text-5xl">
+          <h1 className="mt-4 max-w-3xl font-heading text-4xl font-semibold leading-[1.05] tracking-[-0.02em] text-ink sm:text-5xl">
             {title}
           </h1>
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-foreground/70 sm:text-lg">
@@ -61,10 +61,10 @@ export default async function AboutPage({
       <section>
         <Container className="grid gap-6 py-14 sm:py-16 lg:grid-cols-[0.85fr_1.15fr] lg:gap-12">
           <div className="min-w-0">
-            <p className="font-mono text-[0.7rem] font-medium uppercase tracking-[0.22em] text-brass-deep">
+            <p className="font-mono text-[0.7rem] font-medium uppercase tracking-[0.22em] text-brand-deep">
               {story.eyebrow}
             </p>
-            <h2 className="mt-3 font-heading text-2xl font-semibold tracking-[-0.01em] text-navy sm:text-3xl">
+            <h2 className="mt-3 font-heading text-2xl font-semibold tracking-[-0.01em] text-ink sm:text-3xl">
               {story.title}
             </h2>
           </div>
@@ -82,20 +82,20 @@ export default async function AboutPage({
       <section className="border-y border-border bg-paper">
         <Container className="py-14 sm:py-16">
           <div className="max-w-2xl">
-            <p className="font-mono text-[0.7rem] font-medium uppercase tracking-[0.22em] text-brass-deep">
+            <p className="font-mono text-[0.7rem] font-medium uppercase tracking-[0.22em] text-brand-deep">
               {values.eyebrow}
             </p>
-            <h2 className="mt-3 font-heading text-2xl font-semibold tracking-[-0.01em] text-navy sm:text-3xl">
+            <h2 className="mt-3 font-heading text-2xl font-semibold tracking-[-0.01em] text-ink sm:text-3xl">
               {values.title}
             </h2>
           </div>
           <ol className="mt-8 grid gap-x-10 gap-y-8 sm:grid-cols-2">
             {values.points.map((point, index) => (
               <li key={point.title} className="border-t border-border pt-5">
-                <span className="font-mono text-xs font-medium text-brass-deep">
+                <span className="font-mono text-xs font-medium text-brand-deep">
                   {String(index + 1).padStart(2, "0")}
                 </span>
-                <h3 className="mt-2 font-heading text-lg font-semibold tracking-[-0.01em] text-navy">
+                <h3 className="mt-2 font-heading text-lg font-semibold tracking-[-0.01em] text-ink">
                   {point.title}
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-foreground/70">{point.text}</p>
@@ -109,10 +109,10 @@ export default async function AboutPage({
       <section>
         <Container className="py-14 sm:py-16">
           <div className="max-w-2xl">
-            <p className="font-mono text-[0.7rem] font-medium uppercase tracking-[0.22em] text-brass-deep">
+            <p className="font-mono text-[0.7rem] font-medium uppercase tracking-[0.22em] text-brand-deep">
               {team.eyebrow}
             </p>
-            <h2 className="mt-3 font-heading text-2xl font-semibold tracking-[-0.01em] text-navy sm:text-3xl">
+            <h2 className="mt-3 font-heading text-2xl font-semibold tracking-[-0.01em] text-ink sm:text-3xl">
               {team.title}
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-foreground/70">{team.lead}</p>
@@ -131,10 +131,10 @@ export default async function AboutPage({
                     className="aspect-[4/5] w-full object-cover"
                   />
                 </div>
-                <h3 className="mt-4 font-heading text-lg font-semibold leading-snug tracking-[-0.01em] text-navy">
+                <h3 className="mt-4 font-heading text-lg font-semibold leading-snug tracking-[-0.01em] text-ink">
                   {member.name}
                 </h3>
-                <p className="mt-1 text-sm text-foreground/65">{member.role[locale]}</p>
+                <p className="mt-1 text-sm text-foreground/75">{member.role[locale]}</p>
               </li>
             ))}
           </ul>
@@ -142,7 +142,7 @@ export default async function AboutPage({
       </section>
 
       {/* Closing CTA */}
-      <section className="relative overflow-hidden bg-navy text-white">
+      <section className="relative overflow-hidden bg-ink text-white">
         <div aria-hidden className="hero-grid pointer-events-none absolute inset-0 opacity-70" />
         <Container className="relative flex flex-col gap-6 py-14 sm:py-16 lg:flex-row lg:items-center lg:justify-between">
           <div className="max-w-xl">
@@ -152,13 +152,13 @@ export default async function AboutPage({
             <p className="mt-3 text-sm leading-relaxed text-white/70 sm:text-base">{cta.lead}</p>
           </div>
           <div className="flex flex-wrap items-center gap-3">
-            <Button asChild variant="brass" size="cta">
+            <Button asChild variant="brand" size="cta">
               <Link href={localePath(locale, "/contact")}>
                 {cta.button}
                 <ArrowRight aria-hidden />
               </Link>
             </Button>
-            <Button asChild variant="brass-outline" size="cta">
+            <Button asChild variant="brand-outline" size="cta">
               <a href={`mailto:${CONTACT_EMAIL}`}>
                 <Mail aria-hidden />
                 {CONTACT_EMAIL}

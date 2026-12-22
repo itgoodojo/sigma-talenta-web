@@ -12,8 +12,8 @@ const STYLES: Record<string, { wrap: string; dot: string }> = {
     dot: "bg-emerald-500",
   },
   NEW: {
-    wrap: "bg-brass/10 text-brass-deep ring-brass/30",
-    dot: "bg-brass",
+    wrap: "bg-brand/10 text-brand-deep ring-brand/30",
+    dot: "bg-brand",
   },
   CONTACTED: {
     wrap: "bg-sky-500/10 text-sky-800 ring-sky-600/20",

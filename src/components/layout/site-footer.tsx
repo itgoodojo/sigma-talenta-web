@@ -16,7 +16,7 @@ export function SiteFooter({ locale }: { locale: Locale }) {
 
   return (
     <footer className="mt-auto border-t border-border bg-background text-foreground">
-      <div className="h-[3px] w-full bg-gradient-to-r from-brass via-brass/40 to-transparent" />
+      <div className="h-[3px] w-full bg-gradient-to-r from-brand via-brand/40 to-transparent" />
       <Container className="grid gap-10 py-12 sm:grid-cols-2 sm:py-14 lg:grid-cols-[1.4fr_0.8fr_0.7fr_1.1fr]">
         <div className="max-w-sm">
           <Link
@@ -26,16 +26,16 @@ export function SiteFooter({ locale }: { locale: Locale }) {
           >
             <Wordmark className="text-2xl" />
           </Link>
-          <p className="mt-4 text-sm leading-relaxed text-foreground/65">
+          <p className="mt-4 text-sm leading-relaxed text-foreground/75">
             {dict.footer.description}
           </p>
-          <Button asChild variant="brass" size="cta" className="mt-6 h-10 px-5 text-[0.8rem]">
+          <Button asChild variant="brand" size="cta" className="mt-6 h-10 px-5 text-[0.8rem]">
             <a href={`mailto:${CONTACT_EMAIL}`}>{dict.footer.emailUs}</a>
           </Button>
         </div>
 
         <nav aria-label={dict.footer.chaptersTitle}>
-          <h2 className="text-xs font-semibold uppercase tracking-[0.16em] text-foreground/65">
+          <h2 className="text-xs font-semibold uppercase tracking-[0.16em] text-foreground/75">
             {dict.footer.chaptersTitle}
           </h2>
           <ul className="mt-4 space-y-3 text-sm">
@@ -43,9 +43,9 @@ export function SiteFooter({ locale }: { locale: Locale }) {
               <li key={slug}>
                 <Link
                   href={localePath(locale, `/${slug}`)}
-                  className="inline-flex items-baseline gap-2 text-foreground/75 transition-colors hover:text-brass"
+                  className="inline-flex items-baseline gap-2 text-foreground/75 transition-colors hover:text-brand"
                 >
-                  <span className="font-mono text-[0.65rem] text-foreground/65">
+                  <span className="font-mono text-[0.65rem] text-foreground/75">
                     {chapterNumber(slug)}
                   </span>
                   {dict.nav[slug]}
@@ -56,14 +56,14 @@ export function SiteFooter({ locale }: { locale: Locale }) {
         </nav>
 
         <nav aria-label={dict.footer.companyTitle}>
-          <h2 className="text-xs font-semibold uppercase tracking-[0.16em] text-foreground/65">
+          <h2 className="text-xs font-semibold uppercase tracking-[0.16em] text-foreground/75">
             {dict.footer.companyTitle}
           </h2>
           <ul className="mt-4 space-y-3 text-sm">
             <li>
               <Link
                 href={localePath(locale, "/about")}
-                className="text-foreground/75 transition-colors hover:text-brass"
+                className="text-foreground/75 transition-colors hover:text-brand"
               >
                 {dict.nav.about}
               </Link>
@@ -71,7 +71,7 @@ export function SiteFooter({ locale }: { locale: Locale }) {
             <li>
               <Link
                 href={localePath(locale, "/contact")}
-                className="text-foreground/75 transition-colors hover:text-brass"
+                className="text-foreground/75 transition-colors hover:text-brand"
               >
                 {dict.nav.contact}
               </Link>
@@ -79,7 +79,7 @@ export function SiteFooter({ locale }: { locale: Locale }) {
             <li>
               <Link
                 href={localePath(locale, "/privacy-policy")}
-                className="text-foreground/75 transition-colors hover:text-brass"
+                className="text-foreground/75 transition-colors hover:text-brand"
               >
                 {dict.footer.privacy}
               </Link>
@@ -88,30 +88,30 @@ export function SiteFooter({ locale }: { locale: Locale }) {
         </nav>
 
         <div>
-          <h2 className="text-xs font-semibold uppercase tracking-[0.16em] text-foreground/65">
+          <h2 className="text-xs font-semibold uppercase tracking-[0.16em] text-foreground/75">
             {dict.footer.contactTitle}
           </h2>
           <ul className="mt-4 space-y-3 text-sm">
             <li>
               <a
                 href={`mailto:${CONTACT_EMAIL}`}
-                className="inline-flex items-center gap-2 text-foreground/75 transition-colors hover:text-brass"
+                className="inline-flex items-center gap-2 text-foreground/75 transition-colors hover:text-brand"
               >
-                <Mail aria-hidden className="size-4 shrink-0 text-brass" />
+                <Mail aria-hidden className="size-4 shrink-0 text-brand" />
                 {CONTACT_EMAIL}
               </a>
             </li>
             <li>
               <a
                 href={`tel:${CONTACT_PHONE_TEL}`}
-                className="inline-flex items-center gap-2 text-foreground/75 transition-colors hover:text-brass"
+                className="inline-flex items-center gap-2 text-foreground/75 transition-colors hover:text-brand"
               >
-                <Phone aria-hidden className="size-4 shrink-0 text-brass" />
+                <Phone aria-hidden className="size-4 shrink-0 text-brand" />
                 {CONTACT_PHONE_DISPLAY}
               </a>
             </li>
             <li className="flex items-start gap-2 text-foreground/75">
-              <MapPin aria-hidden className="mt-0.5 size-4 shrink-0 text-brass" />
+              <MapPin aria-hidden className="mt-0.5 size-4 shrink-0 text-brand" />
               <span>{dict.footer.address}</span>
             </li>
           </ul>
@@ -125,7 +125,7 @@ export function SiteFooter({ locale }: { locale: Locale }) {
           </p>
           <Link
             href={localePath(locale, "/privacy-policy")}
-            className="transition-colors hover:text-brass"
+            className="transition-colors hover:text-brand"
           >
             {dict.footer.privacy}
           </Link>

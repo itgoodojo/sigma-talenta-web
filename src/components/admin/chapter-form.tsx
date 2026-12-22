@@ -17,9 +17,9 @@ import type { Chapter } from "@/lib/types";
 
 const PRODUCT_CODES = ["PROFESSIONAL", "MANPOWER", "HOSPITALITY"] as const;
 const ACCENTS = [
-  { value: "brass", label: "Brass — Professional" },
-  { value: "steel", label: "Steel — Manpower" },
-  { value: "terracotta", label: "Terracotta — Hospitality" },
+  { value: "brass", label: "Professional — blue & gold" },
+  { value: "steel", label: "Manpower — red & blue" },
+  { value: "terracotta", label: "Hospitality — aqua & blue" },
 ];
 
 export function ChapterForm({

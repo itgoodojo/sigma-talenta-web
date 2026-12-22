@@ -24,13 +24,19 @@
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
-  --color-brass: var(--brass);
-  --color-brass-deep: var(--brass-deep);
-  --color-brass-light: var(--brass-light);
-  --color-navy: var(--navy);
-  --color-steel: var(--steel);
-  --color-terracotta: var(--terracotta);
+  /* Sigma Talenta group (parent) palette: pine ink + emerald */
+  --color-brand: var(--brand);
+  --color-brand-deep: var(--brand-deep);
+  --color-brand-light: var(--brand-light);
+  --color-ink: var(--ink);
   --color-paper: var(--paper);
+  /* Chapter brand colors used on portal cards/marks */
+  --color-ch-professional: var(--ch-professional);
+  --color-ch-professional-2: var(--ch-professional-2);
+  --color-ch-manpower: var(--ch-manpower);
+  --color-ch-manpower-2: var(--ch-manpower-2);
+  --color-ch-hospitality: var(--ch-hospitality);
+  --color-ch-hospitality-2: var(--ch-hospitality-2);
   --color-sidebar: var(--sidebar);
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar-primary: var(--sidebar-primary);
@@ -48,38 +54,44 @@
 
 :root {
   --background: #ffffff;
-  --foreground: #14181f;
+  --foreground: #14201c;
   --card: #ffffff;
-  --card-foreground: #14181f;
+  --card-foreground: #14201c;
   --popover: #ffffff;
-  --popover-foreground: #14181f;
-  --primary: #956c03;
+  --popover-foreground: #14201c;
+  /* Parent identity: deep pine ink + emerald — deliberately distinct from
+     Professional (blue/gold), Manpower (red/blue), Hospitality (aqua/blue). */
+  --primary: #0f6b52;
   --primary-foreground: #ffffff;
-  --secondary: #0b1b33;
-  --secondary-foreground: #f4f6fb;
-  --muted: #f4f1ea;
-  --muted-foreground: #565b66;
-  --accent: #f2ece0;
-  --accent-foreground: #6d5102;
+  --secondary: #12332c;
+  --secondary-foreground: #f1f7f3;
+  --muted: #f1efe7;
+  --muted-foreground: #55605a;
+  --accent: #e6f0ea;
+  --accent-foreground: #0a4d3b;
   --destructive: #b42318;
-  --border: #e7e1d6;
-  --input: #d6d0c3;
-  --ring: #956c03;
-  --brass: #956c03;
-  --brass-deep: #7a5903;
-  --brass-light: #d8b877;
-  --navy: #0b1b33;
-  --steel: #2f5d7c;
-  --terracotta: #a14a2f;
-  --paper: #faf7f1;
-  --sidebar: #0b1b33;
-  --sidebar-foreground: #e8eef7;
-  --sidebar-primary: #956c03;
+  --border: #e2ddd0;
+  --input: #cbc5b7;
+  --ring: #0f6b52;
+  --brand: #0f6b52;
+  --brand-deep: #0a4d3b;
+  --brand-light: #9fd8c0;
+  --ink: #12332c;
+  --paper: #f7f5ef;
+  --ch-professional: #1e40af;
+  --ch-professional-2: #bf8a1e;
+  --ch-manpower: #b3261e;
+  --ch-manpower-2: #1e3a8a;
+  --ch-hospitality: #0d6f86;
+  --ch-hospitality-2: #1e3a8a;
+  --sidebar: #0e2a24;
+  --sidebar-foreground: #e7f1ec;
+  --sidebar-primary: #0f6b52;
   --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #1d3350;
+  --sidebar-accent: #1c4238;
   --sidebar-accent-foreground: #ffffff;
   --sidebar-border: #ffffff1a;
-  --sidebar-ring: #956c03;
+  --sidebar-ring: #0f6b52;
   --radius: 0.75rem;
 }
 
@@ -95,15 +107,15 @@
   }
 }
 
-/* Decorative texture: faint navy dot grid (light sections) */
+/* Decorative texture: faint pine-ink dot grid (light sections) */
 .hero-grid-light {
-  background-image: radial-gradient(rgba(11, 27, 51, 0.06) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(18, 51, 44, 0.07) 1px, transparent 1px);
   background-size: 24px 24px;
 }
 
-/* Decorative texture: brass dot grid (dark navy sections) */
+/* Decorative texture: mint dot grid (dark ink sections) */
 .hero-grid {
-  background-image: radial-gradient(rgba(216, 184, 119, 0.16) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(159, 216, 192, 0.16) 1px, transparent 1px);
   background-size: 26px 26px;
 }
 
@@ -117,8 +129,8 @@
 .card-lift:hover {
   transform: translateY(-3px);
   box-shadow:
-    0 12px 24px -12px rgba(11, 27, 51, 0.18),
-    0 4px 8px -4px rgba(11, 27, 51, 0.08);
+    0 12px 24px -12px rgba(18, 51, 44, 0.18),
+    0 4px 8px -4px rgba(18, 51, 44, 0.08);
 }
 @media (prefers-reduced-motion: reduce) {
   .card-lift {

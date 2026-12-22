@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "Sigma Talenta",
-    "description": "Sigma Talenta is an Indonesian HR and business services group with three specialised chapters: Professional, Manpower, and Hospitality."
+    "title": "Sigma Talenta — One group, three specialist chapters",
+    "description": "Sigma Talenta is an Indonesian group of three specialist chapters: Professional for tax, accounting and payroll; Manpower for managed workforce and outsourcing; Hospitality for hotel, F&B and venue teams. One standard of delivery."
   },
   "nav": {
     "home": "Home",
@@ -12,13 +12,22 @@
     "language": "Language",
     "toggleMenu": "Toggle menu",
     "logoAria": "Sigma Talenta — home",
-    "contactCta": "Talk to us",
+    "contactCta": "Talk to the group",
     "professional": "Professional",
     "manpower": "Manpower",
-    "hospitality": "Hospitality"
+    "hospitality": "Hospitality",
+    "chaptersMenu": {
+      "eyebrow": "Three chapters",
+      "all": "Compare all three",
+      "items": {
+        "professional": "Tax, accounting & payroll",
+        "manpower": "Workforce & outsourcing",
+        "hospitality": "Hotels, F&B & venues"
+      }
+    }
   },
   "footer": {
-    "description": "One group, three specialised chapters — professional back office, managed workforce, and hospitality people.",
+    "description": "One accountable group behind three specialist teams — finance back office, managed workforce, and hospitality people.",
     "chaptersTitle": "Chapters",
     "companyTitle": "Company",
     "contactTitle": "Contact",
@@ -35,67 +44,67 @@
   "home": {
     "hero": {
       "eyebrow": "Sigma Talenta Group",
-      "titleLead": "One group.",
-      "titleAccent": "Three chapters of expertise.",
-      "lead": "Sigma Talenta builds and manages the people and back-office functions that keep Indonesian businesses running — through three specialised chapters, each with its own team, services, and dedicated site.",
-      "chaptersCta": "Explore our chapters",
-      "contactCta": "Talk to us",
-      "indexLabel": "The chapters"
+      "titleLead": "Three specialist chapters.",
+      "titleAccent": "One accountable group.",
+      "lead": "Sigma Talenta brings together three specialist teams under one roof — finance back office, managed workforce, and hospitality people. Work with the chapter that fits your need, and hold one group accountable for the result.",
+      "chaptersCta": "Meet the chapters",
+      "contactCta": "Talk to the group",
+      "indexLabel": "The three chapters"
     },
     "facts": [
-      { "value": "03", "label": "Specialised chapters" },
+      { "value": "03", "label": "Specialist chapters" },
       { "value": "29", "label": "Client organisations" },
       { "value": "01", "label": "Accountable group" }
     ],
     "chapters": {
-      "eyebrow": "What we do",
-      "title": "Three chapters, one standard.",
-      "lead": "Each chapter runs as its own specialist team with a dedicated website — so you work directly with the people who do the work.",
+      "eyebrow": "The chapters",
+      "title": "Choose the chapter that fits the work.",
+      "lead": "Every chapter runs its own team, its own services and its own website — so you speak directly with the specialists doing the work, while the group stands behind every commitment.",
       "range": "01 — 03",
       "open": "Open chapter"
     },
     "why": {
       "eyebrow": "Why Sigma Talenta",
-      "title": "Structured to deliver. Built by practitioners.",
+      "title": "Structured to deliver. Run by practitioners.",
       "quote": "Invest in your people, and they will invest in your business.",
       "quoteAuthor": "Richard Branson",
       "cta": "Get to know us",
       "points": [
         {
           "title": "HR at the core",
-          "text": "Founded and run by seasoned HR professionals — people operations are our discipline, not a side service."
+          "text": "Founded and led by seasoned HR practitioners — people operations are our discipline, not a side service."
         },
         {
-          "title": "Networks that reach",
-          "text": "A wide manpower network and long-standing relationships with companies inside and outside Indonesia."
+          "title": "A network that reaches",
+          "text": "A wide manpower network and long-standing relationships with companies across Indonesia and beyond."
         },
         {
           "title": "Trained, supervised teams",
-          "text": "Well-trained staff with clear supervision and escalation paths, so quality never depends on luck."
+          "text": "Every team is trained for the role and supervised on site, with clear escalation paths when something needs attention."
         },
         {
           "title": "Compliance by design",
-          "text": "Employment, payroll, and statutory obligations handled according to Indonesian regulations."
+          "text": "Employment contracts, payroll, and statutory obligations are handled the right way under Indonesian regulations."
         }
       ]
     },
     "clients": {
       "eyebrow": "Clients",
       "title": "Trusted across sectors.",
-      "lead": "From hospitality groups and financial services to mining, certification, and tourism — we support teams that keep Indonesia moving.",
+      "lead": "From hospitality groups and financial services to mining, certification and tourism — we support the teams that keep Indonesia moving.",
       "altLabel": "Clients we work with"
     },
     "about": {
       "eyebrow": "About Sigma Talenta",
       "title": "A group built by practitioners.",
-      "lead": "Sigma Talenta was established by a group of seasoned HR professionals with a single mission: support business operations with the manpower and professional expertise needed to achieve operational excellence and efficiency.",
+      "lead": "Sigma Talenta was founded by seasoned HR professionals with one mission: support business operations with the manpower and professional expertise needed to reach operational excellence and efficiency.",
       "cta": "More about us"
     },
     "cta": {
-      "eyebrow": "Let’s work together",
-      "title": "Ready to collaborate?",
+      "eyebrow": "Start a conversation",
+      "title": "Not sure which chapter fits?",
       "lead": "Tell us what your operation needs — we will point you to the right chapter and the right team.",
-      "button": "Start a conversation"
+      "button": "Talk to the group"
     }
   },
   "chapter": {
@@ -113,7 +122,7 @@
     },
     "siteCard": {
       "label": "Chapter site",
-      "note": "This chapter runs its own team, services, and website.",
+      "note": "This chapter runs its own team, its own services and its own website.",
       "contactCta": "Talk to the group"
     },
     "services": {
@@ -126,7 +135,7 @@
     },
     "closing": {
       "title": "Need this chapter’s help?",
-      "lead": "Visit the chapter site for services, or start with the group and we will route you to the right team."
+      "lead": "Visit the chapter site for services, or start with the group and we will connect you with the right team."
     }
   },
   "about": {
@@ -138,7 +147,7 @@
       "title": "One group, three chapters, one standard.",
       "paragraphs": [
         "Sigma Talenta was founded by a group of HR practitioners who had spent years running people operations and wanted to offer them as a structured service. We help businesses facing real challenges — setting up operations, covering temporary manpower shortages, and delivering project-based work.",
-        "The group now brings together three specialised chapters: Professional (tax, accounting, bookkeeping, financial management, and payroll), Manpower (payroll and HR outsourcing, employer of record, engineering, and facility services), and Hospitality (people and operations for hotels, restaurants, and venues). Each chapter keeps its own team, services, and website, while sharing one standard of delivery."
+        "The group now brings together three specialist chapters: Professional (tax, accounting, bookkeeping, financial management, and payroll), Manpower (payroll and HR outsourcing, employer of record, engineering, and facility services), and Hospitality (people and operations for hotels, restaurants, and venues). Each chapter keeps its own team, services, and website, while sharing one standard of delivery."
       ]
     },
     "values": {

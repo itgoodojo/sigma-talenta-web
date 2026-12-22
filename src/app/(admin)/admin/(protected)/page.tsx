@@ -67,18 +67,18 @@ export default async function AdminDashboard() {
           <Link
             key={tile.title}
             href={tile.href}
-            className="group rounded-2xl border border-border bg-card p-5 shadow-[0_1px_2px_rgba(11,27,51,0.04)] transition-colors hover:border-brass/50"
+            className="group rounded-2xl border border-border bg-card p-5 shadow-[0_1px_2px_rgba(18,51,44,0.04)] transition-colors hover:border-brand/50"
           >
             <div className="flex items-center justify-between">
-              <span className="grid size-9 place-items-center rounded-xl bg-muted text-brass-deep">
+              <span className="grid size-9 place-items-center rounded-xl bg-muted text-brand-deep">
                 <tile.icon aria-hidden className="size-4" />
               </span>
               <ArrowRight
                 aria-hidden
-                className="size-4 text-muted-foreground/50 transition-transform group-hover:translate-x-0.5 group-hover:text-brass-deep"
+                className="size-4 text-muted-foreground/50 transition-transform group-hover:translate-x-0.5 group-hover:text-brand-deep"
               />
             </div>
-            <div className="mt-4 font-heading text-3xl font-semibold tracking-tight text-navy">
+            <div className="mt-4 font-heading text-3xl font-semibold tracking-tight text-ink">
               {tile.value ?? "—"}
             </div>
             <div className="mt-1 text-sm font-medium text-foreground">{tile.title}</div>
@@ -87,9 +87,9 @@ export default async function AdminDashboard() {
         ))}
       </div>
 
-      <section className="mt-8 rounded-2xl border border-border bg-card shadow-[0_1px_2px_rgba(11,27,51,0.04)]">
+      <section className="mt-8 rounded-2xl border border-border bg-card shadow-[0_1px_2px_rgba(18,51,44,0.04)]">
         <div className="flex items-center justify-between gap-3 border-b border-border/70 px-5 py-4">
-          <h2 className="font-heading text-base font-semibold text-navy">Recent leads</h2>
+          <h2 className="font-heading text-base font-semibold text-ink">Recent leads</h2>
           <Button asChild variant="outline" size="sm" className="h-8 rounded-full px-3.5">
             <Link href="/admin/leads">View all</Link>
           </Button>

@@ -50,7 +50,7 @@ export default async function AdminLeadDetailPage({
         <Link
           href="/admin/leads"
           aria-label="Back to leads"
-          className="grid size-9 shrink-0 place-items-center rounded-full border border-border text-muted-foreground transition-colors hover:border-brass/50 hover:text-foreground"
+          className="grid size-9 shrink-0 place-items-center rounded-full border border-border text-muted-foreground transition-colors hover:border-brand/50 hover:text-foreground"
         >
           <ArrowLeft className="size-4" />
         </Link>
@@ -77,17 +77,17 @@ export default async function AdminLeadDetailPage({
       <div className="mt-6 grid gap-5 lg:grid-cols-[1.1fr_0.9fr]">
         <div className="space-y-5">
           <section className="rounded-2xl border border-border bg-card p-5 sm:p-6">
-            <h2 className="font-heading text-base font-semibold text-navy">Contact</h2>
+            <h2 className="font-heading text-base font-semibold text-ink">Contact</h2>
             <dl className="mt-4 space-y-3 text-sm">
               <div className="flex items-start gap-2.5">
-                <Mail aria-hidden className="mt-0.5 size-4 shrink-0 text-brass" />
+                <Mail aria-hidden className="mt-0.5 size-4 shrink-0 text-brand" />
                 <div className="min-w-0">
                   <dt className="text-xs text-muted-foreground">Email</dt>
                   <dd>
                     {lead.email ? (
                       <a
                         href={`mailto:${lead.email}`}
-                        className="break-all font-medium text-foreground hover:text-brass-deep"
+                        className="break-all font-medium text-foreground hover:text-brand-deep"
                       >
                         {lead.email}
                       </a>
@@ -98,7 +98,7 @@ export default async function AdminLeadDetailPage({
                 </div>
               </div>
               <div className="flex items-start gap-2.5">
-                <Phone aria-hidden className="mt-0.5 size-4 shrink-0 text-brass" />
+                <Phone aria-hidden className="mt-0.5 size-4 shrink-0 text-brand" />
                 <div>
                   <dt className="text-xs text-muted-foreground">WhatsApp</dt>
                   <dd>
@@ -106,7 +106,7 @@ export default async function AdminLeadDetailPage({
                       href={waLink(lead.whatsapp)}
                       target="_blank"
                       rel="noreferrer"
-                      className="font-medium text-foreground hover:text-brass-deep"
+                      className="font-medium text-foreground hover:text-brand-deep"
                     >
                       {lead.whatsapp}
                     </a>
@@ -140,8 +140,8 @@ export default async function AdminLeadDetailPage({
           </section>
 
           <section className="rounded-2xl border border-border bg-card p-5 sm:p-6">
-            <h2 className="flex items-center gap-2 font-heading text-base font-semibold text-navy">
-              <MessageSquare aria-hidden className="size-4 text-brass" />
+            <h2 className="flex items-center gap-2 font-heading text-base font-semibold text-ink">
+              <MessageSquare aria-hidden className="size-4 text-brand" />
               Message
             </h2>
             <p className="mt-3 whitespace-pre-line text-sm leading-relaxed text-foreground/80">
@@ -152,7 +152,7 @@ export default async function AdminLeadDetailPage({
 
         <aside className="space-y-5">
           <section className="rounded-2xl border border-border bg-card p-5 sm:p-6">
-            <h2 className="font-heading text-base font-semibold text-navy">Follow-up</h2>
+            <h2 className="font-heading text-base font-semibold text-ink">Follow-up</h2>
             <div className="mt-4">
               <LeadStatusForm lead={lead} />
             </div>
@@ -160,7 +160,7 @@ export default async function AdminLeadDetailPage({
 
           {user?.role === "SUPER_ADMIN" ? (
             <section className="rounded-2xl border border-border bg-card p-5 sm:p-6">
-              <h2 className="font-heading text-base font-semibold text-navy">Danger zone</h2>
+              <h2 className="font-heading text-base font-semibold text-ink">Danger zone</h2>
               <p className="mt-2 text-sm text-muted-foreground">
                 Deleting removes the lead permanently. Product admins can mark it as SPAM instead.
               </p>

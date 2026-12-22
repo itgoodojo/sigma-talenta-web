@@ -116,10 +116,10 @@ export default async function ChapterPage({
       <section className="relative overflow-hidden border-b border-border bg-paper">
         <div aria-hidden className="hero-grid-light pointer-events-none absolute inset-0" />
         <Container className="relative py-12 sm:py-16">
-          <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-xs text-foreground/65">
+          <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-xs text-foreground/75">
             <Link
               href={localePath(locale as Locale, "/")}
-              className="transition-colors hover:text-brass-deep"
+              className="transition-colors hover:text-brand-deep"
             >
               {copy.breadcrumbHome}
             </Link>
@@ -129,10 +129,10 @@ export default async function ChapterPage({
             </span>
           </nav>
 
-          <p className="mt-8 font-mono text-[0.7rem] font-medium uppercase tracking-[0.22em] text-brass-deep">
+          <p className="mt-8 font-mono text-[0.7rem] font-medium uppercase tracking-[0.22em] text-brand-deep">
             {copy.eyebrow} {number} / {TOTAL} · {dict.nav[chapterSlug]}
           </p>
-          <h1 className="mt-4 max-w-3xl font-heading text-4xl font-semibold leading-[1.05] tracking-[-0.02em] text-navy sm:text-5xl">
+          <h1 className="mt-4 max-w-3xl font-heading text-4xl font-semibold leading-[1.05] tracking-[-0.02em] text-ink sm:text-5xl">
             {chapter.name}
           </h1>
           {chapter.tagline ? (
@@ -143,37 +143,37 @@ export default async function ChapterPage({
 
           <dl className="mt-10 grid grid-cols-1 gap-x-8 gap-y-5 border-t border-border/70 pt-6 sm:grid-cols-2 lg:grid-cols-4">
             <div>
-              <dt className="font-mono text-[0.65rem] uppercase tracking-[0.14em] text-foreground/65">
+              <dt className="font-mono text-[0.65rem] uppercase tracking-[0.14em] text-foreground/75">
                 {copy.facts.chapter}
               </dt>
-              <dd className="mt-1.5 font-mono text-sm text-navy">
+              <dd className="mt-1.5 font-mono text-sm text-ink">
                 {number} / {TOTAL}
               </dd>
             </div>
             <div className="min-w-0">
-              <dt className="font-mono text-[0.65rem] uppercase tracking-[0.14em] text-foreground/65">
+              <dt className="font-mono text-[0.65rem] uppercase tracking-[0.14em] text-foreground/75">
                 {copy.facts.site}
               </dt>
               <dd className="mt-1.5 truncate font-mono text-sm">
-                <a href={siteUrl} className="text-brass-deep transition-colors hover:text-navy">
+                <a href={siteUrl} className="text-brand-deep transition-colors hover:text-ink">
                   {host}
                 </a>
               </dd>
             </div>
             <div>
-              <dt className="font-mono text-[0.65rem] uppercase tracking-[0.14em] text-foreground/65">
+              <dt className="font-mono text-[0.65rem] uppercase tracking-[0.14em] text-foreground/75">
                 {copy.facts.services}
               </dt>
-              <dd className="mt-1.5 font-mono text-sm text-navy">
+              <dd className="mt-1.5 font-mono text-sm text-ink">
                 {String(services.length).padStart(2, "0")}
               </dd>
             </div>
             <div>
-              <dt className="font-mono text-[0.65rem] uppercase tracking-[0.14em] text-foreground/65">
+              <dt className="font-mono text-[0.65rem] uppercase tracking-[0.14em] text-foreground/75">
                 {copy.facts.contact}
               </dt>
               <dd className="mt-1.5 truncate text-sm">
-                <a href={`mailto:${CONTACT_EMAIL}`} className="text-brass-deep transition-colors hover:text-navy">
+                <a href={`mailto:${CONTACT_EMAIL}`} className="text-brand-deep transition-colors hover:text-ink">
                   {CONTACT_EMAIL}
                 </a>
               </dd>
@@ -186,7 +186,7 @@ export default async function ChapterPage({
       <section>
         <Container className="grid gap-10 py-14 sm:py-16 lg:grid-cols-[1.15fr_0.85fr]">
           <div className="min-w-0">
-            <p className="font-mono text-[0.7rem] font-medium uppercase tracking-[0.22em] text-brass-deep">
+            <p className="font-mono text-[0.7rem] font-medium uppercase tracking-[0.22em] text-brand-deep">
               {copy.glance}
             </p>
             {chapter.summary ? (
@@ -217,23 +217,23 @@ export default async function ChapterPage({
             <div className="overflow-hidden rounded-2xl border border-border bg-card">
               <span aria-hidden className={cn("block h-1 w-full", accent.bar)} />
               <div className="p-6">
-                <p className="font-mono text-[0.65rem] uppercase tracking-[0.16em] text-foreground/65">
+                <p className="font-mono text-[0.65rem] uppercase tracking-[0.16em] text-foreground/75">
                   {copy.siteCard.label}
                 </p>
-                <p className="mt-2 break-all font-heading text-xl font-semibold tracking-[-0.01em] text-navy">
+                <p className="mt-2 break-all font-heading text-xl font-semibold tracking-[-0.01em] text-ink">
                   {host}
                 </p>
                 <p className="mt-3 text-sm leading-relaxed text-foreground/70">
                   {copy.siteCard.note}
                 </p>
                 <div className="mt-6 flex flex-wrap gap-3">
-                  <Button asChild variant="brass" size="cta">
+                  <Button asChild variant="brand" size="cta">
                     <a href={siteUrl}>
                       {copy.visitSite}
                       <ArrowUpRight aria-hidden />
                     </a>
                   </Button>
-                  <Button asChild variant="brass-outline" size="cta">
+                  <Button asChild variant="brand-outline" size="cta">
                     <Link href={localePath(locale as Locale, "/contact")}>
                       {copy.siteCard.contactCta}
                     </Link>
@@ -250,17 +250,17 @@ export default async function ChapterPage({
         <Container className="py-14 sm:py-16">
           <div className="flex flex-col gap-3 border-b border-border pb-6 sm:flex-row sm:items-end sm:justify-between">
             <div className="max-w-2xl">
-              <p className="font-mono text-[0.7rem] font-medium uppercase tracking-[0.22em] text-brass-deep">
+              <p className="font-mono text-[0.7rem] font-medium uppercase tracking-[0.22em] text-brand-deep">
                 {copy.services.eyebrow}
               </p>
-              <h2 className="mt-3 font-heading text-2xl font-semibold tracking-[-0.01em] text-navy sm:text-3xl">
+              <h2 className="mt-3 font-heading text-2xl font-semibold tracking-[-0.01em] text-ink sm:text-3xl">
                 {copy.services.title}
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-foreground/70">
                 {copy.services.lead}
               </p>
             </div>
-            <span className="shrink-0 font-mono text-xs text-foreground/60">
+            <span className="shrink-0 font-mono text-xs text-foreground/75">
               {formatMessage(copy.services.count, { count: services.length })}
             </span>
           </div>
@@ -276,7 +276,7 @@ export default async function ChapterPage({
                     <span className={cn("font-mono text-[0.65rem] font-medium", accent.text)}>
                       {String(index + 1).padStart(2, "0")}
                     </span>
-                    <h3 className="mt-3 font-heading text-base font-semibold leading-snug tracking-[-0.01em] text-navy">
+                    <h3 className="mt-3 font-heading text-base font-semibold leading-snug tracking-[-0.01em] text-ink">
                       {service.title}
                     </h3>
                     {service.shortDescription ? (
@@ -288,7 +288,7 @@ export default async function ChapterPage({
                 ))}
               </ul>
               <div className="mt-8">
-                <Button asChild variant="brass-outline" size="cta">
+                <Button asChild variant="brand-outline" size="cta">
                   <a href={siteUrl}>
                     {copy.allServices}
                     <ArrowRight aria-hidden />
@@ -298,20 +298,20 @@ export default async function ChapterPage({
             </>
           ) : (
             <div className="mt-8 rounded-2xl border border-dashed border-border bg-card p-8 sm:p-10">
-              <h3 className="font-heading text-lg font-semibold tracking-[-0.01em] text-navy">
+              <h3 className="font-heading text-lg font-semibold tracking-[-0.01em] text-ink">
                 {copy.services.emptyTitle}
               </h3>
               <p className="mt-2 max-w-xl text-sm leading-relaxed text-foreground/70">
                 {copy.services.emptyLead}
               </p>
               <div className="mt-6 flex flex-wrap gap-3">
-                <Button asChild variant="brass" size="cta">
+                <Button asChild variant="brand" size="cta">
                   <a href={siteUrl}>
                     {copy.visitSite}
                     <ArrowUpRight aria-hidden />
                   </a>
                 </Button>
-                <Button asChild variant="brass-outline" size="cta">
+                <Button asChild variant="brand-outline" size="cta">
                   <Link href={localePath(locale as Locale, "/contact")}>
                     {copy.siteCard.contactCta}
                   </Link>
@@ -327,7 +327,7 @@ export default async function ChapterPage({
         <Container className="py-14 sm:py-16">
           <div className="flex flex-col gap-6 rounded-2xl border border-border bg-card p-8 sm:p-10 lg:flex-row lg:items-center lg:justify-between">
             <div className="max-w-xl">
-              <h2 className="font-heading text-2xl font-semibold tracking-[-0.01em] text-navy">
+              <h2 className="font-heading text-2xl font-semibold tracking-[-0.01em] text-ink">
                 {copy.closing.title}
               </h2>
               <p className="mt-2 text-sm leading-relaxed text-foreground/70">
@@ -335,20 +335,20 @@ export default async function ChapterPage({
               </p>
               <Link
                 href={localePath(locale as Locale, "/")}
-                className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-brass-deep transition-colors hover:text-navy"
+                className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-brand-deep transition-colors hover:text-ink"
               >
                 <ArrowLeft aria-hidden className="size-4" />
                 {copy.backHome}
               </Link>
             </div>
             <div className="flex flex-wrap items-center gap-3">
-              <Button asChild variant="brass" size="cta">
+              <Button asChild variant="brand" size="cta">
                 <a href={siteUrl}>
                   {copy.visitSite}
                   <ArrowUpRight aria-hidden />
                 </a>
               </Button>
-              <Button asChild variant="brass-outline" size="cta">
+              <Button asChild variant="brand-outline" size="cta">
                 <a href={`mailto:${CONTACT_EMAIL}`}>
                   <Mail aria-hidden />
                   {CONTACT_EMAIL}

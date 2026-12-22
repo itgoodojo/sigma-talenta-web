@@ -22,9 +22,9 @@ export const metadata: Metadata = {
 };
 
 const ACCENT_LABELS: Record<string, string> = {
-  brass: "Brass",
-  steel: "Steel",
-  terracotta: "Terracotta",
+  brass: "Professional (blue & gold)",
+  steel: "Manpower (red & blue)",
+  terracotta: "Hospitality (aqua & blue)",
 };
 
 export default async function AdminChaptersPage({
@@ -77,7 +77,7 @@ export default async function AdminChaptersPage({
           />
         </div>
       ) : (
-        <div className="mt-6 overflow-hidden rounded-2xl border border-border bg-card shadow-[0_1px_2px_rgba(11,27,51,0.04)]">
+        <div className="mt-6 overflow-hidden rounded-2xl border border-border bg-card shadow-[0_1px_2px_rgba(18,51,44,0.04)]">
           <Table>
             <TableHeader>
               <TableRow>

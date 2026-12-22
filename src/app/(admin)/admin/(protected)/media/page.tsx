@@ -55,7 +55,7 @@ export default async function AdminMediaPage({
         </p>
       )}
 
-      <div className="mt-6 rounded-2xl border border-border bg-card p-5 shadow-[0_1px_2px_rgba(11,27,51,0.04)]">
+      <div className="mt-6 rounded-2xl border border-border bg-card p-5 shadow-[0_1px_2px_rgba(18,51,44,0.04)]">
         <p className="mb-3 text-xs font-semibold uppercase tracking-[0.08em] text-muted-foreground">
           Upload a file
         </p>
@@ -75,7 +75,7 @@ export default async function AdminMediaPage({
             {media.map((m) => (
               <div
                 key={m.id}
-                className="rounded-2xl border border-border bg-card p-3 shadow-[0_1px_2px_rgba(11,27,51,0.04)] transition-colors hover:border-brass/40"
+                className="rounded-2xl border border-border bg-card p-3 shadow-[0_1px_2px_rgba(18,51,44,0.04)] transition-colors hover:border-brand/40"
               >
                 {m.mimeType.startsWith("image/") ? (
                   <div className="overflow-hidden rounded-xl bg-muted">

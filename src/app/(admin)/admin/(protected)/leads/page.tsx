@@ -74,7 +74,7 @@ export default async function AdminLeadsPage({
       <form
         method="get"
         action="/admin/leads"
-        className="mt-6 flex flex-col gap-3 rounded-2xl border border-border bg-card p-4 shadow-[0_1px_2px_rgba(11,27,51,0.04)] sm:flex-row sm:items-center"
+        className="mt-6 flex flex-col gap-3 rounded-2xl border border-border bg-card p-4 shadow-[0_1px_2px_rgba(18,51,44,0.04)] sm:flex-row sm:items-center"
       >
         <input
           type="search"
@@ -120,7 +120,7 @@ export default async function AdminLeadsPage({
         </div>
       ) : (
         <>
-          <div className="mt-6 overflow-hidden rounded-2xl border border-border bg-card shadow-[0_1px_2px_rgba(11,27,51,0.04)]">
+          <div className="mt-6 overflow-hidden rounded-2xl border border-border bg-card shadow-[0_1px_2px_rgba(18,51,44,0.04)]">
             <Table>
               <TableHeader>
                 <TableRow>

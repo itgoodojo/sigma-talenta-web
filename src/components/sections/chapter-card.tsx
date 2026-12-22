@@ -1,14 +1,40 @@
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import Image from "next/image";
+import { ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { localePath, type Locale } from "@/i18n/config";
 import type { Chapter } from "@/lib/types";
-import type { ChapterAccent } from "@/lib/chapters";
+import { chapterLogo, type ChapterAccent } from "@/lib/chapters";
 
-const ACCENT_STYLES: Record<ChapterAccent, { text: string; bar: string; dot: string }> = {
-  brass: { text: "text-brass-deep", bar: "bg-brass", dot: "bg-brass" },
-  steel: { text: "text-steel", bar: "bg-steel", dot: "bg-steel" },
-  terracotta: { text: "text-terracotta", bar: "bg-terracotta", dot: "bg-terracotta" },
+/**
+ * The CMS stores the accent as one of three keys (kept for compatibility);
+ * on the portal each key maps to its chapter's own brand colors:
+ *   brass      → Professional  (blue + gold)
+ *   steel      → Manpower      (red + blue)
+ *   terracotta → Hospitality   (aqua + blue)
+ */
+export const ACCENT_STYLES: Record<
+  ChapterAccent,
+  { text: string; bar: string; dot: string; soft: string }
+> = {
+  brass: {
+    text: "text-ch-professional",
+    bar: "bg-[linear-gradient(90deg,var(--ch-professional),var(--ch-professional-2))]",
+    dot: "bg-ch-professional",
+    soft: "bg-ch-professional/10",
+  },
+  steel: {
+    text: "text-ch-manpower",
+    bar: "bg-[linear-gradient(90deg,var(--ch-manpower-2),var(--ch-manpower))]",
+    dot: "bg-ch-manpower",
+    soft: "bg-ch-manpower/10",
+  },
+  terracotta: {
+    text: "text-ch-hospitality",
+    bar: "bg-[linear-gradient(90deg,var(--ch-hospitality-2),var(--ch-hospitality))]",
+    dot: "bg-ch-hospitality",
+    soft: "bg-ch-hospitality/10",
+  },
 };
 
 export function accentStyles(accent: string | null | undefined) {
@@ -29,6 +55,7 @@ export function ChapterCard({
 }) {
   const accent = accentStyles(chapter.accent);
   const highlights = (chapter.highlights ?? []).slice(0, 3);
+  const logo = chapterLogo(chapter.slug);
 
   return (
     <Link
@@ -37,15 +64,20 @@ export function ChapterCard({
     >
       <span aria-hidden className={cn("h-1 w-full", accent.bar)} />
       <div className="flex flex-1 flex-col p-6">
-        <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between gap-3">
+          <span className="flex h-11 items-center rounded-lg border border-border bg-white px-2.5">
+            <Image
+              src={logo.src}
+              alt={logo.alt}
+              width={logo.width}
+              height={logo.height}
+              className="h-7 w-auto object-contain"
+            />
+          </span>
           <span className={cn("font-mono text-xs font-medium", accent.text)}>{number}</span>
-          <ArrowUpRight
-            aria-hidden
-            className="size-4 text-foreground/35 transition-colors group-hover:text-foreground/70"
-          />
         </div>
 
-        <h3 className="mt-5 font-heading text-xl font-semibold leading-snug tracking-[-0.01em] text-navy">
+        <h3 className="mt-5 font-heading text-xl font-semibold leading-snug tracking-[-0.01em] text-ink">
           {chapter.name}
         </h3>
         {chapter.tagline ? (
@@ -65,11 +97,11 @@ export function ChapterCard({
 
         <div className="mt-auto pt-7">
           {chapter.subdomainUrl ? (
-            <p className="font-mono text-[0.65rem] uppercase tracking-[0.12em] text-foreground/65">
+            <p className="font-mono text-[0.65rem] uppercase tracking-[0.12em] text-foreground/75">
               {chapter.subdomainUrl.replace(/^https?:\/\//, "")}
             </p>
           ) : null}
-          <span className="mt-3 inline-flex items-center gap-1.5 text-sm font-medium text-foreground transition-colors group-hover:text-brass-deep">
+          <span className="mt-3 inline-flex items-center gap-1.5 text-sm font-medium text-foreground transition-colors group-hover:text-brand-deep">
             {openLabel}
             <ArrowRight aria-hidden className="size-4 transition-transform group-hover:translate-x-0.5" />
           </span>

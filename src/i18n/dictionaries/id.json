@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "Sigma Talenta",
-    "description": "Sigma Talenta adalah grup layanan SDM dan bisnis asal Indonesia dengan tiga bab khusus: Professional, Manpower, dan Hospitality."
+    "title": "Sigma Talenta — Satu grup, tiga bab spesialis",
+    "description": "Sigma Talenta adalah grup asal Indonesia dengan tiga bab spesialis: Professional untuk pajak, akuntansi, dan payroll; Manpower untuk pengelolaan tenaga kerja dan outsourcing; Hospitality untuk tim hotel, F&B, dan venue. Satu standar layanan."
   },
   "nav": {
     "home": "Beranda",
@@ -12,13 +12,22 @@
     "language": "Bahasa",
     "toggleMenu": "Buka/tutup menu",
     "logoAria": "Sigma Talenta — beranda",
-    "contactCta": "Hubungi kami",
+    "contactCta": "Hubungi grup",
     "professional": "Professional",
     "manpower": "Manpower",
-    "hospitality": "Hospitality"
+    "hospitality": "Hospitality",
+    "chaptersMenu": {
+      "eyebrow": "Tiga bab",
+      "all": "Bandingkan ketiganya",
+      "items": {
+        "professional": "Pajak, akuntansi & payroll",
+        "manpower": "Tenaga kerja & outsourcing",
+        "hospitality": "Hotel, F&B & venue"
+      }
+    }
   },
   "footer": {
-    "description": "Satu grup, tiga bab khusus — back office profesional, pengelolaan tenaga kerja, dan SDM hospitality.",
+    "description": "Satu grup yang bertanggung jawab menaungi tiga tim spesialis — back office keuangan, pengelolaan tenaga kerja, dan SDM hospitality.",
     "chaptersTitle": "Bab",
     "companyTitle": "Perusahaan",
     "contactTitle": "Kontak",
@@ -35,47 +44,47 @@
   "home": {
     "hero": {
       "eyebrow": "Grup Sigma Talenta",
-      "titleLead": "Satu grup.",
-      "titleAccent": "Tiga bab keahlian.",
-      "lead": "Sigma Talenta membangun dan mengelola fungsi SDM serta back office yang menjaga bisnis di Indonesia tetap berjalan — melalui tiga bab khusus, masing-masing dengan tim, layanan, dan situsnya sendiri.",
-      "chaptersCta": "Lihat bab kami",
-      "contactCta": "Hubungi kami",
-      "indexLabel": "Bab kami"
+      "titleLead": "Tiga bab spesialis.",
+      "titleAccent": "Satu grup yang bertanggung jawab.",
+      "lead": "Sigma Talenta menaungi tiga tim spesialis dalam satu atap — back office keuangan, pengelolaan tenaga kerja, dan SDM hospitality. Pilih bab yang sesuai kebutuhan Anda, dan pegang satu grup untuk hasil akhirnya.",
+      "chaptersCta": "Lihat ketiga bab",
+      "contactCta": "Hubungi grup",
+      "indexLabel": "Tiga bab kami"
     },
     "facts": [
-      { "value": "03", "label": "Bab khusus" },
+      { "value": "03", "label": "Bab spesialis" },
       { "value": "29", "label": "Organisasi klien" },
       { "value": "01", "label": "Satu grup yang bertanggung jawab" }
     ],
     "chapters": {
-      "eyebrow": "Yang kami lakukan",
-      "title": "Tiga bab, satu standar.",
-      "lead": "Setiap bab dijalankan tim spesialis dengan situsnya sendiri — jadi Anda bekerja langsung dengan orang yang mengerjakan.",
+      "eyebrow": "Bab kami",
+      "title": "Pilih bab yang sesuai kebutuhan.",
+      "lead": "Setiap bab punya tim, layanan, dan situsnya sendiri — jadi Anda bicara langsung dengan spesialis yang mengerjakan, sementara grup menanggung setiap komitmen.",
       "range": "01 — 03",
       "open": "Buka bab"
     },
     "why": {
       "eyebrow": "Mengapa Sigma Talenta",
-      "title": "Tertata untuk memberi hasil. Dibangun oleh praktisi.",
+      "title": "Tertata untuk memberi hasil. Dijalankan oleh praktisi.",
       "quote": "Investasikan pada orang Anda, dan mereka akan berinvestasi pada bisnis Anda.",
       "quoteAuthor": "Richard Branson",
       "cta": "Kenali kami",
       "points": [
         {
           "title": "SDM sebagai inti",
-          "text": "Didirikan dan dijalankan oleh profesional SDM berpengalaman — operasional SDM adalah disiplin kami, bukan layanan sampingan."
+          "text": "Didirikan dan dipimpin oleh praktisi SDM berpengalaman — operasional SDM adalah disiplin kami, bukan layanan sampingan."
         },
         {
           "title": "Jaringan yang luas",
-          "text": "Jaringan tenaga kerja yang luas dan hubungan jangka panjang dengan perusahaan di dalam maupun luar Indonesia."
+          "text": "Jaringan tenaga kerja yang luas serta hubungan jangka panjang dengan perusahaan di dalam dan luar Indonesia."
         },
         {
           "title": "Tim terlatih dan tersupervisi",
-          "text": "Staf terlatih dengan supervisi dan jalur eskalasi yang jelas, sehingga kualitas tidak bergantung pada keberuntungan."
+          "text": "Setiap tim dilatih sesuai peran dan disupervisi di lapangan, dengan jalur eskalasi yang jelas bila ada yang perlu ditangani."
         },
         {
           "title": "Kepatuhan sejak awal",
-          "text": "Kewajiban ketenagakerjaan, payroll, dan regulasi ditangani sesuai aturan Indonesia."
+          "text": "Kontrak kerja, payroll, dan kewajiban regulasi ditangani dengan benar sesuai aturan Indonesia."
         }
       ]
     },
@@ -88,14 +97,14 @@
     "about": {
       "eyebrow": "Tentang Sigma Talenta",
       "title": "Grup yang dibangun oleh praktisi.",
-      "lead": "Sigma Talenta didirikan oleh sekelompok profesional SDM berpengalaman dengan satu misi: mendukung operasional bisnis melalui keahlian tenaga kerja dan profesional untuk mencapai keunggulan dan efisiensi operasional.",
+      "lead": "Sigma Talenta didirikan oleh profesional SDM berpengalaman dengan satu misi: mendukung operasional bisnis melalui keahlian tenaga kerja dan profesional untuk mencapai keunggulan dan efisiensi operasional.",
       "cta": "Selengkapnya tentang kami"
     },
     "cta": {
-      "eyebrow": "Mari bekerja sama",
-      "title": "Siap berkolaborasi?",
-      "lead": "Ceritakan kebutuhan operasi Anda — kami akan mengarahkan ke bab dan tim yang tepat.",
-      "button": "Mulai percakapan"
+      "eyebrow": "Mulai percakapan",
+      "title": "Belum yakin bab mana yang cocok?",
+      "lead": "Ceritakan kebutuhan operasi Anda — kami arahkan ke bab dan tim yang tepat di dalam grup.",
+      "button": "Hubungi grup"
     }
   },
   "chapter": {
@@ -138,7 +147,7 @@
       "title": "Satu grup, tiga bab, satu standar.",
       "paragraphs": [
         "Sigma Talenta didirikan oleh sekelompok praktisi SDM yang bertahun-tahun menjalankan operasional SDM dan ingin menawarkannya sebagai layanan yang tertata. Kami membantu bisnis menghadapi tantangan nyata — mendirikan operasi, menutup kekurangan tenaga kerja sementara, dan mengerjakan proyek berbasis kebutuhan.",
-        "Grup ini kini menaungi tiga bab khusus: Professional (pajak, akuntansi, pembukuan, manajemen keuangan, dan payroll), Manpower (payroll dan HR outsourcing, employer of record, engineering, dan layanan fasilitas), serta Hospitality (SDM dan operasi untuk hotel, restoran, dan venue). Setiap bab mempertahankan tim, layanan, dan situsnya sendiri, dengan satu standar layanan yang sama."
+        "Grup ini kini menaungi tiga bab spesialis: Professional (pajak, akuntansi, pembukuan, manajemen keuangan, dan payroll), Manpower (payroll dan HR outsourcing, employer of record, engineering, dan layanan fasilitas), serta Hospitality (SDM dan operasi untuk hotel, restoran, dan venue). Setiap bab mempertahankan tim, layanan, dan situsnya sendiri, dengan satu standar layanan yang sama."
       ]
     },
     "values": {

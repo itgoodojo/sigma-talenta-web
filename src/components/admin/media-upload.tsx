@@ -34,8 +34,8 @@ export function MediaUpload() {
           setFileName(file.name);
         }}
         className={cn(
-          "flex cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-border bg-muted/20 px-4 py-6 text-center transition-colors hover:border-brass/50 focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/50",
-          dragOver && "border-brass bg-accent/50",
+          "flex cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-border bg-muted/20 px-4 py-6 text-center transition-colors hover:border-brand/50 focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/50",
+          dragOver && "border-brand bg-accent/50",
         )}
       >
         <UploadCloud aria-hidden className="size-5 text-muted-foreground" />

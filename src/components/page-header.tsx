@@ -18,7 +18,7 @@ export function PageHeader({
             {description}
           </p>
         ) : null}
-        <span aria-hidden className="mt-4 block h-[3px] w-12 bg-brass" />
+        <span aria-hidden className="mt-4 block h-[3px] w-12 bg-brand" />
       </div>
       {action ? <div className="shrink-0">{action}</div> : null}
     </div>

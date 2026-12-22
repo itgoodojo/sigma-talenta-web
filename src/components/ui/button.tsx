@@ -18,9 +18,9 @@ const buttonVariants = cva(
         destructive:
           "bg-destructive/10 text-destructive hover:bg-destructive/20 focus-visible:border-destructive/40 focus-visible:ring-destructive/20 dark:bg-destructive/20 dark:hover:bg-destructive/30 dark:focus-visible:ring-destructive/40",
         link: "text-primary underline-offset-4 hover:underline",
-        brass:
-          "rounded-full bg-brass text-white hover:opacity-90 active:not-aria-[haspopup]:translate-y-0 dark:text-primary-foreground",
-        "brass-outline":
+        brand:
+          "rounded-full bg-brand text-white hover:bg-brand/90 active:not-aria-[haspopup]:translate-y-0",
+        "brand-outline":
           "rounded-full border-current/25 text-current hover:bg-current/10",
       },
       size: {

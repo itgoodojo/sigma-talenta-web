@@ -23,26 +23,26 @@ export default function LoginPage() {
   return (
     <div className="grid min-h-screen flex-1 lg:grid-cols-[1.05fr_1fr]">
       {/* Brand panel */}
-      <div className="relative hidden overflow-hidden bg-navy p-12 text-secondary-foreground lg:flex lg:flex-col lg:justify-between">
+      <div className="relative hidden overflow-hidden bg-ink p-12 text-secondary-foreground lg:flex lg:flex-col lg:justify-between">
         <span
           aria-hidden
           className="hero-grid pointer-events-none absolute inset-0 opacity-60"
         />
         <span
           aria-hidden
-          className="pointer-events-none absolute -right-24 -top-24 size-[420px] rounded-full bg-[radial-gradient(circle,rgba(216,184,119,0.22),transparent_65%)] blur-2xl"
+          className="pointer-events-none absolute -right-24 -top-24 size-[420px] rounded-full bg-[radial-gradient(circle,rgba(159,216,192,0.2),transparent_65%)] blur-2xl"
         />
 
         <div className="relative">
           <span className="font-heading text-lg leading-none tracking-[-0.02em] text-white">
             <span className="font-semibold">SIGMA</span>{" "}
-            <span className="font-normal text-brass-light">TALENTA</span>
+            <span className="font-normal text-brand-light">TALENTA</span>
           </span>
         </div>
 
         <div className="relative max-w-md">
-          <p className="inline-flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-brass-light">
-            <span aria-hidden className="h-px w-6 bg-brass-light/60" />
+          <p className="inline-flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-brand-light">
+            <span aria-hidden className="h-px w-6 bg-brand-light/60" />
             Admin console
           </p>
           <h2 className="mt-4 font-heading text-3xl font-semibold leading-[1.15] tracking-tight text-white xl:text-4xl">
@@ -55,7 +55,7 @@ export default function LoginPage() {
           <ul className="mt-8 space-y-3 text-sm text-secondary-foreground/85">
             {HIGHLIGHTS.map((item) => (
               <li key={item} className="flex items-center gap-3">
-                <span className="grid size-5 shrink-0 place-items-center rounded-full bg-brass/25 text-brass-light">
+                <span className="grid size-5 shrink-0 place-items-center rounded-full bg-brand/25 text-brand-light">
                   <Check className="size-3" aria-hidden />
                 </span>
                 {item}
@@ -77,9 +77,9 @@ export default function LoginPage() {
         />
 
         <div className="relative w-full max-w-sm">
-          <span className="font-heading text-2xl leading-none tracking-[-0.02em] text-navy lg:hidden">
+          <span className="font-heading text-2xl leading-none tracking-[-0.02em] text-ink lg:hidden">
             <span className="font-semibold">SIGMA</span>{" "}
-            <span className="font-normal text-brass-deep">TALENTA</span>
+            <span className="font-normal text-brand-deep">TALENTA</span>
           </span>
 
           <div className="mt-8 space-y-1.5 lg:mt-0">
@@ -90,7 +90,7 @@ export default function LoginPage() {
               Portal management for Sigma Talenta
             </p>
           </div>
-          <span aria-hidden className="mt-5 block h-[3px] w-12 bg-brass" />
+          <span aria-hidden className="mt-5 block h-[3px] w-12 bg-brand" />
 
           <form action={formAction} className="mt-6 space-y-4">
             <div className="space-y-2">
@@ -144,7 +144,7 @@ export default function LoginPage() {
 
             <Button
               type="submit"
-              variant="brass"
+              variant="brand"
               disabled={pending}
               className="h-11 w-full rounded-full text-sm font-semibold"
             >

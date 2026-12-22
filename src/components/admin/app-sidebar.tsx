@@ -22,6 +22,7 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
 } from "@/components/ui/sidebar";
+import { GroupMark } from "@/components/layout/wordmark";
 import { logout } from "@/actions/auth";
 import { adminInitials, roleLabel } from "@/lib/admin";
 import type { AuthUser } from "@/lib/types";
@@ -73,9 +74,12 @@ export function AppSidebar({ user }: { user: AuthUser }) {
       <SidebarHeader>
         <div className="flex items-center justify-between gap-2 px-1 py-1">
           <Link href="/admin" className="rounded-lg" aria-label="Admin dashboard">
-            <span className="font-heading text-base leading-none tracking-[-0.02em] text-white">
-              <span className="font-semibold">SIGMA</span>{" "}
-              <span className="font-normal text-brass-light">TALENTA</span>
+            <span className="inline-flex items-center gap-2 font-heading text-base leading-none tracking-[-0.02em] text-white">
+              <GroupMark className="size-5" />
+              <span>
+                <span className="font-semibold">SIGMA</span>{" "}
+                <span className="font-normal text-brand-light">TALENTA</span>
+              </span>
             </span>
           </Link>
           <span className="rounded-full bg-white/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-sidebar-foreground/80 ring-1 ring-white/10">

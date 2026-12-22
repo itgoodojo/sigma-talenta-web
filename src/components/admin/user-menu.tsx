@@ -21,7 +21,7 @@ export function UserMenu({ user }: { user: AuthUser }) {
         <button
           type="button"
           aria-label="Account menu"
-          className="flex h-11 min-w-11 items-center justify-center gap-2 rounded-full border border-border/70 bg-muted/40 pl-1 pr-1 text-left transition-colors hover:border-brass/50 hover:bg-muted focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none sm:h-9 sm:min-w-0 sm:justify-start sm:pr-2.5"
+          className="flex h-11 min-w-11 items-center justify-center gap-2 rounded-full border border-border/70 bg-muted/40 pl-1 pr-1 text-left transition-colors hover:border-brand/50 hover:bg-muted focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none sm:h-9 sm:min-w-0 sm:justify-start sm:pr-2.5"
         >
           <span className="grid size-8 shrink-0 place-items-center rounded-full bg-primary font-heading text-xs font-semibold text-primary-foreground">
             {adminInitials(user)}

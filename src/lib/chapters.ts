@@ -28,3 +28,36 @@ export function chapterNumber(slug: ChapterSlug): string {
 export function chapterSubdomain(slug: ChapterSlug): string {
   return `https://${slug}.sigma-talenta.com`;
 }
+
+export interface ChapterLogo {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+}
+
+/** Brand lockups per chapter (from public/brand/). */
+export const CHAPTER_LOGOS: Record<ChapterSlug, ChapterLogo> = {
+  professional: {
+    src: "/brand/professional.webp",
+    alt: "Sigma Talenta Professional",
+    width: 520,
+    height: 128,
+  },
+  manpower: {
+    src: "/brand/manpower.png",
+    alt: "Sigma Talenta Manpower Services",
+    width: 500,
+    height: 120,
+  },
+  hospitality: {
+    src: "/brand/hospitality.svg",
+    alt: "Sigma Talenta Hospitality Services",
+    width: 500,
+    height: 120,
+  },
+};
+
+export function chapterLogo(slug: string): ChapterLogo {
+  return isChapterSlug(slug) ? CHAPTER_LOGOS[slug] : CHAPTER_LOGOS.professional;
+}
