@@ -1,0 +1,141 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import {
+  Images,
+  LayoutDashboard,
+  LogOut,
+  Mail,
+  Puzzle,
+  type LucideIcon,
+} from "lucide-react";
+import {
+  Sidebar,
+  SidebarContent,
+  SidebarFooter,
+  SidebarGroup,
+  SidebarGroupContent,
+  SidebarGroupLabel,
+  SidebarHeader,
+  SidebarMenu,
+  SidebarMenuButton,
+  SidebarMenuItem,
+} from "@/components/ui/sidebar";
+import { logout } from "@/actions/auth";
+import { adminInitials, roleLabel } from "@/lib/admin";
+import type { AuthUser } from "@/lib/types";
+
+type NavItem = { title: string; url: string; icon: LucideIcon };
+
+const DASHBOARD: NavItem = { title: "Dashboard", url: "/admin", icon: LayoutDashboard };
+
+const SECTIONS: { label: string; items: NavItem[] }[] = [
+  {
+    label: "Portal",
+    items: [{ title: "Chapters", url: "/admin/chapters", icon: Puzzle }],
+  },
+  {
+    label: "Inbox",
+    items: [{ title: "Leads", url: "/admin/leads", icon: Mail }],
+  },
+  {
+    label: "Library",
+    items: [{ title: "Media", url: "/admin/media", icon: Images }],
+  },
+];
+
+function NavLink({ item, pathname }: { item: NavItem; pathname: string }) {
+  const active =
+    item.url === "/admin" ? pathname === "/admin" : pathname.startsWith(item.url);
+  return (
+    <SidebarMenuItem>
+      <SidebarMenuButton
+        asChild
+        isActive={active}
+        tooltip={item.title}
+        className="rounded-lg"
+      >
+        <Link href={item.url} aria-current={active ? "page" : undefined}>
+          <item.icon />
+          <span>{item.title}</span>
+        </Link>
+      </SidebarMenuButton>
+    </SidebarMenuItem>
+  );
+}
+
+export function AppSidebar({ user }: { user: AuthUser }) {
+  const pathname = usePathname();
+
+  return (
+    <Sidebar>
+      <SidebarHeader>
+        <div className="flex items-center justify-between gap-2 px-1 py-1">
+          <Link href="/admin" className="rounded-lg" aria-label="Admin dashboard">
+            <span className="font-heading text-base leading-none tracking-[-0.02em] text-white">
+              <span className="font-semibold">SIGMA</span>{" "}
+              <span className="font-normal text-brass-light">TALENTA</span>
+            </span>
+          </Link>
+          <span className="rounded-full bg-white/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-sidebar-foreground/80 ring-1 ring-white/10">
+            Admin
+          </span>
+        </div>
+      </SidebarHeader>
+
+      <SidebarContent>
+        <SidebarGroup>
+          <SidebarGroupContent>
+            <SidebarMenu className="gap-0.5">
+              <NavLink item={DASHBOARD} pathname={pathname} />
+            </SidebarMenu>
+          </SidebarGroupContent>
+        </SidebarGroup>
+
+        {SECTIONS.map((section) => (
+          <SidebarGroup key={section.label}>
+            <SidebarGroupLabel>{section.label}</SidebarGroupLabel>
+            <SidebarGroupContent>
+              <SidebarMenu className="gap-0.5">
+                {section.items.map((item) => (
+                  <NavLink key={item.url} item={item} pathname={pathname} />
+                ))}
+              </SidebarMenu>
+            </SidebarGroupContent>
+          </SidebarGroup>
+        ))}
+      </SidebarContent>
+
+      <SidebarFooter>
+        <div className="rounded-xl bg-white/[0.06] p-3 ring-1 ring-white/10">
+          <div className="flex items-center gap-2.5">
+            <span className="grid size-9 shrink-0 place-items-center rounded-full bg-sidebar-primary font-heading text-xs font-semibold text-sidebar-primary-foreground">
+              {adminInitials(user)}
+            </span>
+            <div className="min-w-0 leading-tight">
+              <div className="truncate text-sm font-medium text-white">
+                {user.name?.trim() || user.email.split("@")[0]}
+              </div>
+              <div className="truncate text-xs text-sidebar-foreground/70">
+                {user.email}
+              </div>
+              <div className="mt-0.5 truncate text-[10px] font-medium uppercase tracking-[0.1em] text-sidebar-foreground/65">
+                {roleLabel(user.role)}
+                {user.product?.code ? ` · ${user.product.code}` : ""}
+              </div>
+            </div>
+          </div>
+          <form action={logout} className="mt-3">
+            <button
+              type="submit"
+              className="flex h-9 w-full items-center justify-center gap-2 rounded-full border border-white/15 text-xs font-medium text-sidebar-foreground/85 transition-colors hover:bg-white/10 hover:text-white"
+            >
+              <LogOut className="size-3.5" /> Sign out
+            </button>
+          </form>
+        </div>
+      </SidebarFooter>
+    </Sidebar>
+  );
+}

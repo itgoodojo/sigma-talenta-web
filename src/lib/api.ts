@@ -1,4 +1,6 @@
+import { redirect } from "next/navigation";
 import { API_URL, PRODUCT_CODE } from "@/lib/env";
+import { getToken } from "@/lib/auth";
 import type { ApiError, ApiResponse, ListMeta } from "@/lib/types";
 
 export class ApiRequestError extends Error {
@@ -115,4 +117,69 @@ export async function postPublic<T>(path: string, body: unknown): Promise<T> {
   await throwIfError(res);
   const payload = (await res.json()) as ApiResponse<T>;
   return payload.data;
+}
+
+/**
+ * Authenticated fetch (server actions / RSC). Reads the JWT from the cookie,
+ * never cached. Redirects to login on 401 (expired session).
+ */
+export async function apiFetch<T>(
+  path: string,
+  init: RequestInit = {},
+): Promise<T> {
+  const token = await getToken();
+  const res = await fetch(`${API_URL}/api${path}`, {
+    ...init,
+    headers: {
+      "Content-Type": "application/json",
+      "X-Product": PRODUCT_CODE,
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
+      ...init.headers,
+    },
+    cache: "no-store",
+  });
+  if (res.status === 401) redirect("/admin/login");
+  await throwIfError(res);
+  const body = (await res.json()) as ApiResponse<T>;
+  return body.data;
+}
+
+/** Authenticated list fetch returning rows plus pagination `meta`. */
+export async function apiFetchList<T>(
+  path: string,
+  init: RequestInit = {},
+): Promise<{ items: T[]; meta: ListMeta | null }> {
+  const token = await getToken();
+  const res = await fetch(`${API_URL}/api${path}`, {
+    ...init,
+    headers: {
+      "Content-Type": "application/json",
+      "X-Product": PRODUCT_CODE,
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
+      ...init.headers,
+    },
+    cache: "no-store",
+  });
+  if (res.status === 401) redirect("/admin/login");
+  await throwIfError(res);
+  const body = (await res.json()) as ApiResponse<T[]>;
+  return { items: body.data, meta: body.meta ?? null };
+}
+
+/** Authenticated multipart upload (do not set Content-Type; fetch sets the boundary). */
+export async function apiUpload<T>(path: string, formData: FormData): Promise<T> {
+  const token = await getToken();
+  const res = await fetch(`${API_URL}/api${path}`, {
+    method: "POST",
+    headers: {
+      "X-Product": PRODUCT_CODE,
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
+    },
+    body: formData,
+    cache: "no-store",
+  });
+  if (res.status === 401) redirect("/admin/login");
+  await throwIfError(res);
+  const body = (await res.json()) as ApiResponse<T>;
+  return body.data;
 }

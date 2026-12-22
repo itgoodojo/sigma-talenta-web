@@ -18,6 +18,19 @@ function detectLocale(req: NextRequest): Locale {
 export function proxy(req: NextRequest) {
   const { pathname } = req.nextUrl;
 
+  // Admin auth guard.
+  if (pathname.startsWith("/admin")) {
+    const token = req.cookies.get("token")?.value;
+    const isLogin = pathname === "/admin/login";
+    if (!isLogin && !token) {
+      return NextResponse.redirect(new URL("/admin/login", req.url));
+    }
+    if (isLogin && token) {
+      return NextResponse.redirect(new URL("/admin", req.url));
+    }
+    return NextResponse.next();
+  }
+
   // Already locale-prefixed.
   const first = pathname.split("/")[1] ?? "";
   if (isLocale(first)) {

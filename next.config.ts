@@ -12,6 +12,18 @@ const nextConfig: NextConfig = {
       { protocol: "http", hostname: "localhost" },
     ],
   },
+  // Locally-stored media (`/uploads/...`, dev storage) is proxied through this
+  // app so previews and links are same-origin regardless of API CORS/CORP.
+  async rewrites() {
+    const apiUrl =
+      process.env.NEXT_PUBLIC_API_URL || "https://api.sigma-talenta.com";
+    return [
+      {
+        source: "/uploads/:path*",
+        destination: `${apiUrl}/uploads/:path*`,
+      },
+    ];
+  },
   // Permanent redirects from the legacy WordPress site (sigma-talenta.com).
   // Locale-prefixed site lives at /{en,id}/...; old URLs keep working.
   async redirects() {
