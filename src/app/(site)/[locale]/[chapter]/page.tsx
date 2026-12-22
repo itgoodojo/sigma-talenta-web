@@ -9,11 +9,13 @@ import { accentStyles } from "@/components/sections/chapter-card";
 import { getDictionary } from "@/i18n";
 import { formatMessage, isLocale, localePath, type Locale } from "@/i18n/config";
 import { buildLocalizedMetadata } from "@/lib/seo";
-import { ApiRequestError, getPublic, getPublicList } from "@/lib/api";
+import { getPublic, getPublicList } from "@/lib/api";
 import type { Chapter, Service } from "@/lib/types";
 import {
   CHAPTER_ACCENTS,
+  CHAPTER_FALLBACK,
   CHAPTER_NAMES,
+  CHAPTER_SERVICE_FALLBACK,
   CHAPTER_SLUGS,
   chapterLogo,
   chapterSubdomain,
@@ -29,16 +31,17 @@ export function generateStaticParams() {
 }
 
 function fallbackChapter(slug: ChapterSlug): Chapter {
+  const copy = CHAPTER_FALLBACK[slug];
   return {
     id: slug,
     productId: "",
     name: CHAPTER_NAMES[slug],
     slug,
-    tagline: null,
-    summary: null,
-    highlights: null,
+    tagline: copy.tagline,
+    summary: copy.summary,
+    highlights: copy.highlights,
     subdomainUrl: chapterSubdomain(slug),
-    productCode: slug.toUpperCase(),
+    productCode: copy.productCode,
     accent: CHAPTER_ACCENTS[slug],
     image: null,
     sortOrder: CHAPTER_SLUGS.indexOf(slug) + 1,
@@ -48,28 +51,49 @@ function fallbackChapter(slug: ChapterSlug): Chapter {
   };
 }
 
-/** null = the API explicitly says this division does not exist (→ 404). */
-async function loadChapter(slug: ChapterSlug): Promise<Chapter | null> {
+/**
+ * Always resolves: valid slugs are limited to the three divisions, so API
+ * failures (or an API deployment without the chapters endpoint) fall back to
+ * static content instead of turning the page into a 404.
+ */
+async function loadChapter(slug: ChapterSlug): Promise<Chapter> {
   try {
-    return await getPublic<Chapter>(`/chapters/${slug}`);
+    const chapter = await getPublic<Chapter>(`/chapters/${slug}`);
+    if (chapter && chapter.name) return chapter;
   } catch (err) {
-    if (err instanceof ApiRequestError && err.status === 404) return null;
     console.error(`Failed to load division "${slug}", using static fallback:`, err);
-    return fallbackChapter(slug);
   }
+  return fallbackChapter(slug);
 }
 
-async function loadServices(productCode: string | null): Promise<Service[]> {
-  if (!productCode) return [];
+async function loadServices(
+  productCode: string | null,
+  slug: ChapterSlug,
+): Promise<Service[]> {
+  const fallback = CHAPTER_SERVICE_FALLBACK[slug].map((item, index) => ({
+    id: `${slug}-fallback-${index}`,
+    productId: "",
+    title: item.title,
+    slug: `${slug}-${index}`,
+    shortDescription: item.shortDescription,
+    description: null,
+    icon: null,
+    image: null,
+    sortOrder: index + 1,
+    status: "ACTIVE" as const,
+    createdAt: "",
+    updatedAt: "",
+  }));
+  if (!productCode) return fallback;
   try {
     const { items } = await getPublicList<Service>("/services?limit=50", {
       productCode,
     });
-    return [...items].sort((a, b) => a.sortOrder - b.sortOrder);
+    if (items.length > 0) return [...items].sort((a, b) => a.sortOrder - b.sortOrder);
   } catch (err) {
     console.error(`Failed to load services for "${productCode}":`, err);
-    return [];
   }
+  return fallback;
 }
 
 export async function generateMetadata({
@@ -81,7 +105,6 @@ export async function generateMetadata({
   if (!isLocale(locale) || !isChapterSlug(chapter)) return {};
   const dict = getDictionary(locale);
   const data = await loadChapter(chapter);
-  if (!data) return {};
   return buildLocalizedMetadata({
     locale,
     path: `/${chapter}`,
@@ -99,9 +122,8 @@ export default async function ChapterPage({
   if (!isLocale(locale) || !isChapterSlug(chapterParam)) notFound();
   const chapterSlug = chapterParam;
   const chapter = await loadChapter(chapterSlug);
-  if (!chapter) notFound();
 
-  const services = await loadServices(chapter.productCode);
+  const services = await loadServices(chapter.productCode, chapterSlug);
   const dict = getDictionary(locale as Locale);
   const copy = dict.chapter;
   const accent = accentStyles(chapter.accent);

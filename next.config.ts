@@ -12,6 +12,11 @@ const nextConfig: NextConfig = {
       { protocol: "http", hostname: "localhost" },
     ],
   },
+  // The app has multiple root layouts (site + admin); enable a global 404 that
+  // renders its own document for paths outside both.
+  experimental: {
+    globalNotFound: true,
+  },
   // Locally-stored media (`/uploads/...`, dev storage) is proxied through this
   // app so previews and links are same-origin regardless of API CORS/CORP.
   async rewrites() {

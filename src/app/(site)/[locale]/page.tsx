@@ -13,6 +13,7 @@ import { getPublicList } from "@/lib/api";
 import type { Chapter } from "@/lib/types";
 import {
   CHAPTER_ACCENTS,
+  CHAPTER_FALLBACK,
   CHAPTER_NAMES,
   CHAPTER_SLUGS,
   chapterSubdomain,
@@ -46,23 +47,26 @@ async function loadChapters(): Promise<Chapter[]> {
   } catch (err) {
     console.error("Failed to load divisions, using static fallback:", err);
   }
-  return CHAPTER_SLUGS.map((slug, index) => ({
-    id: slug,
-    productId: "",
-    name: CHAPTER_NAMES[slug],
-    slug,
-    tagline: null,
-    summary: null,
-    highlights: null,
-    subdomainUrl: chapterSubdomain(slug),
-    productCode: slug.toUpperCase(),
-    accent: CHAPTER_ACCENTS[slug],
-    image: null,
-    sortOrder: index + 1,
-    status: "ACTIVE",
-    createdAt: "",
-    updatedAt: "",
-  }));
+  return CHAPTER_SLUGS.map((slug, index) => {
+    const copy = CHAPTER_FALLBACK[slug];
+    return {
+      id: slug,
+      productId: "",
+      name: CHAPTER_NAMES[slug],
+      slug,
+      tagline: copy.tagline,
+      summary: copy.summary,
+      highlights: copy.highlights,
+      subdomainUrl: chapterSubdomain(slug),
+      productCode: copy.productCode,
+      accent: CHAPTER_ACCENTS[slug],
+      image: null,
+      sortOrder: index + 1,
+      status: "ACTIVE",
+      createdAt: "",
+      updatedAt: "",
+    };
+  });
 }
 
 export default async function HomePage({
