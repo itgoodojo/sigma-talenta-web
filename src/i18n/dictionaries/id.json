@@ -1,0 +1,65 @@
+{
+  "meta": {
+    "title": "Sigma Talenta",
+    "description": "Sigma Talenta adalah grup layanan SDM dan bisnis asal Indonesia dengan tiga bab khusus: Professional, Manpower, dan Hospitality."
+  },
+  "nav": {
+    "home": "Beranda",
+    "chapters": "Bab",
+    "about": "Tentang",
+    "contact": "Kontak",
+    "primary": "Navigasi utama",
+    "language": "Bahasa",
+    "toggleMenu": "Buka/tutup menu",
+    "logoAria": "Sigma Talenta — beranda",
+    "contactCta": "Hubungi kami",
+    "professional": "Professional",
+    "manpower": "Manpower",
+    "hospitality": "Hospitality"
+  },
+  "footer": {
+    "description": "Satu grup, tiga bab khusus — back office profesional, pengelolaan tenaga kerja, dan SDM hospitality.",
+    "chaptersTitle": "Bab",
+    "companyTitle": "Perusahaan",
+    "contactTitle": "Kontak",
+    "rights": "Seluruh hak dilindungi.",
+    "privacy": "Kebijakan Privasi",
+    "about": "Tentang Sigma Talenta",
+    "contact": "Kontak",
+    "emailUs": "Email tim kami",
+    "address": "Jl. Bintaro Raya No. 8, Kebayoran Lama, Jakarta Selatan 12240, Indonesia"
+  },
+  "a11y": {
+    "skipToContent": "Langsung ke konten"
+  },
+  "home": {
+    "eyebrow": "Sigma Talenta Group",
+    "titleLead": "Satu grup.",
+    "titleAccent": "Tiga bab keahlian.",
+    "lead": "Kami membangun dan mengelola fungsi SDM serta back office yang menjaga bisnis di Indonesia tetap berjalan — melalui tiga bab khusus, masing-masing dengan tim, layanan, dan situsnya sendiri.",
+    "chaptersLabel": "Bab kami",
+    "viewChapter": "Buka bab",
+    "placeholderNote": "Fondasi situs — konten penuh hadir di batch berikutnya."
+  },
+  "chapter": {
+    "eyebrow": "Bab",
+    "placeholderLead": "Halaman bab ini sedang dibangun. Ringkasan terstruktur, layanan, dan tautan ke situs bab hadir di batch berikutnya.",
+    "visitSite": "Kunjungi situs bab",
+    "backHome": "Kembali ke beranda"
+  },
+  "about": {
+    "eyebrow": "Tentang",
+    "title": "Tentang Sigma Talenta",
+    "lead": "Didirikan oleh para profesional SDM untuk mendukung operasional bisnis dengan keahlian tenaga kerja dan profesional. Narasi lengkap hadir di batch berikutnya."
+  },
+  "contact": {
+    "eyebrow": "Kontak",
+    "title": "Mari bicarakan kebutuhan Anda",
+    "lead": "Tim kami siap membantu. Form kontak diaktifkan di batch berikutnya."
+  },
+  "legal": {
+    "eyebrow": "Legal",
+    "title": "Kebijakan Privasi",
+    "lead": "Teks kebijakan privasi final ditambahkan di batch berikutnya."
+  }
+}

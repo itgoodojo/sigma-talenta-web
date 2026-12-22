@@ -1,0 +1,65 @@
+{
+  "meta": {
+    "title": "Sigma Talenta",
+    "description": "Sigma Talenta is an Indonesian HR and business services group with three specialised chapters: Professional, Manpower, and Hospitality."
+  },
+  "nav": {
+    "home": "Home",
+    "chapters": "Chapters",
+    "about": "About",
+    "contact": "Contact",
+    "primary": "Primary navigation",
+    "language": "Language",
+    "toggleMenu": "Toggle menu",
+    "logoAria": "Sigma Talenta — home",
+    "contactCta": "Talk to us",
+    "professional": "Professional",
+    "manpower": "Manpower",
+    "hospitality": "Hospitality"
+  },
+  "footer": {
+    "description": "One group, three specialised chapters — professional back office, managed workforce, and hospitality people.",
+    "chaptersTitle": "Chapters",
+    "companyTitle": "Company",
+    "contactTitle": "Contact",
+    "rights": "All rights reserved.",
+    "privacy": "Privacy Policy",
+    "about": "About Sigma Talenta",
+    "contact": "Contact",
+    "emailUs": "Email our team",
+    "address": "Jl. Bintaro Raya No. 8, Kebayoran Lama, Jakarta Selatan 12240, Indonesia"
+  },
+  "a11y": {
+    "skipToContent": "Skip to content"
+  },
+  "home": {
+    "eyebrow": "Sigma Talenta Group",
+    "titleLead": "One group.",
+    "titleAccent": "Three chapters of expertise.",
+    "lead": "We build and manage the people and back-office functions that keep Indonesian businesses running — through three specialised chapters, each with its own team, services, and site.",
+    "chaptersLabel": "Our chapters",
+    "viewChapter": "Open chapter",
+    "placeholderNote": "Foundation build — full content lands in the next batches."
+  },
+  "chapter": {
+    "eyebrow": "Chapter",
+    "placeholderLead": "This chapter page is being built. Its structured summary, services, and links to the chapter site arrive in the next batch.",
+    "visitSite": "Visit chapter site",
+    "backHome": "Back to home"
+  },
+  "about": {
+    "eyebrow": "About",
+    "title": "About Sigma Talenta",
+    "lead": "Established by seasoned HR professionals to support business operations with manpower and professional expertise. The full narrative lands in the next batch."
+  },
+  "contact": {
+    "eyebrow": "Contact",
+    "title": "Let’s discuss your needs",
+    "lead": "Our team is ready to help. The contact form is activated in the next batch."
+  },
+  "legal": {
+    "eyebrow": "Legal",
+    "title": "Privacy Policy",
+    "lead": "The final privacy policy text is added in the next batch."
+  }
+}

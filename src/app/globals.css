@@ -1,0 +1,106 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-geist-mono);
+  --font-heading: var(--font-mona);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-brass: var(--brass);
+  --color-brass-deep: var(--brass-deep);
+  --color-navy: var(--navy);
+  --color-steel: var(--steel);
+  --color-terracotta: var(--terracotta);
+  --color-paper: var(--paper);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+}
+
+:root {
+  --background: #ffffff;
+  --foreground: #14181f;
+  --card: #ffffff;
+  --card-foreground: #14181f;
+  --popover: #ffffff;
+  --popover-foreground: #14181f;
+  --primary: #956c03;
+  --primary-foreground: #ffffff;
+  --secondary: #0b1b33;
+  --secondary-foreground: #f4f6fb;
+  --muted: #f4f1ea;
+  --muted-foreground: #565b66;
+  --accent: #f2ece0;
+  --accent-foreground: #6d5102;
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: #e7e1d6;
+  --input: #d6d0c3;
+  --ring: #956c03;
+  --brass: #956c03;
+  --brass-deep: #7a5903;
+  --navy: #0b1b33;
+  --steel: #2f5d7c;
+  --terracotta: #a14a2f;
+  --paper: #faf7f1;
+  --radius: 0.75rem;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans scroll-smooth;
+  }
+}
+
+/* Decorative texture: faint navy dot grid (light sections) */
+.hero-grid-light {
+  background-image: radial-gradient(rgba(11, 27, 51, 0.06) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Subtle card hover lift */
+.card-lift {
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+.card-lift:hover {
+  transform: translateY(-3px);
+  box-shadow:
+    0 12px 24px -12px rgba(11, 27, 51, 0.18),
+    0 4px 8px -4px rgba(11, 27, 51, 0.08);
+}
+@media (prefers-reduced-motion: reduce) {
+  .card-lift {
+    transition: none;
+  }
+  .card-lift:hover {
+    transform: none;
+  }
+}
