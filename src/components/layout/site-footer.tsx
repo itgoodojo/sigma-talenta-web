@@ -35,7 +35,7 @@ export function SiteFooter({ locale }: { locale: Locale }) {
         </div>
 
         <nav aria-label={dict.footer.chaptersTitle}>
-          <h2 className="text-xs font-semibold uppercase tracking-[0.16em] text-foreground/50">
+          <h2 className="text-xs font-semibold uppercase tracking-[0.16em] text-foreground/65">
             {dict.footer.chaptersTitle}
           </h2>
           <ul className="mt-4 space-y-3 text-sm">
@@ -45,7 +45,7 @@ export function SiteFooter({ locale }: { locale: Locale }) {
                   href={localePath(locale, `/${slug}`)}
                   className="inline-flex items-baseline gap-2 text-foreground/75 transition-colors hover:text-brass"
                 >
-                  <span className="font-mono text-[0.65rem] text-foreground/40">
+                  <span className="font-mono text-[0.65rem] text-foreground/65">
                     {chapterNumber(slug)}
                   </span>
                   {dict.nav[slug]}
@@ -56,7 +56,7 @@ export function SiteFooter({ locale }: { locale: Locale }) {
         </nav>
 
         <nav aria-label={dict.footer.companyTitle}>
-          <h2 className="text-xs font-semibold uppercase tracking-[0.16em] text-foreground/50">
+          <h2 className="text-xs font-semibold uppercase tracking-[0.16em] text-foreground/65">
             {dict.footer.companyTitle}
           </h2>
           <ul className="mt-4 space-y-3 text-sm">
@@ -88,7 +88,7 @@ export function SiteFooter({ locale }: { locale: Locale }) {
         </nav>
 
         <div>
-          <h2 className="text-xs font-semibold uppercase tracking-[0.16em] text-foreground/50">
+          <h2 className="text-xs font-semibold uppercase tracking-[0.16em] text-foreground/65">
             {dict.footer.contactTitle}
           </h2>
           <ul className="mt-4 space-y-3 text-sm">
@@ -119,7 +119,7 @@ export function SiteFooter({ locale }: { locale: Locale }) {
       </Container>
 
       <div className="border-t border-border">
-        <Container className="flex flex-col gap-2 py-5 text-xs text-foreground/55 sm:flex-row sm:items-center sm:justify-between">
+        <Container className="flex flex-col gap-2 py-5 text-xs text-foreground/70 sm:flex-row sm:items-center sm:justify-between">
           <p>
             © {new Date().getFullYear()} Sigma Talenta. {dict.footer.rights}
           </p>

@@ -33,13 +33,70 @@
     "skipToContent": "Skip to content"
   },
   "home": {
-    "eyebrow": "Sigma Talenta Group",
-    "titleLead": "One group.",
-    "titleAccent": "Three chapters of expertise.",
-    "lead": "We build and manage the people and back-office functions that keep Indonesian businesses running — through three specialised chapters, each with its own team, services, and site.",
-    "chaptersLabel": "Our chapters",
-    "viewChapter": "Open chapter",
-    "placeholderNote": "Foundation build — full content lands in the next batches."
+    "hero": {
+      "eyebrow": "Sigma Talenta Group",
+      "titleLead": "One group.",
+      "titleAccent": "Three chapters of expertise.",
+      "lead": "Sigma Talenta builds and manages the people and back-office functions that keep Indonesian businesses running — through three specialised chapters, each with its own team, services, and dedicated site.",
+      "chaptersCta": "Explore our chapters",
+      "contactCta": "Talk to us",
+      "indexLabel": "The chapters"
+    },
+    "facts": [
+      { "value": "03", "label": "Specialised chapters" },
+      { "value": "29", "label": "Client organisations" },
+      { "value": "01", "label": "Accountable group" }
+    ],
+    "chapters": {
+      "eyebrow": "What we do",
+      "title": "Three chapters, one standard.",
+      "lead": "Each chapter runs as its own specialist team with a dedicated website — so you work directly with the people who do the work.",
+      "range": "01 — 03",
+      "open": "Open chapter"
+    },
+    "why": {
+      "eyebrow": "Why Sigma Talenta",
+      "title": "Structured to deliver. Built by practitioners.",
+      "quote": "Invest in your people, and they will invest in your business.",
+      "quoteAuthor": "Richard Branson",
+      "cta": "Get to know us",
+      "points": [
+        {
+          "title": "HR at the core",
+          "text": "Founded and run by seasoned HR professionals — people operations are our discipline, not a side service."
+        },
+        {
+          "title": "Networks that reach",
+          "text": "A wide manpower network and long-standing relationships with companies inside and outside Indonesia."
+        },
+        {
+          "title": "Trained, supervised teams",
+          "text": "Well-trained staff with clear supervision and escalation paths, so quality never depends on luck."
+        },
+        {
+          "title": "Compliance by design",
+          "text": "Employment, payroll, and statutory obligations handled according to Indonesian regulations."
+        }
+      ]
+    },
+    "clients": {
+      "eyebrow": "Clients",
+      "title": "Trusted across sectors.",
+      "lead": "From hospitality groups and financial services to mining, certification, and tourism — we support teams that keep Indonesia moving.",
+      "altLabel": "Clients we work with"
+    },
+    "about": {
+      "eyebrow": "About Sigma Talenta",
+      "title": "A group built by practitioners.",
+      "lead": "Sigma Talenta was established by a group of seasoned HR professionals with a single mission: support business operations with the manpower and professional expertise needed to achieve operational excellence and efficiency.",
+      "cta": "More about us"
+    },
+    "cta": {
+      "eyebrow": "Let’s work together",
+      "title": "Ready to collaborate?",
+      "lead": "Tell us what your operation needs — we will point you to the right chapter and the right team.",
+      "button": "Start a conversation"
+    }
   },
   "chapter": {
     "eyebrow": "Chapter",
@@ -48,9 +105,9 @@
     "backHome": "Back to home"
   },
   "about": {
-    "eyebrow": "About",
-    "title": "About Sigma Talenta",
-    "lead": "Established by seasoned HR professionals to support business operations with manpower and professional expertise. The full narrative lands in the next batch."
+    "eyebrow": "About Sigma Talenta",
+    "title": "A group built by practitioners.",
+    "lead": "Sigma Talenta was established by a group of seasoned HR professionals with a single mission: support business operations with the manpower and professional expertise needed to achieve operational excellence and efficiency."
   },
   "contact": {
     "eyebrow": "Contact",

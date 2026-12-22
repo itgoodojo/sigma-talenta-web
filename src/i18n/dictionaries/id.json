@@ -33,13 +33,70 @@
     "skipToContent": "Langsung ke konten"
   },
   "home": {
-    "eyebrow": "Sigma Talenta Group",
-    "titleLead": "Satu grup.",
-    "titleAccent": "Tiga bab keahlian.",
-    "lead": "Kami membangun dan mengelola fungsi SDM serta back office yang menjaga bisnis di Indonesia tetap berjalan — melalui tiga bab khusus, masing-masing dengan tim, layanan, dan situsnya sendiri.",
-    "chaptersLabel": "Bab kami",
-    "viewChapter": "Buka bab",
-    "placeholderNote": "Fondasi situs — konten penuh hadir di batch berikutnya."
+    "hero": {
+      "eyebrow": "Grup Sigma Talenta",
+      "titleLead": "Satu grup.",
+      "titleAccent": "Tiga bab keahlian.",
+      "lead": "Sigma Talenta membangun dan mengelola fungsi SDM serta back office yang menjaga bisnis di Indonesia tetap berjalan — melalui tiga bab khusus, masing-masing dengan tim, layanan, dan situsnya sendiri.",
+      "chaptersCta": "Lihat bab kami",
+      "contactCta": "Hubungi kami",
+      "indexLabel": "Bab kami"
+    },
+    "facts": [
+      { "value": "03", "label": "Bab khusus" },
+      { "value": "29", "label": "Organisasi klien" },
+      { "value": "01", "label": "Satu grup yang bertanggung jawab" }
+    ],
+    "chapters": {
+      "eyebrow": "Yang kami lakukan",
+      "title": "Tiga bab, satu standar.",
+      "lead": "Setiap bab dijalankan tim spesialis dengan situsnya sendiri — jadi Anda bekerja langsung dengan orang yang mengerjakan.",
+      "range": "01 — 03",
+      "open": "Buka bab"
+    },
+    "why": {
+      "eyebrow": "Mengapa Sigma Talenta",
+      "title": "Tertata untuk memberi hasil. Dibangun oleh praktisi.",
+      "quote": "Investasikan pada orang Anda, dan mereka akan berinvestasi pada bisnis Anda.",
+      "quoteAuthor": "Richard Branson",
+      "cta": "Kenali kami",
+      "points": [
+        {
+          "title": "SDM sebagai inti",
+          "text": "Didirikan dan dijalankan oleh profesional SDM berpengalaman — operasional SDM adalah disiplin kami, bukan layanan sampingan."
+        },
+        {
+          "title": "Jaringan yang luas",
+          "text": "Jaringan tenaga kerja yang luas dan hubungan jangka panjang dengan perusahaan di dalam maupun luar Indonesia."
+        },
+        {
+          "title": "Tim terlatih dan tersupervisi",
+          "text": "Staf terlatih dengan supervisi dan jalur eskalasi yang jelas, sehingga kualitas tidak bergantung pada keberuntungan."
+        },
+        {
+          "title": "Kepatuhan sejak awal",
+          "text": "Kewajiban ketenagakerjaan, payroll, dan regulasi ditangani sesuai aturan Indonesia."
+        }
+      ]
+    },
+    "clients": {
+      "eyebrow": "Klien",
+      "title": "Dipercaya lintas sektor.",
+      "lead": "Dari grup hospitality dan jasa keuangan hingga pertambangan, sertifikasi, dan pariwisata — kami mendukung tim yang menjaga Indonesia bergerak.",
+      "altLabel": "Klien yang bekerja sama dengan kami"
+    },
+    "about": {
+      "eyebrow": "Tentang Sigma Talenta",
+      "title": "Grup yang dibangun oleh praktisi.",
+      "lead": "Sigma Talenta didirikan oleh sekelompok profesional SDM berpengalaman dengan satu misi: mendukung operasional bisnis melalui keahlian tenaga kerja dan profesional untuk mencapai keunggulan dan efisiensi operasional.",
+      "cta": "Selengkapnya tentang kami"
+    },
+    "cta": {
+      "eyebrow": "Mari bekerja sama",
+      "title": "Siap berkolaborasi?",
+      "lead": "Ceritakan kebutuhan operasi Anda — kami akan mengarahkan ke bab dan tim yang tepat.",
+      "button": "Mulai percakapan"
+    }
   },
   "chapter": {
     "eyebrow": "Bab",
@@ -48,9 +105,9 @@
     "backHome": "Kembali ke beranda"
   },
   "about": {
-    "eyebrow": "Tentang",
-    "title": "Tentang Sigma Talenta",
-    "lead": "Didirikan oleh para profesional SDM untuk mendukung operasional bisnis dengan keahlian tenaga kerja dan profesional. Narasi lengkap hadir di batch berikutnya."
+    "eyebrow": "Tentang Sigma Talenta",
+    "title": "Grup yang dibangun oleh praktisi.",
+    "lead": "Sigma Talenta didirikan oleh sekelompok profesional SDM berpengalaman dengan satu misi: mendukung operasional bisnis melalui keahlian tenaga kerja dan profesional untuk mencapai keunggulan dan efisiensi operasional."
   },
   "contact": {
     "eyebrow": "Kontak",
