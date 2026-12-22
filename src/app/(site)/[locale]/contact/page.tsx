@@ -2,10 +2,12 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { Container } from "@/components/layout/container";
+import { JsonLd } from "@/components/json-ld";
 import { ContactForm } from "@/components/contact-form";
 import { getDictionary } from "@/i18n";
 import { isLocale, type Locale } from "@/i18n/config";
 import { buildLocalizedMetadata } from "@/lib/seo";
+import { breadcrumbSchema } from "@/lib/schema";
 import { SITE_URL } from "@/lib/env";
 
 const CONTACT_EMAIL = "solutions@sigma-talenta.com";
@@ -41,6 +43,12 @@ export default async function ContactPage({
 
   return (
     <>
+      <JsonLd
+        data={breadcrumbSchema(locale, [
+          { name: dict.nav.home, path: "/" },
+          { name: dict.nav.contact, path: "/contact" },
+        ])}
+      />
       <section className="relative overflow-hidden border-b border-border bg-paper">
         <div aria-hidden className="hero-grid-light pointer-events-none absolute inset-0" />
         <Container className="relative py-12 text-center sm:py-16">

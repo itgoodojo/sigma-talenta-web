@@ -9,7 +9,7 @@ import { getDictionary } from "@/i18n";
 import { I18nProvider } from "@/i18n/provider";
 import { isLocale, LOCALES } from "@/i18n/config";
 import { buildRootMetadata } from "@/lib/seo";
-import { organizationSchema } from "@/lib/schema";
+import { organizationSchema, websiteSchema } from "@/lib/schema";
 
 export function generateStaticParams() {
   return LOCALES.map((locale) => ({ locale }));
@@ -54,6 +54,7 @@ export default async function SiteLayout({
             </main>
             <SiteFooter locale={locale} />
             <JsonLd data={organizationSchema(locale, dict)} />
+            <JsonLd data={websiteSchema(locale, dict)} />
           </div>
         </I18nProvider>
       </ThemeProvider>

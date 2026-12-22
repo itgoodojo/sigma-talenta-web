@@ -31,6 +31,11 @@ export function proxy(req: NextRequest) {
     return NextResponse.next();
   }
 
+  // OpenGraph image endpoint is shared across locales (not locale-prefixed).
+  if (pathname === "/og") {
+    return NextResponse.next();
+  }
+
   // Already locale-prefixed.
   const first = pathname.split("/")[1] ?? "";
   if (isLocale(first)) {

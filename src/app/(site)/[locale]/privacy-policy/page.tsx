@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Container } from "@/components/layout/container";
+import { JsonLd } from "@/components/json-ld";
 import { getDictionary } from "@/i18n";
 import { isLocale, type Locale } from "@/i18n/config";
 import { buildLocalizedMetadata } from "@/lib/seo";
+import { breadcrumbSchema } from "@/lib/schema";
 import { PRIVACY } from "@/content/privacy";
 
 export async function generateMetadata({
@@ -35,6 +37,12 @@ export default async function PrivacyPolicyPage({
 
   return (
     <>
+      <JsonLd
+        data={breadcrumbSchema(locale, [
+          { name: dict.nav.home, path: "/" },
+          { name: doc.title, path: "/privacy-policy" },
+        ])}
+      />
       <section className="relative overflow-hidden border-b border-border bg-paper">
         <div aria-hidden className="hero-grid-light pointer-events-none absolute inset-0" />
         <Container className="relative py-12 sm:py-16">

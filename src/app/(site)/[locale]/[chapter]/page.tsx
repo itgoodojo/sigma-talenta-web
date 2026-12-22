@@ -4,11 +4,13 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Mail } from "lucide-react";
 import { Container } from "@/components/layout/container";
+import { JsonLd } from "@/components/json-ld";
 import { Button } from "@/components/ui/button";
 import { accentStyles } from "@/components/sections/chapter-card";
 import { getDictionary } from "@/i18n";
 import { formatMessage, isLocale, localePath, type Locale } from "@/i18n/config";
 import { buildLocalizedMetadata } from "@/lib/seo";
+import { breadcrumbSchema } from "@/lib/schema";
 import { getPublic, getPublicList } from "@/lib/api";
 import type { Chapter, Service } from "@/lib/types";
 import {
@@ -109,7 +111,8 @@ export async function generateMetadata({
     locale,
     path: `/${chapter}`,
     title: data.name,
-    description: data.tagline ?? data.summary ?? `${data.name} — ${dict.meta.description}`,
+    description: data.summary ?? data.tagline ?? `${data.name} — ${dict.meta.description}`,
+    absoluteTitle: true,
   });
 }
 
@@ -134,6 +137,12 @@ export default async function ChapterPage({
 
   return (
     <>
+      <JsonLd
+        data={breadcrumbSchema(locale as Locale, [
+          { name: dict.nav.home, path: "/" },
+          { name: chapter.name, path: `/${chapterSlug}` },
+        ])}
+      />
       {/* Header + structured facts — centered */}
       <section className="relative overflow-hidden border-b border-border bg-paper">
         <div aria-hidden className="hero-grid-light pointer-events-none absolute inset-0" />
