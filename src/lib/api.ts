@@ -97,3 +97,22 @@ export async function getPublicList<T>(
   const body = (await res.json()) as ApiResponse<T[]> & { meta?: ListMeta };
   return { items: body.data, meta: body.meta ?? null };
 }
+
+/**
+ * Public write (no auth). Used by public forms. Never cached, and the
+ * response carries no personal data back.
+ */
+export async function postPublic<T>(path: string, body: unknown): Promise<T> {
+  const res = await fetch(`${API_URL}/api/public${path}`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "X-Product": PRODUCT_CODE,
+    },
+    body: JSON.stringify(body),
+    cache: "no-store",
+  });
+  await throwIfError(res);
+  const payload = (await res.json()) as ApiResponse<T>;
+  return payload.data;
+}

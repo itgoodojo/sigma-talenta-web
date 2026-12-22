@@ -100,23 +100,119 @@
   },
   "chapter": {
     "eyebrow": "Bab",
-    "placeholderLead": "Halaman bab ini sedang dibangun. Ringkasan terstruktur, layanan, dan tautan ke situs bab hadir di batch berikutnya.",
+    "breadcrumbHome": "Beranda",
+    "backHome": "Kembali ke beranda",
     "visitSite": "Kunjungi situs bab",
-    "backHome": "Kembali ke beranda"
+    "allServices": "Lihat semua layanan di situs bab",
+    "glance": "Ringkasan",
+    "facts": {
+      "chapter": "Bab",
+      "site": "Situs bab",
+      "services": "Layanan terdaftar",
+      "contact": "Kontak grup"
+    },
+    "siteCard": {
+      "label": "Situs bab",
+      "note": "Bab ini memiliki tim, layanan, dan situsnya sendiri.",
+      "contactCta": "Hubungi grup"
+    },
+    "services": {
+      "eyebrow": "Layanan",
+      "title": "Lingkup bab ini",
+      "lead": "Diterbitkan tim bab di situsnya sendiri.",
+      "count": "{count} layanan",
+      "emptyTitle": "Daftar layanan sedang disiapkan",
+      "emptyLead": "Bab ini sedang menerbitkan layanannya di situs sendiri. Kunjungi situs bab atau hubungi grup dan kami akan menghubungkan Anda dengan tim yang tepat."
+    },
+    "closing": {
+      "title": "Butuh bantuan bab ini?",
+      "lead": "Kunjungi situs bab untuk layanan, atau mulai dari grup dan kami arahkan ke tim yang tepat."
+    }
   },
   "about": {
     "eyebrow": "Tentang Sigma Talenta",
     "title": "Grup yang dibangun oleh praktisi.",
-    "lead": "Sigma Talenta didirikan oleh sekelompok profesional SDM berpengalaman dengan satu misi: mendukung operasional bisnis melalui keahlian tenaga kerja dan profesional untuk mencapai keunggulan dan efisiensi operasional."
+    "lead": "Didirikan oleh profesional SDM berpengalaman untuk mendukung operasional bisnis melalui keahlian tenaga kerja dan profesional, demi mencapai keunggulan dan efisiensi operasional.",
+    "story": {
+      "eyebrow": "Siapa kami",
+      "title": "Satu grup, tiga bab, satu standar.",
+      "paragraphs": [
+        "Sigma Talenta didirikan oleh sekelompok praktisi SDM yang bertahun-tahun menjalankan operasional SDM dan ingin menawarkannya sebagai layanan yang tertata. Kami membantu bisnis menghadapi tantangan nyata — mendirikan operasi, menutup kekurangan tenaga kerja sementara, dan mengerjakan proyek berbasis kebutuhan.",
+        "Grup ini kini menaungi tiga bab khusus: Professional (pajak, akuntansi, pembukuan, manajemen keuangan, dan payroll), Manpower (payroll dan HR outsourcing, employer of record, engineering, dan layanan fasilitas), serta Hospitality (SDM dan operasi untuk hotel, restoran, dan venue). Setiap bab mempertahankan tim, layanan, dan situsnya sendiri, dengan satu standar layanan yang sama."
+      ]
+    },
+    "values": {
+      "eyebrow": "Nilai kami",
+      "title": "Prinsip yang membentuk cara kami bekerja.",
+      "points": [
+        {
+          "title": "Keahlian SDM yang mendalam",
+          "text": "Pemimpin dan tim kami berasal dari praktik SDM — kami memahami ketenagakerjaan, payroll, dan operasional orang dari dalam."
+        },
+        {
+          "title": "Jaringan yang luas",
+          "text": "Jaringan tenaga kerja yang luas dan hubungan jangka panjang dengan klien lintas sektor, di dalam maupun luar Indonesia."
+        },
+        {
+          "title": "Staf terlatih dan tersupervisi",
+          "text": "Orang dilatih sesuai peran dan disupervisi di lapangan, dengan jalur eskalasi yang jelas bila ada yang perlu ditangani."
+        },
+        {
+          "title": "Kepatuhan sebagai kebiasaan",
+          "text": "Kontrak kerja, payroll, dan kewajiban regulasi ditangani sesuai aturan Indonesia."
+        }
+      ]
+    },
+    "team": {
+      "eyebrow": "Tim kami",
+      "title": "Orang-orang di balik grup ini.",
+      "lead": "Tim senior yang ringkas menetapkan standar untuk ketiga bab."
+    },
+    "cta": {
+      "title": "Mari bicarakan operasi Anda.",
+      "lead": "Ceritakan di mana Anda butuh dukungan — kami akan menghubungkan Anda dengan bab yang tepat.",
+      "button": "Hubungi grup"
+    }
   },
   "contact": {
     "eyebrow": "Kontak",
     "title": "Mari bicarakan kebutuhan Anda",
-    "lead": "Tim kami siap membantu. Form kontak diaktifkan di batch berikutnya."
+    "lead": "Ceritakan kebutuhan operasi Anda. Anggota tim grup akan membalas dan menghubungkan Anda dengan bab yang tepat.",
+    "infoTitle": "Kontak grup",
+    "addressLabel": "Kantor",
+    "emailLabel": "Email",
+    "phoneLabel": "Telepon",
+    "responseNote": "Kami membalas pada hari kerja, waktu Jakarta (GMT+7).",
+    "form": {
+      "title": "Kirim pesan",
+      "lead": "Kolom bertanda * wajib diisi.",
+      "name": "Nama lengkap",
+      "email": "Email",
+      "whatsapp": "Nomor WhatsApp",
+      "whatsappHint": "Contoh 0817-7080-9009 atau +62 817 7080 9009.",
+      "company": "Perusahaan (opsional)",
+      "interest": "Tentang apa ini?",
+      "interestOptions": {
+        "GENERAL": "Pertanyaan umum",
+        "PROFESSIONAL": "Professional — pajak, akuntansi, payroll",
+        "MANPOWER": "Manpower — outsourcing, EOR, layanan teknis",
+        "HOSPITALITY": "Hospitality — tim hotel & F&B"
+      },
+      "message": "Pesan",
+      "messageHint": "Beberapa baris tentang bisnis Anda dan kebutuhan Anda.",
+      "submit": "Kirim pesan",
+      "submitting": "Mengirim…",
+      "successTitle": "Pesan diterima",
+      "successLead": "Terima kasih — tim kami sudah menerima pesan Anda dan akan segera menghubungi.",
+      "sendAnother": "Kirim pesan lain",
+      "errors": {
+        "validation": "Periksa kembali formulir lalu coba lagi.",
+        "rate": "Terlalu banyak pesan dalam waktu singkat. Coba lagi beberapa menit lagi.",
+        "generic": "Pesan belum bisa dikirim saat ini. Coba lagi atau email kami langsung."
+      }
+    }
   },
   "legal": {
-    "eyebrow": "Legal",
-    "title": "Kebijakan Privasi",
-    "lead": "Teks kebijakan privasi final ditambahkan di batch berikutnya."
+    "eyebrow": "Legal"
   }
 }

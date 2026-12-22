@@ -100,23 +100,119 @@
   },
   "chapter": {
     "eyebrow": "Chapter",
-    "placeholderLead": "This chapter page is being built. Its structured summary, services, and links to the chapter site arrive in the next batch.",
+    "breadcrumbHome": "Home",
+    "backHome": "Back to home",
     "visitSite": "Visit chapter site",
-    "backHome": "Back to home"
+    "allServices": "See all services on the chapter site",
+    "glance": "At a glance",
+    "facts": {
+      "chapter": "Chapter",
+      "site": "Chapter site",
+      "services": "Services listed",
+      "contact": "Group contact"
+    },
+    "siteCard": {
+      "label": "Chapter site",
+      "note": "This chapter runs its own team, services, and website.",
+      "contactCta": "Talk to the group"
+    },
+    "services": {
+      "eyebrow": "Services",
+      "title": "What this chapter covers",
+      "lead": "Published by the chapter team on its own site.",
+      "count": "{count} services",
+      "emptyTitle": "Service list is being prepared",
+      "emptyLead": "This chapter is publishing its services on its own site. Visit the chapter site or contact the group and we will connect you with the right team."
+    },
+    "closing": {
+      "title": "Need this chapter’s help?",
+      "lead": "Visit the chapter site for services, or start with the group and we will route you to the right team."
+    }
   },
   "about": {
     "eyebrow": "About Sigma Talenta",
     "title": "A group built by practitioners.",
-    "lead": "Sigma Talenta was established by a group of seasoned HR professionals with a single mission: support business operations with the manpower and professional expertise needed to achieve operational excellence and efficiency."
+    "lead": "Established by seasoned HR professionals to support business operations with the manpower and professional expertise needed to achieve operational excellence and efficiency.",
+    "story": {
+      "eyebrow": "Who we are",
+      "title": "One group, three chapters, one standard.",
+      "paragraphs": [
+        "Sigma Talenta was founded by a group of HR practitioners who had spent years running people operations and wanted to offer them as a structured service. We help businesses facing real challenges — setting up operations, covering temporary manpower shortages, and delivering project-based work.",
+        "The group now brings together three specialised chapters: Professional (tax, accounting, bookkeeping, financial management, and payroll), Manpower (payroll and HR outsourcing, employer of record, engineering, and facility services), and Hospitality (people and operations for hotels, restaurants, and venues). Each chapter keeps its own team, services, and website, while sharing one standard of delivery."
+      ]
+    },
+    "values": {
+      "eyebrow": "What we stand for",
+      "title": "Principles that shape how we work.",
+      "points": [
+        {
+          "title": "Deep HR expertise",
+          "text": "Our leaders and teams come from HR practice — we understand employment, payroll, and people operations from the inside."
+        },
+        {
+          "title": "A network that reaches",
+          "text": "A wide manpower network and long-standing client relationships across sectors, inside and outside Indonesia."
+        },
+        {
+          "title": "Trained, supervised staff",
+          "text": "People are trained for the role and supervised on site, with clear escalation paths when something needs attention."
+        },
+        {
+          "title": "Compliance as a habit",
+          "text": "Employment contracts, payroll, and statutory obligations are handled according to Indonesian regulations."
+        }
+      ]
+    },
+    "team": {
+      "eyebrow": "Our team",
+      "title": "The people behind the group.",
+      "lead": "A small senior team sets the standard across all three chapters."
+    },
+    "cta": {
+      "title": "Let’s talk about your operation.",
+      "lead": "Tell us where you need support — we will connect you with the right chapter.",
+      "button": "Contact the group"
+    }
   },
   "contact": {
     "eyebrow": "Contact",
     "title": "Let’s discuss your needs",
-    "lead": "Our team is ready to help. The contact form is activated in the next batch."
+    "lead": "Tell us what your operation needs. A member of the group team will reply and connect you with the right chapter.",
+    "infoTitle": "Group contact",
+    "addressLabel": "Office",
+    "emailLabel": "Email",
+    "phoneLabel": "Phone",
+    "responseNote": "We reply on business days, Jakarta time (GMT+7).",
+    "form": {
+      "title": "Send a message",
+      "lead": "Fields marked * are required.",
+      "name": "Full name",
+      "email": "Email",
+      "whatsapp": "WhatsApp number",
+      "whatsappHint": "For example 0817-7080-9009 or +62 817 7080 9009.",
+      "company": "Company (optional)",
+      "interest": "What is this about?",
+      "interestOptions": {
+        "GENERAL": "General enquiry",
+        "PROFESSIONAL": "Professional — tax, accounting, payroll",
+        "MANPOWER": "Manpower — outsourcing, EOR, technical services",
+        "HOSPITALITY": "Hospitality — hotel & F&B teams"
+      },
+      "message": "Message",
+      "messageHint": "A few lines about your business and what you need.",
+      "submit": "Send message",
+      "submitting": "Sending…",
+      "successTitle": "Message received",
+      "successLead": "Thank you — our team has your message and will be in touch shortly.",
+      "sendAnother": "Send another message",
+      "errors": {
+        "validation": "Please check the form and try again.",
+        "rate": "Too many messages in a short time. Please try again in a few minutes.",
+        "generic": "We could not send your message right now. Please try again or email us directly."
+      }
+    }
   },
   "legal": {
-    "eyebrow": "Legal",
-    "title": "Privacy Policy",
-    "lead": "The final privacy policy text is added in the next batch."
+    "eyebrow": "Legal"
   }
 }
