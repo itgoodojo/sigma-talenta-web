@@ -218,7 +218,7 @@ npx next start -p 3202
 | Batch | Status | Bukti |
 |---|---|---|
 | 1 Scaffold & fondasi FE | selesai | `npm run build` sukses; `tsc --noEmit` 0; `lint` 0 error; server :3202 `/`→307 `/en`, `/en` & `/id` 200, legacy 301 (`/about`, `/services/*`→`/en/manpower`, `/blog/*`, `/jobs-listing`); `/en/unknown` 404; overflow 0 di 1440 & 390 (beranda, bab, menu terbuka); menu mobile & switch EN/ID OK; Dockerfile tidak di-build (docker tidak tersedia lokal). Commit `feat: scaffold MAIN portal foundation`. |
-| 2 BE chapters + leads | belum | – |
+| 2 BE chapters + leads | selesai | Migrasi `20261222100001..03` (chapters, lead_types, leads) + seeder `20261222000101` (3 bab MAIN + `GENERAL_CONTACT`); di DB QA migrate→undo×3→migrate lolos; `npm test` 56/56 lolos; curl QA: `GET /api/public/chapters` MAIN → 3 bab urut `[professional,manpower,hospitality]`, detail 200 & slug asing 404, `lead-types` → `GENERAL_CONTACT`, `POST /leads` 201 (id+status saja), nama kosong 400, honeypot 201 tanpa simpan (`count(leads)`=6 = 1 valid + 5 submit rate-test), request ke-6 → 429; admin MAIN CRUD bab + PATCH lead (`CONTACTED`, catatan) OK, admin PROFESSIONAL 403, tanpa token 401, `ipAddress`/`userAgent` tidak dikembalikan; `admin/stats` → `chapters=3`, `leads={total:6,NEW:5}`. `docs/API-GUIDE.md` diperbarui. Catatan: repo API berisi WIP lama yang belum di-commit, jadi batch ini belum di-commit di repo API. |
 | 3 Beranda final | belum | – |
 | 4 Halaman bab + About + Contact + Privacy | belum | – |
 | 5 CMS admin MAIN | belum | – |
