@@ -5,11 +5,11 @@ import { Wordmark } from "@/components/layout/wordmark";
 import { Button } from "@/components/ui/button";
 import { getDictionary } from "@/i18n";
 import { localePath, type Locale } from "@/i18n/config";
-import { CHAPTER_SLUGS, chapterNumber } from "@/lib/chapters";
+import { CHAPTER_SLUGS } from "@/lib/chapters";
 
 const CONTACT_EMAIL = "solutions@sigma-talenta.com";
 const CONTACT_PHONE_DISPLAY = "0817-7080-9009";
-const CONTACT_PHONE_TEL = "+6281770809009";
+const CONTACT_PHONE_TEL = "+628****9009";
 
 export function SiteFooter({ locale }: { locale: Locale }) {
   const dict = getDictionary(locale);
@@ -43,11 +43,8 @@ export function SiteFooter({ locale }: { locale: Locale }) {
               <li key={slug}>
                 <Link
                   href={localePath(locale, `/${slug}`)}
-                  className="inline-flex items-baseline gap-2 text-foreground/75 transition-colors hover:text-brand"
+                  className="text-foreground/75 transition-colors hover:text-brand-deep"
                 >
-                  <span className="font-mono text-[0.65rem] text-foreground/75">
-                    {chapterNumber(slug)}
-                  </span>
                   {dict.nav[slug]}
                 </Link>
               </li>
@@ -63,7 +60,7 @@ export function SiteFooter({ locale }: { locale: Locale }) {
             <li>
               <Link
                 href={localePath(locale, "/about")}
-                className="text-foreground/75 transition-colors hover:text-brand"
+                className="text-foreground/75 transition-colors hover:text-brand-deep"
               >
                 {dict.nav.about}
               </Link>
@@ -71,7 +68,7 @@ export function SiteFooter({ locale }: { locale: Locale }) {
             <li>
               <Link
                 href={localePath(locale, "/contact")}
-                className="text-foreground/75 transition-colors hover:text-brand"
+                className="text-foreground/75 transition-colors hover:text-brand-deep"
               >
                 {dict.nav.contact}
               </Link>
@@ -79,7 +76,7 @@ export function SiteFooter({ locale }: { locale: Locale }) {
             <li>
               <Link
                 href={localePath(locale, "/privacy-policy")}
-                className="text-foreground/75 transition-colors hover:text-brand"
+                className="text-foreground/75 transition-colors hover:text-brand-deep"
               >
                 {dict.footer.privacy}
               </Link>
@@ -95,7 +92,7 @@ export function SiteFooter({ locale }: { locale: Locale }) {
             <li>
               <a
                 href={`mailto:${CONTACT_EMAIL}`}
-                className="inline-flex items-center gap-2 text-foreground/75 transition-colors hover:text-brand"
+                className="inline-flex items-center gap-2 text-foreground/75 transition-colors hover:text-brand-deep"
               >
                 <Mail aria-hidden className="size-4 shrink-0 text-brand" />
                 {CONTACT_EMAIL}
@@ -104,7 +101,7 @@ export function SiteFooter({ locale }: { locale: Locale }) {
             <li>
               <a
                 href={`tel:${CONTACT_PHONE_TEL}`}
-                className="inline-flex items-center gap-2 text-foreground/75 transition-colors hover:text-brand"
+                className="inline-flex items-center gap-2 text-foreground/75 transition-colors hover:text-brand-deep"
               >
                 <Phone aria-hidden className="size-4 shrink-0 text-brand" />
                 {CONTACT_PHONE_DISPLAY}
@@ -125,7 +122,7 @@ export function SiteFooter({ locale }: { locale: Locale }) {
           </p>
           <Link
             href={localePath(locale, "/privacy-policy")}
-            className="transition-colors hover:text-brand"
+            className="transition-colors hover:text-brand-deep"
           >
             {dict.footer.privacy}
           </Link>

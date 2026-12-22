@@ -34,7 +34,7 @@ const DASHBOARD: NavItem = { title: "Dashboard", url: "/admin", icon: LayoutDash
 const SECTIONS: { label: string; items: NavItem[] }[] = [
   {
     label: "Portal",
-    items: [{ title: "Chapters", url: "/admin/chapters", icon: Puzzle }],
+    items: [{ title: "Divisions", url: "/admin/chapters", icon: Puzzle }],
   },
   {
     label: "Inbox",

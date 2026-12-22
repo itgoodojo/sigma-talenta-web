@@ -41,47 +41,47 @@ export default async function AboutPage({
 
   return (
     <>
-      {/* Header */}
+      {/* Header — centered */}
       <section className="relative overflow-hidden border-b border-border bg-paper">
         <div aria-hidden className="hero-grid-light pointer-events-none absolute inset-0" />
-        <Container className="relative py-12 sm:py-16">
+        <Container className="relative py-12 text-center sm:py-16">
           <p className="font-mono text-[0.7rem] font-medium uppercase tracking-[0.22em] text-brand-deep">
             {eyebrow}
           </p>
-          <h1 className="mt-4 max-w-3xl font-heading text-4xl font-semibold leading-[1.05] tracking-[-0.02em] text-ink sm:text-5xl">
+          <h1 className="mx-auto mt-4 max-w-3xl font-heading text-4xl font-semibold leading-[1.05] tracking-[-0.02em] text-ink sm:text-5xl">
             {title}
           </h1>
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-foreground/70 sm:text-lg">
+          <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-foreground/75 sm:text-lg">
             {lead}
           </p>
         </Container>
       </section>
 
-      {/* Story */}
+      {/* Story — centered */}
       <section>
-        <Container className="grid gap-6 py-14 sm:py-16 lg:grid-cols-[0.85fr_1.15fr] lg:gap-12">
-          <div className="min-w-0">
+        <Container className="py-14 sm:py-16">
+          <div className="mx-auto max-w-3xl text-center">
             <p className="font-mono text-[0.7rem] font-medium uppercase tracking-[0.22em] text-brand-deep">
               {story.eyebrow}
             </p>
             <h2 className="mt-3 font-heading text-2xl font-semibold tracking-[-0.01em] text-ink sm:text-3xl">
               {story.title}
             </h2>
-          </div>
-          <div className="min-w-0 space-y-4">
-            {story.paragraphs.map((paragraph) => (
-              <p key={paragraph} className="text-base leading-relaxed text-foreground/75">
-                {paragraph}
-              </p>
-            ))}
+            <div className="mt-6 space-y-4">
+              {story.paragraphs.map((paragraph) => (
+                <p key={paragraph} className="text-base leading-relaxed text-foreground/75">
+                  {paragraph}
+                </p>
+              ))}
+            </div>
           </div>
         </Container>
       </section>
 
-      {/* Values */}
+      {/* Values — centered cards */}
       <section className="border-y border-border bg-paper">
         <Container className="py-14 sm:py-16">
-          <div className="max-w-2xl">
+          <div className="mx-auto max-w-2xl text-center">
             <p className="font-mono text-[0.7rem] font-medium uppercase tracking-[0.22em] text-brand-deep">
               {values.eyebrow}
             </p>
@@ -89,38 +89,38 @@ export default async function AboutPage({
               {values.title}
             </h2>
           </div>
-          <ol className="mt-8 grid gap-x-10 gap-y-8 sm:grid-cols-2">
-            {values.points.map((point, index) => (
-              <li key={point.title} className="border-t border-border pt-5">
-                <span className="font-mono text-xs font-medium text-brand-deep">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <h3 className="mt-2 font-heading text-lg font-semibold tracking-[-0.01em] text-ink">
+          <ul className="mx-auto mt-8 grid max-w-4xl gap-4 sm:grid-cols-2">
+            {values.points.map((point) => (
+              <li
+                key={point.title}
+                className="rounded-2xl border border-border bg-card p-6 text-center"
+              >
+                <h3 className="font-heading text-lg font-semibold tracking-[-0.01em] text-ink">
                   {point.title}
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-foreground/70">{point.text}</p>
+                <p className="mt-2 text-sm leading-relaxed text-foreground/75">{point.text}</p>
               </li>
             ))}
-          </ol>
+          </ul>
         </Container>
       </section>
 
-      {/* Team */}
+      {/* Team — centered */}
       <section>
         <Container className="py-14 sm:py-16">
-          <div className="max-w-2xl">
+          <div className="mx-auto max-w-2xl text-center">
             <p className="font-mono text-[0.7rem] font-medium uppercase tracking-[0.22em] text-brand-deep">
               {team.eyebrow}
             </p>
             <h2 className="mt-3 font-heading text-2xl font-semibold tracking-[-0.01em] text-ink sm:text-3xl">
               {team.title}
             </h2>
-            <p className="mt-3 text-sm leading-relaxed text-foreground/70">{team.lead}</p>
+            <p className="mt-3 text-sm leading-relaxed text-foreground/75">{team.lead}</p>
           </div>
 
-          <ul className="mt-8 grid gap-6 sm:grid-cols-3">
+          <ul className="mx-auto mt-8 grid max-w-4xl gap-6 sm:grid-cols-3">
             {TEAM.map((member) => (
-              <li key={member.name}>
+              <li key={member.name} className="text-center">
                 <div className="overflow-hidden rounded-2xl border border-border bg-paper">
                   <Image
                     src={member.photo}
@@ -141,29 +141,31 @@ export default async function AboutPage({
         </Container>
       </section>
 
-      {/* Closing CTA */}
-      <section className="relative overflow-hidden bg-ink text-white">
+      {/* Closing CTA — centered */}
+      <section className="relative overflow-hidden bg-deep text-white">
         <div aria-hidden className="hero-grid pointer-events-none absolute inset-0 opacity-70" />
-        <Container className="relative flex flex-col gap-6 py-14 sm:py-16 lg:flex-row lg:items-center lg:justify-between">
-          <div className="max-w-xl">
-            <h2 className="font-heading text-3xl font-semibold leading-tight tracking-[-0.02em] sm:text-4xl">
-              {cta.title}
-            </h2>
-            <p className="mt-3 text-sm leading-relaxed text-white/70 sm:text-base">{cta.lead}</p>
-          </div>
-          <div className="flex flex-wrap items-center gap-3">
-            <Button asChild variant="brand" size="cta">
-              <Link href={localePath(locale, "/contact")}>
-                {cta.button}
-                <ArrowRight aria-hidden />
-              </Link>
-            </Button>
-            <Button asChild variant="brand-outline" size="cta">
-              <a href={`mailto:${CONTACT_EMAIL}`}>
-                <Mail aria-hidden />
-                {CONTACT_EMAIL}
-              </a>
-            </Button>
+        <Container className="relative py-14 sm:py-16">
+          <div className="mx-auto flex max-w-2xl flex-col items-center gap-6 text-center">
+            <div>
+              <h2 className="font-heading text-3xl font-semibold leading-tight tracking-[-0.02em] sm:text-4xl">
+                {cta.title}
+              </h2>
+              <p className="mt-3 text-sm leading-relaxed text-white/75 sm:text-base">{cta.lead}</p>
+            </div>
+            <div className="flex flex-wrap items-center justify-center gap-3">
+              <Button asChild variant="brand" size="cta">
+                <Link href={localePath(locale, "/contact")}>
+                  {cta.button}
+                  <ArrowRight aria-hidden />
+                </Link>
+              </Button>
+              <Button asChild variant="brand-outline" size="cta">
+                <a href={`mailto:${CONTACT_EMAIL}`}>
+                  <Mail aria-hidden />
+                  {CONTACT_EMAIL}
+                </a>
+              </Button>
+            </div>
           </div>
         </Container>
       </section>

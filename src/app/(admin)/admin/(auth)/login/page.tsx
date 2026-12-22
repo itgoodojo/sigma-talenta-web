@@ -11,7 +11,7 @@ import { Label } from "@/components/ui/label";
 const initialState: LoginState = {};
 
 const HIGHLIGHTS = [
-  "Three chapters of the portal",
+  "Three divisions of one company",
   "Contact leads inbox",
   "Media library",
 ];
@@ -23,7 +23,7 @@ export default function LoginPage() {
   return (
     <div className="grid min-h-screen flex-1 lg:grid-cols-[1.05fr_1fr]">
       {/* Brand panel */}
-      <div className="relative hidden overflow-hidden bg-ink p-12 text-secondary-foreground lg:flex lg:flex-col lg:justify-between">
+      <div className="relative hidden overflow-hidden bg-deep p-12 text-secondary-foreground lg:flex lg:flex-col lg:justify-between">
         <span
           aria-hidden
           className="hero-grid pointer-events-none absolute inset-0 opacity-60"
@@ -46,10 +46,10 @@ export default function LoginPage() {
             Admin console
           </p>
           <h2 className="mt-4 font-heading text-3xl font-semibold leading-[1.15] tracking-tight text-white xl:text-4xl">
-            The group portal, in one place.
+            The company portal, in one place.
           </h2>
           <p className="mt-4 text-sm leading-6 text-secondary-foreground/75">
-            Manage the three chapters, read contact leads, and keep the
+            Manage the three divisions, read contact leads, and keep the
             sigma-talenta.com portal up to date.
           </p>
           <ul className="mt-8 space-y-3 text-sm text-secondary-foreground/85">

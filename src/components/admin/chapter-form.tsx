@@ -42,7 +42,7 @@ export function ChapterForm({
     <form action={formAction} className="space-y-6">
       <FormSection
         title="Basics"
-        description="How the chapter is named everywhere on the portal."
+        description="How the division is named everywhere on the portal."
       >
         <FormGrid>
           <Field label="Name" htmlFor="name">
@@ -131,7 +131,7 @@ export function ChapterForm({
 
       <FormSection
         title="Links & appearance"
-        description="Where the chapter lives and how it is accented."
+        description="Where the division lives and how it is accented."
       >
         <FormGrid>
           <Field
@@ -193,7 +193,7 @@ export function ChapterForm({
 
       {state.error && <FormError message={state.error} />}
 
-      <FormActions cancelHref="/admin/chapters" pending={pending} submitLabel="Save chapter" />
+      <FormActions cancelHref="/admin/chapters" pending={pending} submitLabel="Save division" />
     </form>
   );
 }

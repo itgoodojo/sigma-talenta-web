@@ -4,7 +4,7 @@ import { usePathname } from "next/navigation";
 
 const LABELS: Record<string, string> = {
   "": "Dashboard",
-  chapters: "Chapters",
+  chapters: "Divisions",
   leads: "Leads",
   media: "Media",
 };

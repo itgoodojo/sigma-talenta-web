@@ -21,10 +21,6 @@ export function isChapterSlug(value: string): value is ChapterSlug {
   return (CHAPTER_SLUGS as readonly string[]).includes(value);
 }
 
-export function chapterNumber(slug: ChapterSlug): string {
-  return String(CHAPTER_SLUGS.indexOf(slug) + 1).padStart(2, "0");
-}
-
 export function chapterSubdomain(slug: ChapterSlug): string {
   return `https://${slug}.sigma-talenta.com`;
 }

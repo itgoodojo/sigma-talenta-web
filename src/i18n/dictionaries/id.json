@@ -1,23 +1,23 @@
 {
   "meta": {
-    "title": "Sigma Talenta — Satu grup, tiga bab spesialis",
-    "description": "Sigma Talenta adalah grup asal Indonesia dengan tiga bab spesialis: Professional untuk pajak, akuntansi, dan payroll; Manpower untuk pengelolaan tenaga kerja dan outsourcing; Hospitality untuk tim hotel, F&B, dan venue. Satu standar layanan."
+    "title": "Sigma Talenta — Satu perusahaan, tiga divisi spesialis",
+    "description": "Sigma Talenta adalah perusahaan asal Indonesia dengan tiga divisi spesialis: Professional untuk pajak, akuntansi, dan payroll; Manpower untuk pengelolaan tenaga kerja dan outsourcing; Hospitality untuk tim hotel, F&B, dan venue — satu perusahaan yang bertanggung jawab atas semuanya."
   },
   "nav": {
     "home": "Beranda",
-    "chapters": "Bab",
+    "chapters": "Divisi",
     "about": "Tentang",
     "contact": "Kontak",
     "primary": "Navigasi utama",
     "language": "Bahasa",
     "toggleMenu": "Buka/tutup menu",
     "logoAria": "Sigma Talenta — beranda",
-    "contactCta": "Hubungi grup",
+    "contactCta": "Hubungi perusahaan",
     "professional": "Professional",
     "manpower": "Manpower",
     "hospitality": "Hospitality",
     "chaptersMenu": {
-      "eyebrow": "Tiga bab",
+      "eyebrow": "Divisi kami",
       "all": "Bandingkan ketiganya",
       "items": {
         "professional": "Pajak, akuntansi & payroll",
@@ -27,8 +27,8 @@
     }
   },
   "footer": {
-    "description": "Satu grup yang bertanggung jawab menaungi tiga tim spesialis — back office keuangan, pengelolaan tenaga kerja, dan SDM hospitality.",
-    "chaptersTitle": "Bab",
+    "description": "Sigma Talenta adalah perusahaannya. Professional, Manpower, dan Hospitality adalah tiga divisi spesialisnya — dengan satu standar layanan.",
+    "chaptersTitle": "Divisi",
     "companyTitle": "Perusahaan",
     "contactTitle": "Kontak",
     "rights": "Seluruh hak dilindungi.",
@@ -39,36 +39,39 @@
     "address": "Jl. Bintaro Raya No. 8, Kebayoran Lama, Jakarta Selatan 12240, Indonesia"
   },
   "a11y": {
-    "skipToContent": "Langsung ke konten"
+    "skipToContent": "Langsung ke konten",
+    "toggleTheme": "Ganti mode terang / gelap"
   },
   "home": {
     "hero": {
-      "eyebrow": "Grup Sigma Talenta",
-      "titleLead": "Tiga bab spesialis.",
-      "titleAccent": "Satu grup yang bertanggung jawab.",
-      "lead": "Sigma Talenta menaungi tiga tim spesialis dalam satu atap — back office keuangan, pengelolaan tenaga kerja, dan SDM hospitality. Pilih bab yang sesuai kebutuhan Anda, dan pegang satu grup untuk hasil akhirnya.",
-      "chaptersCta": "Lihat ketiga bab",
-      "contactCta": "Hubungi grup",
-      "indexLabel": "Tiga bab kami"
+      "eyebrow": "Sigma Talenta",
+      "titleLead": "Satu perusahaan.",
+      "titleAccent": "Tiga divisi spesialis.",
+      "lead": "Sigma Talenta adalah perusahaan asal Indonesia yang didirikan oleh praktisi SDM. Tiga divisinya menangani operasi Anda secara menyeluruh — back office keuangan, pengelolaan tenaga kerja, dan SDM hospitality — dengan satu standar dan satu titik tanggung jawab.",
+      "divisionsCta": "Lihat ketiga divisi",
+      "contactCta": "Hubungi perusahaan",
+      "openLabel": "Buka divisi"
     },
     "facts": [
-      { "value": "03", "label": "Bab spesialis" },
-      { "value": "29", "label": "Organisasi klien" },
-      { "value": "01", "label": "Satu grup yang bertanggung jawab" }
+      {
+        "value": "3",
+        "label": "Divisi spesialis"
+      },
+      {
+        "value": "29",
+        "label": "Organisasi klien"
+      },
+      {
+        "value": "1",
+        "label": "Perusahaan yang bertanggung jawab"
+      }
     ],
-    "chapters": {
-      "eyebrow": "Bab kami",
-      "title": "Pilih bab yang sesuai kebutuhan.",
-      "lead": "Setiap bab punya tim, layanan, dan situsnya sendiri — jadi Anda bicara langsung dengan spesialis yang mengerjakan, sementara grup menanggung setiap komitmen.",
-      "range": "01 — 03",
-      "open": "Buka bab"
-    },
     "why": {
       "eyebrow": "Mengapa Sigma Talenta",
       "title": "Tertata untuk memberi hasil. Dijalankan oleh praktisi.",
       "quote": "Investasikan pada orang Anda, dan mereka akan berinvestasi pada bisnis Anda.",
       "quoteAuthor": "Richard Branson",
-      "cta": "Kenali kami",
+      "cta": "Kenali perusahaan",
       "points": [
         {
           "title": "SDM sebagai inti",
@@ -95,59 +98,58 @@
       "altLabel": "Klien yang bekerja sama dengan kami"
     },
     "about": {
-      "eyebrow": "Tentang Sigma Talenta",
-      "title": "Grup yang dibangun oleh praktisi.",
+      "eyebrow": "Tentang perusahaan",
+      "title": "Perusahaan yang dibangun oleh praktisi.",
       "lead": "Sigma Talenta didirikan oleh profesional SDM berpengalaman dengan satu misi: mendukung operasional bisnis melalui keahlian tenaga kerja dan profesional untuk mencapai keunggulan dan efisiensi operasional.",
-      "cta": "Selengkapnya tentang kami"
+      "cta": "Selengkapnya tentang perusahaan"
     },
     "cta": {
       "eyebrow": "Mulai percakapan",
-      "title": "Belum yakin bab mana yang cocok?",
-      "lead": "Ceritakan kebutuhan operasi Anda — kami arahkan ke bab dan tim yang tepat di dalam grup.",
-      "button": "Hubungi grup"
+      "title": "Belum yakin divisi mana yang cocok?",
+      "lead": "Ceritakan kebutuhan operasi Anda — kami arahkan ke divisi dan tim yang tepat.",
+      "button": "Hubungi perusahaan"
     }
   },
   "chapter": {
-    "eyebrow": "Bab",
+    "eyebrow": "Divisi",
     "breadcrumbHome": "Beranda",
     "backHome": "Kembali ke beranda",
-    "visitSite": "Kunjungi situs bab",
-    "allServices": "Lihat semua layanan di situs bab",
+    "visitSite": "Kunjungi situs divisi",
+    "allServices": "Lihat semua layanan di situs divisi",
     "glance": "Ringkasan",
     "facts": {
-      "chapter": "Bab",
-      "site": "Situs bab",
+      "site": "Situs divisi",
       "services": "Layanan terdaftar",
-      "contact": "Kontak grup"
+      "contact": "Kontak perusahaan"
     },
     "siteCard": {
-      "label": "Situs bab",
-      "note": "Bab ini memiliki tim, layanan, dan situsnya sendiri.",
-      "contactCta": "Hubungi grup"
+      "label": "Situs divisi",
+      "note": "Divisi ini punya tim, layanan, dan situsnya sendiri.",
+      "contactCta": "Hubungi perusahaan"
     },
     "services": {
       "eyebrow": "Layanan",
-      "title": "Lingkup bab ini",
-      "lead": "Diterbitkan tim bab di situsnya sendiri.",
+      "title": "Lingkup divisi ini",
+      "lead": "Diterbitkan tim divisi di situsnya sendiri.",
       "count": "{count} layanan",
       "emptyTitle": "Daftar layanan sedang disiapkan",
-      "emptyLead": "Bab ini sedang menerbitkan layanannya di situs sendiri. Kunjungi situs bab atau hubungi grup dan kami akan menghubungkan Anda dengan tim yang tepat."
+      "emptyLead": "Divisi ini sedang menerbitkan layanannya di situs sendiri. Kunjungi situs divisi atau hubungi perusahaan dan kami akan menghubungkan Anda dengan tim yang tepat."
     },
     "closing": {
-      "title": "Butuh bantuan bab ini?",
-      "lead": "Kunjungi situs bab untuk layanan, atau mulai dari grup dan kami arahkan ke tim yang tepat."
+      "title": "Butuh bantuan divisi ini?",
+      "lead": "Kunjungi situs divisi untuk layanan, atau mulai dari perusahaan dan kami arahkan ke tim yang tepat."
     }
   },
   "about": {
-    "eyebrow": "Tentang Sigma Talenta",
-    "title": "Grup yang dibangun oleh praktisi.",
+    "eyebrow": "Tentang perusahaan",
+    "title": "Perusahaan yang dibangun oleh praktisi.",
     "lead": "Didirikan oleh profesional SDM berpengalaman untuk mendukung operasional bisnis melalui keahlian tenaga kerja dan profesional, demi mencapai keunggulan dan efisiensi operasional.",
     "story": {
       "eyebrow": "Siapa kami",
-      "title": "Satu grup, tiga bab, satu standar.",
+      "title": "Satu perusahaan, tiga divisi, satu standar.",
       "paragraphs": [
-        "Sigma Talenta didirikan oleh sekelompok praktisi SDM yang bertahun-tahun menjalankan operasional SDM dan ingin menawarkannya sebagai layanan yang tertata. Kami membantu bisnis menghadapi tantangan nyata — mendirikan operasi, menutup kekurangan tenaga kerja sementara, dan mengerjakan proyek berbasis kebutuhan.",
-        "Grup ini kini menaungi tiga bab spesialis: Professional (pajak, akuntansi, pembukuan, manajemen keuangan, dan payroll), Manpower (payroll dan HR outsourcing, employer of record, engineering, dan layanan fasilitas), serta Hospitality (SDM dan operasi untuk hotel, restoran, dan venue). Setiap bab mempertahankan tim, layanan, dan situsnya sendiri, dengan satu standar layanan yang sama."
+        "Sigma Talenta adalah perusahaan asal Indonesia yang didirikan oleh sekelompok praktisi SDM yang bertahun-tahun menjalankan operasional SDM dan ingin menawarkannya sebagai layanan yang tertata. Kami membantu bisnis menghadapi tantangan nyata — mendirikan operasi, menutup kekurangan tenaga kerja sementara, dan mengerjakan proyek berbasis kebutuhan.",
+        "Perusahaan ini menaungi tiga divisi spesialis: Professional (pajak, akuntansi, pembukuan, manajemen keuangan, dan payroll), Manpower (payroll dan HR outsourcing, employer of record, engineering, dan layanan fasilitas), serta Hospitality (SDM dan operasi untuk hotel, restoran, dan venue). Setiap divisi punya tim dan situsnya sendiri, dengan satu standar perusahaan yang sama."
       ]
     },
     "values": {
@@ -174,20 +176,20 @@
     },
     "team": {
       "eyebrow": "Tim kami",
-      "title": "Orang-orang di balik grup ini.",
-      "lead": "Tim senior yang ringkas menetapkan standar untuk ketiga bab."
+      "title": "Orang-orang di balik perusahaan ini.",
+      "lead": "Tim senior yang ringkas menetapkan standar untuk ketiga divisi."
     },
     "cta": {
       "title": "Mari bicarakan operasi Anda.",
-      "lead": "Ceritakan di mana Anda butuh dukungan — kami akan menghubungkan Anda dengan bab yang tepat.",
-      "button": "Hubungi grup"
+      "lead": "Ceritakan di mana Anda butuh dukungan — kami akan menghubungkan Anda dengan divisi yang tepat.",
+      "button": "Hubungi perusahaan"
     }
   },
   "contact": {
     "eyebrow": "Kontak",
     "title": "Mari bicarakan kebutuhan Anda",
-    "lead": "Ceritakan kebutuhan operasi Anda. Anggota tim grup akan membalas dan menghubungkan Anda dengan bab yang tepat.",
-    "infoTitle": "Kontak grup",
+    "lead": "Ceritakan kebutuhan operasi Anda. Anggota tim Sigma Talenta akan membalas dan menghubungkan Anda dengan divisi yang tepat.",
+    "infoTitle": "Kontak perusahaan",
     "addressLabel": "Kantor",
     "emailLabel": "Email",
     "phoneLabel": "Telepon",

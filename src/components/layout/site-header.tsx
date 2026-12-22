@@ -7,6 +7,7 @@ import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { ArrowUpRight, ChevronDown, Menu, X } from "lucide-react";
 import { Container } from "@/components/layout/container";
 import { Wordmark } from "@/components/layout/wordmark";
+import { ThemeToggle } from "@/components/theme-toggle";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -75,7 +76,7 @@ function LanguageSwitcher({
             "rounded-full px-2.5 py-1 text-xs font-semibold uppercase tracking-wide transition-colors",
             block && "flex-1 py-1.5 text-center",
             loc === locale
-              ? "bg-ink text-secondary-foreground"
+              ? "bg-brand text-white"
               : "text-muted-foreground hover:text-foreground",
           )}
         >
@@ -214,15 +215,12 @@ export function SiteHeader() {
                   sideOffset={12}
                   className="w-[22rem] rounded-2xl border border-border/80 bg-popover/95 p-2 shadow-[0_24px_60px_-24px_rgba(18,51,44,0.45)] backdrop-blur-xl"
                 >
-                  <div className="flex items-center justify-between px-2.5 pb-1.5 pt-1.5">
+                  <div className="px-2.5 pb-1.5 pt-1.5">
                     <span className="font-mono text-[0.65rem] font-medium uppercase tracking-[0.18em] text-muted-foreground">
                       {menu.eyebrow}
                     </span>
-                    <span className="font-mono text-[0.65rem] text-muted-foreground">
-                      01 — 03
-                    </span>
                   </div>
-                  {CHAPTER_SLUGS.map((slug, index) => {
+                  {CHAPTER_SLUGS.map((slug) => {
                     const logo = CHAPTER_LOGOS[slug];
                     return (
                       <DropdownMenuItem
@@ -249,7 +247,7 @@ export function SiteHeader() {
                               {CHAPTER_NAMES[slug]}
                             </span>
                             <span className="mt-0.5 block truncate text-xs text-muted-foreground">
-                              {String(index + 1).padStart(2, "0")} · {menu.items[slug]}
+                              {menu.items[slug]}
                             </span>
                           </span>
                           <ArrowUpRight
@@ -283,6 +281,11 @@ export function SiteHeader() {
             </nav>
 
             <LanguageSwitcher className="hidden sm:flex" />
+
+            <ThemeToggle
+              label={dict.a11y.toggleTheme}
+              className="hidden sm:grid"
+            />
 
             <Button
               asChild
@@ -387,7 +390,10 @@ export function SiteHeader() {
               </div>
 
               <div className="mt-3 space-y-3 border-t border-border/70 px-1 pt-4">
-                <LanguageSwitcher block />
+                <div className="flex items-center justify-between gap-3">
+                  <LanguageSwitcher className="flex-1" />
+                  <ThemeToggle label={dict.a11y.toggleTheme} />
+                </div>
                 <Button
                   asChild
                   variant="brand"

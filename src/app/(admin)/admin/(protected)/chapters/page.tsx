@@ -18,7 +18,7 @@ import { PageHeader } from "@/components/page-header";
 import { EmptyState } from "@/components/empty-state";
 
 export const metadata: Metadata = {
-  title: "Chapters",
+  title: "Divisions",
 };
 
 const ACCENT_LABELS: Record<string, string> = {
@@ -39,15 +39,15 @@ export default async function AdminChaptersPage({
 
   const newBtn = (
     <Button asChild size="sm" className="h-9 rounded-full px-4">
-      <Link href="/admin/chapters/new">New chapter</Link>
+      <Link href="/admin/chapters/new">New division</Link>
     </Button>
   );
 
   return (
     <div>
       <PageHeader
-        title="Chapters"
-        description="The three doors of the portal — Professional, Manpower, and Hospitality. Edit the structured summary shown on sigma-talenta.com."
+        title="Divisions"
+        description="The three divisions of the company — Professional, Manpower and Hospitality. Edit the summary shown on sigma-talenta.com."
         action={newBtn}
       />
 
@@ -64,15 +64,15 @@ export default async function AdminChaptersPage({
           role="status"
           className="mt-4 rounded-xl border border-border bg-muted px-4 py-3 text-sm text-foreground"
         >
-          Chapter deleted.
+          Division deleted.
         </p>
       )}
 
       {chapters.length === 0 ? (
         <div className="mt-6">
           <EmptyState
-            title="No chapters yet"
-            description="Create the first chapter to show it on the portal."
+            title="No divisions yet"
+            description="Create the first division to show it on the portal."
             action={newBtn}
           />
         </div>
@@ -81,7 +81,7 @@ export default async function AdminChaptersPage({
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>Chapter</TableHead>
+                <TableHead>Division</TableHead>
                 <TableHead>Accent</TableHead>
                 <TableHead>Order</TableHead>
                 <TableHead>Status</TableHead>

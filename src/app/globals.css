@@ -2,6 +2,8 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
+@custom-variant dark (&:is(.dark .site-theme *));
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -24,13 +26,14 @@
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
-  /* Sigma Talenta group (parent) palette: pine ink + emerald */
+  /* Sigma Talenta company palette: pine ink + emerald */
   --color-brand: var(--brand);
   --color-brand-deep: var(--brand-deep);
   --color-brand-light: var(--brand-light);
   --color-ink: var(--ink);
+  --color-deep: var(--deep);
   --color-paper: var(--paper);
-  /* Chapter brand colors used on portal cards/marks */
+  /* Division brand colors used on portal cards/marks */
   --color-ch-professional: var(--ch-professional);
   --color-ch-professional-2: var(--ch-professional-2);
   --color-ch-manpower: var(--ch-manpower);
@@ -59,7 +62,7 @@
   --card-foreground: #14201c;
   --popover: #ffffff;
   --popover-foreground: #14201c;
-  /* Parent identity: deep pine ink + emerald — deliberately distinct from
+  /* Company identity: deep pine ink + emerald — deliberately distinct from
      Professional (blue/gold), Manpower (red/blue), Hospitality (aqua/blue). */
   --primary: #0f6b52;
   --primary-foreground: #ffffff;
@@ -77,6 +80,7 @@
   --brand-deep: #0a4d3b;
   --brand-light: #9fd8c0;
   --ink: #12332c;
+  --deep: #12332c;
   --paper: #f7f5ef;
   --ch-professional: #1e40af;
   --ch-professional-2: #bf8a1e;
@@ -93,6 +97,40 @@
   --sidebar-border: #ffffff1a;
   --sidebar-ring: #0f6b52;
   --radius: 0.75rem;
+}
+
+/* Dark theme — public site only (admin console stays light) */
+html.dark .site-theme {
+  --background: #0a1512;
+  --foreground: #e8f1ec;
+  --card: #10201b;
+  --card-foreground: #e8f1ec;
+  --popover: #10201b;
+  --popover-foreground: #e8f1ec;
+  --primary: #1f8f6c;
+  --primary-foreground: #ffffff;
+  --secondary: #0e2620;
+  --secondary-foreground: #e8f1ec;
+  --muted: #13251f;
+  --muted-foreground: #a6b8ae;
+  --accent: #143026;
+  --accent-foreground: #b5ead3;
+  --destructive: #f08a7e;
+  --border: #22382e;
+  --input: #2d473c;
+  --ring: #3fae8a;
+  --brand: #147a5c;
+  --brand-deep: #93ddc0;
+  --brand-light: #9fd8c0;
+  --ink: #e9f2ed;
+  --deep: #12332c;
+  --paper: #0d1b16;
+  --ch-professional: #86adff;
+  --ch-professional-2: #e3b45a;
+  --ch-manpower: #ff9084;
+  --ch-manpower-2: #92a9ff;
+  --ch-hospitality: #6bd6e8;
+  --ch-hospitality-2: #92a9ff;
 }
 
 @layer base {
@@ -113,10 +151,14 @@
   background-size: 24px 24px;
 }
 
-/* Decorative texture: mint dot grid (dark ink sections) */
+/* Decorative texture: mint dot grid (dark sections + dark theme) */
 .hero-grid {
   background-image: radial-gradient(rgba(159, 216, 192, 0.16) 1px, transparent 1px);
   background-size: 26px 26px;
+}
+
+html.dark .site-theme .hero-grid-light {
+  background-image: radial-gradient(rgba(159, 216, 192, 0.09) 1px, transparent 1px);
 }
 
 /* Subtle card hover lift */

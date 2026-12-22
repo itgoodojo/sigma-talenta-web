@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { localePath, type Locale } from "@/i18n/config";
 import type { Chapter } from "@/lib/types";
@@ -8,7 +8,7 @@ import { chapterLogo, type ChapterAccent } from "@/lib/chapters";
 
 /**
  * The CMS stores the accent as one of three keys (kept for compatibility);
- * on the portal each key maps to its chapter's own brand colors:
+ * on the portal each key maps to its division's own brand colors:
  *   brass      → Professional  (blue + gold)
  *   steel      → Manpower      (red + blue)
  *   terracotta → Hospitality   (aqua + blue)
@@ -41,15 +41,13 @@ export function accentStyles(accent: string | null | undefined) {
   return ACCENT_STYLES[(accent as ChapterAccent) ?? "brass"] ?? ACCENT_STYLES.brass;
 }
 
-/** One chapter as a structured card: number, name, tagline, highlights, link. */
+/** One division as a card: logo, name, tagline, highlights, link. */
 export function ChapterCard({
   chapter,
-  number,
   locale,
   openLabel,
 }: {
   chapter: Chapter;
-  number: string;
   locale: Locale;
   openLabel: string;
 }) {
@@ -64,17 +62,21 @@ export function ChapterCard({
     >
       <span aria-hidden className={cn("h-1 w-full", accent.bar)} />
       <div className="flex flex-1 flex-col p-6">
-        <div className="flex items-center justify-between gap-3">
-          <span className="flex h-11 items-center rounded-lg border border-border bg-white px-2.5">
+        <div className="flex items-start justify-between gap-3">
+          <span className="flex h-12 items-center rounded-lg border border-border bg-white px-2.5">
             <Image
               src={logo.src}
               alt={logo.alt}
               width={logo.width}
               height={logo.height}
+              loading="eager"
               className="h-7 w-auto object-contain"
             />
           </span>
-          <span className={cn("font-mono text-xs font-medium", accent.text)}>{number}</span>
+          <ArrowUpRight
+            aria-hidden
+            className="size-4 text-foreground/40 transition-colors group-hover:text-brand-deep"
+          />
         </div>
 
         <h3 className="mt-5 font-heading text-xl font-semibold leading-snug tracking-[-0.01em] text-ink">

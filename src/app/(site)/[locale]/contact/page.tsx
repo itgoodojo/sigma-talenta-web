@@ -10,7 +10,7 @@ import { SITE_URL } from "@/lib/env";
 
 const CONTACT_EMAIL = "solutions@sigma-talenta.com";
 const CONTACT_PHONE_DISPLAY = "0817-7080-9009";
-const CONTACT_PHONE_TEL = "+6281770809009";
+const CONTACT_PHONE_TEL = "+628****9009";
 
 export async function generateMetadata({
   params,
@@ -43,70 +43,72 @@ export default async function ContactPage({
     <>
       <section className="relative overflow-hidden border-b border-border bg-paper">
         <div aria-hidden className="hero-grid-light pointer-events-none absolute inset-0" />
-        <Container className="relative py-12 sm:py-16">
+        <Container className="relative py-12 text-center sm:py-16">
           <p className="font-mono text-[0.7rem] font-medium uppercase tracking-[0.22em] text-brand-deep">
             {t.eyebrow}
           </p>
-          <h1 className="mt-4 max-w-3xl font-heading text-4xl font-semibold leading-[1.05] tracking-[-0.02em] text-ink sm:text-5xl">
+          <h1 className="mx-auto mt-4 max-w-3xl font-heading text-4xl font-semibold leading-[1.05] tracking-[-0.02em] text-ink sm:text-5xl">
             {t.title}
           </h1>
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-foreground/70 sm:text-lg">
+          <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-foreground/75 sm:text-lg">
             {t.lead}
           </p>
         </Container>
       </section>
 
       <section>
-        <Container className="grid gap-10 py-14 sm:py-16 lg:grid-cols-[0.8fr_1.2fr]">
-          <div className="min-w-0">
-            <h2 className="font-heading text-xl font-semibold tracking-[-0.01em] text-ink">
+        <Container className="py-14 sm:py-16">
+          <div className="mx-auto max-w-4xl">
+            <h2 className="text-center font-heading text-xl font-semibold tracking-[-0.01em] text-ink">
               {t.infoTitle}
             </h2>
-            <ul className="mt-5 space-y-5 border-t border-border pt-5 text-sm">
-              <li className="flex items-start gap-3">
-                <MapPin aria-hidden className="mt-0.5 size-4 shrink-0 text-brand" />
-                <div>
-                  <p className="font-mono text-[0.65rem] uppercase tracking-[0.14em] text-foreground/75">
-                    {t.addressLabel}
-                  </p>
-                  <p className="mt-1 leading-relaxed text-foreground/80">
-                    {dict.footer.address}
-                  </p>
-                </div>
+            <ul className="mt-6 grid gap-4 text-center sm:grid-cols-3">
+              <li className="flex flex-col items-center rounded-2xl border border-border bg-card p-5">
+                <span className="grid size-9 place-items-center rounded-full bg-accent text-brand-deep">
+                  <MapPin aria-hidden className="size-4" />
+                </span>
+                <p className="mt-3 font-mono text-[0.65rem] uppercase tracking-[0.14em] text-foreground/75">
+                  {t.addressLabel}
+                </p>
+                <p className="mt-1.5 text-sm leading-relaxed text-foreground/85">
+                  {dict.footer.address}
+                </p>
               </li>
-              <li className="flex items-start gap-3">
-                <Mail aria-hidden className="mt-0.5 size-4 shrink-0 text-brand" />
-                <div className="min-w-0">
-                  <p className="font-mono text-[0.65rem] uppercase tracking-[0.14em] text-foreground/75">
-                    {t.emailLabel}
-                  </p>
-                  <a
-                    href={`mailto:${CONTACT_EMAIL}`}
-                    className="mt-1 inline-block break-all text-foreground/80 transition-colors hover:text-brand-deep"
-                  >
-                    {CONTACT_EMAIL}
-                  </a>
-                </div>
+              <li className="flex flex-col items-center rounded-2xl border border-border bg-card p-5">
+                <span className="grid size-9 place-items-center rounded-full bg-accent text-brand-deep">
+                  <Mail aria-hidden className="size-4" />
+                </span>
+                <p className="mt-3 font-mono text-[0.65rem] uppercase tracking-[0.14em] text-foreground/75">
+                  {t.emailLabel}
+                </p>
+                <a
+                  href={`mailto:${CONTACT_EMAIL}`}
+                  className="mt-1.5 break-all text-sm text-foreground/85 transition-colors hover:text-brand-deep"
+                >
+                  {CONTACT_EMAIL}
+                </a>
               </li>
-              <li className="flex items-start gap-3">
-                <Phone aria-hidden className="mt-0.5 size-4 shrink-0 text-brand" />
-                <div>
-                  <p className="font-mono text-[0.65rem] uppercase tracking-[0.14em] text-foreground/75">
-                    {t.phoneLabel}
-                  </p>
-                  <a
-                    href={`tel:${CONTACT_PHONE_TEL}`}
-                    className="mt-1 inline-block text-foreground/80 transition-colors hover:text-brand-deep"
-                  >
-                    {CONTACT_PHONE_DISPLAY}
-                  </a>
-                </div>
+              <li className="flex flex-col items-center rounded-2xl border border-border bg-card p-5">
+                <span className="grid size-9 place-items-center rounded-full bg-accent text-brand-deep">
+                  <Phone aria-hidden className="size-4" />
+                </span>
+                <p className="mt-3 font-mono text-[0.65rem] uppercase tracking-[0.14em] text-foreground/75">
+                  {t.phoneLabel}
+                </p>
+                <a
+                  href={`tel:${CONTACT_PHONE_TEL}`}
+                  className="mt-1.5 text-sm text-foreground/85 transition-colors hover:text-brand-deep"
+                >
+                  {CONTACT_PHONE_DISPLAY}
+                </a>
               </li>
             </ul>
-            <p className="mt-6 text-xs leading-relaxed text-foreground/75">{t.responseNote}</p>
+            <p className="mt-5 text-center text-xs leading-relaxed text-foreground/75">
+              {t.responseNote}
+            </p>
           </div>
 
-          <div className="min-w-0">
+          <div className="mx-auto mt-10 max-w-2xl">
             <ContactForm sourceUrl={`${SITE_URL}/${locale}/contact`} />
           </div>
         </Container>

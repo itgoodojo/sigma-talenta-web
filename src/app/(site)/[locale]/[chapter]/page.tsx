@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Mail } from "lucide-react";
@@ -14,7 +15,7 @@ import {
   CHAPTER_ACCENTS,
   CHAPTER_NAMES,
   CHAPTER_SLUGS,
-  chapterNumber,
+  chapterLogo,
   chapterSubdomain,
   isChapterSlug,
   type ChapterSlug,
@@ -22,7 +23,6 @@ import {
 import { cn } from "@/lib/utils";
 
 const CONTACT_EMAIL = "solutions@sigma-talenta.com";
-const TOTAL = String(CHAPTER_SLUGS.length).padStart(2, "0");
 
 export function generateStaticParams() {
   return CHAPTER_SLUGS.map((chapter) => ({ chapter }));
@@ -48,13 +48,13 @@ function fallbackChapter(slug: ChapterSlug): Chapter {
   };
 }
 
-/** null = the API explicitly says this chapter does not exist (→ 404). */
+/** null = the API explicitly says this division does not exist (→ 404). */
 async function loadChapter(slug: ChapterSlug): Promise<Chapter | null> {
   try {
     return await getPublic<Chapter>(`/chapters/${slug}`);
   } catch (err) {
     if (err instanceof ApiRequestError && err.status === 404) return null;
-    console.error(`Failed to load chapter "${slug}", using static fallback:`, err);
+    console.error(`Failed to load division "${slug}", using static fallback:`, err);
     return fallbackChapter(slug);
   }
 }
@@ -107,16 +107,19 @@ export default async function ChapterPage({
   const accent = accentStyles(chapter.accent);
   const siteUrl = chapter.subdomainUrl ?? chapterSubdomain(chapterSlug);
   const host = siteUrl.replace(/^https?:\/\//, "").replace(/\/$/, "");
-  const number = chapterNumber(chapterSlug);
   const highlights = chapter.highlights ?? [];
+  const logo = chapterLogo(chapterSlug);
 
   return (
     <>
-      {/* Header + structured facts */}
+      {/* Header + structured facts — centered */}
       <section className="relative overflow-hidden border-b border-border bg-paper">
         <div aria-hidden className="hero-grid-light pointer-events-none absolute inset-0" />
-        <Container className="relative py-12 sm:py-16">
-          <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-xs text-foreground/75">
+        <Container className="relative py-12 text-center sm:py-16">
+          <nav
+            aria-label="Breadcrumb"
+            className="flex flex-wrap items-center justify-center gap-2 text-xs text-foreground/75"
+          >
             <Link
               href={localePath(locale as Locale, "/")}
               className="transition-colors hover:text-brand-deep"
@@ -124,32 +127,35 @@ export default async function ChapterPage({
               {copy.breadcrumbHome}
             </Link>
             <span aria-hidden>/</span>
-            <span aria-current="page" className="text-foreground/80">
+            <span aria-current="page" className="text-foreground/85">
               {chapter.name}
             </span>
           </nav>
 
-          <p className="mt-8 font-mono text-[0.7rem] font-medium uppercase tracking-[0.22em] text-brand-deep">
-            {copy.eyebrow} {number} / {TOTAL} · {dict.nav[chapterSlug]}
+          <span className="mx-auto mt-8 flex h-14 w-32 items-center justify-center rounded-xl border border-border bg-white px-3">
+            <Image
+              src={logo.src}
+              alt={logo.alt}
+              width={logo.width}
+              height={logo.height}
+              loading="eager"
+              className="h-8 w-auto object-contain"
+            />
+          </span>
+
+          <p className="mt-6 font-mono text-[0.7rem] font-medium uppercase tracking-[0.22em] text-brand-deep">
+            {copy.eyebrow} · {dict.nav[chapterSlug]}
           </p>
-          <h1 className="mt-4 max-w-3xl font-heading text-4xl font-semibold leading-[1.05] tracking-[-0.02em] text-ink sm:text-5xl">
+          <h1 className="mx-auto mt-4 max-w-3xl font-heading text-4xl font-semibold leading-[1.05] tracking-[-0.02em] text-ink sm:text-5xl">
             {chapter.name}
           </h1>
           {chapter.tagline ? (
-            <p className="mt-4 max-w-2xl text-lg leading-relaxed text-foreground/75">
+            <p className="mx-auto mt-4 max-w-2xl text-lg leading-relaxed text-foreground/75">
               {chapter.tagline}
             </p>
           ) : null}
 
-          <dl className="mt-10 grid grid-cols-1 gap-x-8 gap-y-5 border-t border-border/70 pt-6 sm:grid-cols-2 lg:grid-cols-4">
-            <div>
-              <dt className="font-mono text-[0.65rem] uppercase tracking-[0.14em] text-foreground/75">
-                {copy.facts.chapter}
-              </dt>
-              <dd className="mt-1.5 font-mono text-sm text-ink">
-                {number} / {TOTAL}
-              </dd>
-            </div>
+          <dl className="mx-auto mt-10 grid max-w-4xl grid-cols-1 gap-6 border-t border-border/70 pt-6 sm:grid-cols-3">
             <div className="min-w-0">
               <dt className="font-mono text-[0.65rem] uppercase tracking-[0.14em] text-foreground/75">
                 {copy.facts.site}
@@ -164,16 +170,17 @@ export default async function ChapterPage({
               <dt className="font-mono text-[0.65rem] uppercase tracking-[0.14em] text-foreground/75">
                 {copy.facts.services}
               </dt>
-              <dd className="mt-1.5 font-mono text-sm text-ink">
-                {String(services.length).padStart(2, "0")}
-              </dd>
+              <dd className="mt-1.5 font-mono text-sm text-ink">{services.length}</dd>
             </div>
             <div>
               <dt className="font-mono text-[0.65rem] uppercase tracking-[0.14em] text-foreground/75">
                 {copy.facts.contact}
               </dt>
               <dd className="mt-1.5 truncate text-sm">
-                <a href={`mailto:${CONTACT_EMAIL}`} className="text-brand-deep transition-colors hover:text-ink">
+                <a
+                  href={`mailto:${CONTACT_EMAIL}`}
+                  className="text-brand-deep transition-colors hover:text-ink"
+                >
                   {CONTACT_EMAIL}
                 </a>
               </dd>
@@ -182,10 +189,10 @@ export default async function ChapterPage({
         </Container>
       </section>
 
-      {/* At a glance + chapter site card */}
+      {/* At a glance + division site card — centered */}
       <section>
-        <Container className="grid gap-10 py-14 sm:py-16 lg:grid-cols-[1.15fr_0.85fr]">
-          <div className="min-w-0">
+        <Container className="py-14 sm:py-16">
+          <div className="mx-auto max-w-3xl text-center">
             <p className="font-mono text-[0.7rem] font-medium uppercase tracking-[0.22em] text-brand-deep">
               {copy.glance}
             </p>
@@ -196,7 +203,7 @@ export default async function ChapterPage({
             ) : null}
 
             {highlights.length > 0 ? (
-              <ul className="mt-8 grid gap-3 sm:grid-cols-2">
+              <ul className="mt-8 grid gap-3 text-left sm:grid-cols-2">
                 {highlights.map((item) => (
                   <li
                     key={item}
@@ -213,81 +220,75 @@ export default async function ChapterPage({
             ) : null}
           </div>
 
-          <aside className="min-w-0">
-            <div className="overflow-hidden rounded-2xl border border-border bg-card">
-              <span aria-hidden className={cn("block h-1 w-full", accent.bar)} />
-              <div className="p-6">
-                <p className="font-mono text-[0.65rem] uppercase tracking-[0.16em] text-foreground/75">
-                  {copy.siteCard.label}
-                </p>
-                <p className="mt-2 break-all font-heading text-xl font-semibold tracking-[-0.01em] text-ink">
-                  {host}
-                </p>
-                <p className="mt-3 text-sm leading-relaxed text-foreground/70">
-                  {copy.siteCard.note}
-                </p>
-                <div className="mt-6 flex flex-wrap gap-3">
-                  <Button asChild variant="brand" size="cta">
-                    <a href={siteUrl}>
-                      {copy.visitSite}
-                      <ArrowUpRight aria-hidden />
-                    </a>
-                  </Button>
-                  <Button asChild variant="brand-outline" size="cta">
-                    <Link href={localePath(locale as Locale, "/contact")}>
-                      {copy.siteCard.contactCta}
-                    </Link>
-                  </Button>
-                </div>
+          <div className="mx-auto mt-10 max-w-xl overflow-hidden rounded-2xl border border-border bg-card text-center">
+            <span aria-hidden className={cn("block h-1 w-full", accent.bar)} />
+            <div className="p-6 sm:p-7">
+              <p className="font-mono text-[0.65rem] uppercase tracking-[0.16em] text-foreground/75">
+                {copy.siteCard.label}
+              </p>
+              <p className="mt-2 break-all font-heading text-xl font-semibold tracking-[-0.01em] text-ink">
+                {host}
+              </p>
+              <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-foreground/75">
+                {copy.siteCard.note}
+              </p>
+              <div className="mt-6 flex flex-wrap justify-center gap-3">
+                <Button asChild variant="brand" size="cta">
+                  <a href={siteUrl}>
+                    {copy.visitSite}
+                    <ArrowUpRight aria-hidden />
+                  </a>
+                </Button>
+                <Button asChild variant="brand-outline" size="cta">
+                  <Link href={localePath(locale as Locale, "/contact")}>
+                    {copy.siteCard.contactCta}
+                  </Link>
+                </Button>
               </div>
             </div>
-          </aside>
+          </div>
         </Container>
       </section>
 
-      {/* Services published by this chapter */}
+      {/* Services published by this division — centered */}
       <section className="border-y border-border bg-paper">
         <Container className="py-14 sm:py-16">
-          <div className="flex flex-col gap-3 border-b border-border pb-6 sm:flex-row sm:items-end sm:justify-between">
-            <div className="max-w-2xl">
-              <p className="font-mono text-[0.7rem] font-medium uppercase tracking-[0.22em] text-brand-deep">
-                {copy.services.eyebrow}
-              </p>
-              <h2 className="mt-3 font-heading text-2xl font-semibold tracking-[-0.01em] text-ink sm:text-3xl">
-                {copy.services.title}
-              </h2>
-              <p className="mt-3 text-sm leading-relaxed text-foreground/70">
-                {copy.services.lead}
-              </p>
-            </div>
-            <span className="shrink-0 font-mono text-xs text-foreground/75">
+          <div className="mx-auto max-w-2xl text-center">
+            <p className="font-mono text-[0.7rem] font-medium uppercase tracking-[0.22em] text-brand-deep">
+              {copy.services.eyebrow}
+            </p>
+            <h2 className="mt-3 font-heading text-2xl font-semibold tracking-[-0.01em] text-ink sm:text-3xl">
+              {copy.services.title}
+            </h2>
+            <p className="mt-3 text-sm leading-relaxed text-foreground/75">
+              {copy.services.lead}
+            </p>
+            <p className="mt-3 font-mono text-xs text-foreground/75">
               {formatMessage(copy.services.count, { count: services.length })}
-            </span>
+            </p>
           </div>
 
           {services.length > 0 ? (
             <>
-              <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                {services.map((service, index) => (
+              <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                {services.map((service) => (
                   <li
                     key={service.id}
-                    className="flex h-full flex-col rounded-2xl border border-border bg-card p-5"
+                    className="flex h-full flex-col items-center rounded-2xl border border-border bg-card p-6 text-center"
                   >
-                    <span className={cn("font-mono text-[0.65rem] font-medium", accent.text)}>
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
-                    <h3 className="mt-3 font-heading text-base font-semibold leading-snug tracking-[-0.01em] text-ink">
+                    <span aria-hidden className={cn("h-1 w-8 rounded-full", accent.dot)} />
+                    <h3 className="mt-4 font-heading text-base font-semibold leading-snug tracking-[-0.01em] text-ink">
                       {service.title}
                     </h3>
                     {service.shortDescription ? (
-                      <p className="mt-2 text-sm leading-relaxed text-foreground/70">
+                      <p className="mt-2 text-sm leading-relaxed text-foreground/75">
                         {service.shortDescription}
                       </p>
                     ) : null}
                   </li>
                 ))}
               </ul>
-              <div className="mt-8">
+              <div className="mt-8 flex justify-center">
                 <Button asChild variant="brand-outline" size="cta">
                   <a href={siteUrl}>
                     {copy.allServices}
@@ -297,14 +298,14 @@ export default async function ChapterPage({
               </div>
             </>
           ) : (
-            <div className="mt-8 rounded-2xl border border-dashed border-border bg-card p-8 sm:p-10">
+            <div className="mx-auto mt-8 max-w-2xl rounded-2xl border border-dashed border-border bg-card p-8 text-center sm:p-10">
               <h3 className="font-heading text-lg font-semibold tracking-[-0.01em] text-ink">
                 {copy.services.emptyTitle}
               </h3>
-              <p className="mt-2 max-w-xl text-sm leading-relaxed text-foreground/70">
+              <p className="mx-auto mt-2 max-w-xl text-sm leading-relaxed text-foreground/75">
                 {copy.services.emptyLead}
               </p>
-              <div className="mt-6 flex flex-wrap gap-3">
+              <div className="mt-6 flex flex-wrap justify-center gap-3">
                 <Button asChild variant="brand" size="cta">
                   <a href={siteUrl}>
                     {copy.visitSite}
@@ -322,26 +323,19 @@ export default async function ChapterPage({
         </Container>
       </section>
 
-      {/* Closing CTA */}
+      {/* Closing CTA — centered */}
       <section>
         <Container className="py-14 sm:py-16">
-          <div className="flex flex-col gap-6 rounded-2xl border border-border bg-card p-8 sm:p-10 lg:flex-row lg:items-center lg:justify-between">
+          <div className="mx-auto flex max-w-3xl flex-col items-center gap-6 rounded-2xl border border-border bg-card p-8 text-center sm:p-10">
             <div className="max-w-xl">
               <h2 className="font-heading text-2xl font-semibold tracking-[-0.01em] text-ink">
                 {copy.closing.title}
               </h2>
-              <p className="mt-2 text-sm leading-relaxed text-foreground/70">
+              <p className="mt-2 text-sm leading-relaxed text-foreground/75">
                 {copy.closing.lead}
               </p>
-              <Link
-                href={localePath(locale as Locale, "/")}
-                className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-brand-deep transition-colors hover:text-ink"
-              >
-                <ArrowLeft aria-hidden className="size-4" />
-                {copy.backHome}
-              </Link>
             </div>
-            <div className="flex flex-wrap items-center gap-3">
+            <div className="flex flex-wrap items-center justify-center gap-3">
               <Button asChild variant="brand" size="cta">
                 <a href={siteUrl}>
                   {copy.visitSite}
@@ -355,6 +349,13 @@ export default async function ChapterPage({
                 </a>
               </Button>
             </div>
+            <Link
+              href={localePath(locale as Locale, "/")}
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-brand-deep transition-colors hover:text-ink"
+            >
+              <ArrowLeft aria-hidden className="size-4" />
+              {copy.backHome}
+            </Link>
           </div>
         </Container>
       </section>

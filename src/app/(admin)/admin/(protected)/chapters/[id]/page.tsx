@@ -7,7 +7,7 @@ import { ChapterForm } from "@/components/admin/chapter-form";
 import { AdminFormShell } from "@/components/admin/admin-form-shell";
 
 export const metadata: Metadata = {
-  title: "Edit chapter",
+  title: "Edit division",
 };
 
 export default async function EditChapterPage({
@@ -26,7 +26,7 @@ export default async function EditChapterPage({
   }
 
   return (
-    <AdminFormShell title="Edit chapter" backHref="/admin/chapters">
+    <AdminFormShell title="Edit division" backHref="/admin/chapters">
       <ChapterForm action={updateChapter.bind(null, id)} initial={chapter} />
     </AdminFormShell>
   );

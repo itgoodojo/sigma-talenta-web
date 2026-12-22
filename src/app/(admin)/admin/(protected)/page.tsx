@@ -33,9 +33,9 @@ export default async function AdminDashboard() {
 
   const tiles = [
     {
-      title: "Chapters",
+      title: "Divisions",
       value: stats ? stats.chapters : null,
-      sub: "Portal chapters",
+      sub: "Company divisions",
       href: "/admin/chapters",
       icon: Puzzle,
     },

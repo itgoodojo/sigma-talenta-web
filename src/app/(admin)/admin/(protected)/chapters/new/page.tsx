@@ -4,12 +4,12 @@ import { ChapterForm } from "@/components/admin/chapter-form";
 import { AdminFormShell } from "@/components/admin/admin-form-shell";
 
 export const metadata: Metadata = {
-  title: "New chapter",
+  title: "New division",
 };
 
 export default function NewChapterPage() {
   return (
-    <AdminFormShell title="New chapter" backHref="/admin/chapters">
+    <AdminFormShell title="New division" backHref="/admin/chapters">
       <ChapterForm action={createChapter} />
     </AdminFormShell>
   );

@@ -1,23 +1,23 @@
 {
   "meta": {
-    "title": "Sigma Talenta — One group, three specialist chapters",
-    "description": "Sigma Talenta is an Indonesian group of three specialist chapters: Professional for tax, accounting and payroll; Manpower for managed workforce and outsourcing; Hospitality for hotel, F&B and venue teams. One standard of delivery."
+    "title": "Sigma Talenta — One company, three specialist divisions",
+    "description": "Sigma Talenta is an Indonesian company running three specialist divisions: Professional for tax, accounting and payroll, Manpower for managed workforce and outsourcing, and Hospitality for hotel, F&B and venue teams — one company accountable for all of it."
   },
   "nav": {
     "home": "Home",
-    "chapters": "Chapters",
+    "chapters": "Divisions",
     "about": "About",
     "contact": "Contact",
     "primary": "Primary navigation",
     "language": "Language",
     "toggleMenu": "Toggle menu",
     "logoAria": "Sigma Talenta — home",
-    "contactCta": "Talk to the group",
+    "contactCta": "Talk to the company",
     "professional": "Professional",
     "manpower": "Manpower",
     "hospitality": "Hospitality",
     "chaptersMenu": {
-      "eyebrow": "Three chapters",
+      "eyebrow": "Our divisions",
       "all": "Compare all three",
       "items": {
         "professional": "Tax, accounting & payroll",
@@ -27,8 +27,8 @@
     }
   },
   "footer": {
-    "description": "One accountable group behind three specialist teams — finance back office, managed workforce, and hospitality people.",
-    "chaptersTitle": "Chapters",
+    "description": "Sigma Talenta is the company. Professional, Manpower and Hospitality are its three specialist divisions — one team standard across all of them.",
+    "chaptersTitle": "Divisions",
     "companyTitle": "Company",
     "contactTitle": "Contact",
     "rights": "All rights reserved.",
@@ -39,36 +39,39 @@
     "address": "Jl. Bintaro Raya No. 8, Kebayoran Lama, Jakarta Selatan 12240, Indonesia"
   },
   "a11y": {
-    "skipToContent": "Skip to content"
+    "skipToContent": "Skip to content",
+    "toggleTheme": "Switch light / dark theme"
   },
   "home": {
     "hero": {
-      "eyebrow": "Sigma Talenta Group",
-      "titleLead": "Three specialist chapters.",
-      "titleAccent": "One accountable group.",
-      "lead": "Sigma Talenta brings together three specialist teams under one roof — finance back office, managed workforce, and hospitality people. Work with the chapter that fits your need, and hold one group accountable for the result.",
-      "chaptersCta": "Meet the chapters",
-      "contactCta": "Talk to the group",
-      "indexLabel": "The three chapters"
+      "eyebrow": "Sigma Talenta",
+      "titleLead": "One company.",
+      "titleAccent": "Three specialist divisions.",
+      "lead": "Sigma Talenta is an Indonesian company founded by HR practitioners. Its three divisions cover your operation end to end — finance back office, managed workforce, and hospitality people — with one standard and one point of accountability.",
+      "divisionsCta": "See the divisions",
+      "contactCta": "Talk to the company",
+      "openLabel": "Open division"
     },
     "facts": [
-      { "value": "03", "label": "Specialist chapters" },
-      { "value": "29", "label": "Client organisations" },
-      { "value": "01", "label": "Accountable group" }
+      {
+        "value": "3",
+        "label": "Specialist divisions"
+      },
+      {
+        "value": "29",
+        "label": "Client organisations"
+      },
+      {
+        "value": "1",
+        "label": "Company accountable"
+      }
     ],
-    "chapters": {
-      "eyebrow": "The chapters",
-      "title": "Choose the chapter that fits the work.",
-      "lead": "Every chapter runs its own team, its own services and its own website — so you speak directly with the specialists doing the work, while the group stands behind every commitment.",
-      "range": "01 — 03",
-      "open": "Open chapter"
-    },
     "why": {
       "eyebrow": "Why Sigma Talenta",
       "title": "Structured to deliver. Run by practitioners.",
       "quote": "Invest in your people, and they will invest in your business.",
       "quoteAuthor": "Richard Branson",
-      "cta": "Get to know us",
+      "cta": "Get to know the company",
       "points": [
         {
           "title": "HR at the core",
@@ -95,59 +98,58 @@
       "altLabel": "Clients we work with"
     },
     "about": {
-      "eyebrow": "About Sigma Talenta",
-      "title": "A group built by practitioners.",
+      "eyebrow": "About the company",
+      "title": "A company built by practitioners.",
       "lead": "Sigma Talenta was founded by seasoned HR professionals with one mission: support business operations with the manpower and professional expertise needed to reach operational excellence and efficiency.",
-      "cta": "More about us"
+      "cta": "More about the company"
     },
     "cta": {
       "eyebrow": "Start a conversation",
-      "title": "Not sure which chapter fits?",
-      "lead": "Tell us what your operation needs — we will point you to the right chapter and the right team.",
-      "button": "Talk to the group"
+      "title": "Not sure which division fits?",
+      "lead": "Tell us what your operation needs — we will point you to the right division and the right team.",
+      "button": "Talk to the company"
     }
   },
   "chapter": {
-    "eyebrow": "Chapter",
+    "eyebrow": "Division",
     "breadcrumbHome": "Home",
     "backHome": "Back to home",
-    "visitSite": "Visit chapter site",
-    "allServices": "See all services on the chapter site",
+    "visitSite": "Visit division site",
+    "allServices": "See all services on the division site",
     "glance": "At a glance",
     "facts": {
-      "chapter": "Chapter",
-      "site": "Chapter site",
+      "site": "Division site",
       "services": "Services listed",
-      "contact": "Group contact"
+      "contact": "Company contact"
     },
     "siteCard": {
-      "label": "Chapter site",
-      "note": "This chapter runs its own team, its own services and its own website.",
-      "contactCta": "Talk to the group"
+      "label": "Division site",
+      "note": "This division runs its own team, its own services and its own website.",
+      "contactCta": "Talk to the company"
     },
     "services": {
       "eyebrow": "Services",
-      "title": "What this chapter covers",
-      "lead": "Published by the chapter team on its own site.",
+      "title": "What this division covers",
+      "lead": "Published by the division team on its own site.",
       "count": "{count} services",
       "emptyTitle": "Service list is being prepared",
-      "emptyLead": "This chapter is publishing its services on its own site. Visit the chapter site or contact the group and we will connect you with the right team."
+      "emptyLead": "This division is publishing its services on its own site. Visit the division site or contact the company and we will connect you with the right team."
     },
     "closing": {
-      "title": "Need this chapter’s help?",
-      "lead": "Visit the chapter site for services, or start with the group and we will connect you with the right team."
+      "title": "Need this division’s help?",
+      "lead": "Visit the division site for services, or start with the company and we will connect you with the right team."
     }
   },
   "about": {
-    "eyebrow": "About Sigma Talenta",
-    "title": "A group built by practitioners.",
+    "eyebrow": "About the company",
+    "title": "A company built by practitioners.",
     "lead": "Established by seasoned HR professionals to support business operations with the manpower and professional expertise needed to achieve operational excellence and efficiency.",
     "story": {
       "eyebrow": "Who we are",
-      "title": "One group, three chapters, one standard.",
+      "title": "One company, three divisions, one standard.",
       "paragraphs": [
-        "Sigma Talenta was founded by a group of HR practitioners who had spent years running people operations and wanted to offer them as a structured service. We help businesses facing real challenges — setting up operations, covering temporary manpower shortages, and delivering project-based work.",
-        "The group now brings together three specialist chapters: Professional (tax, accounting, bookkeeping, financial management, and payroll), Manpower (payroll and HR outsourcing, employer of record, engineering, and facility services), and Hospitality (people and operations for hotels, restaurants, and venues). Each chapter keeps its own team, services, and website, while sharing one standard of delivery."
+        "Sigma Talenta is an Indonesian company founded by a group of HR practitioners who had spent years running people operations and wanted to offer them as a structured service. We help businesses facing real challenges — setting up operations, covering temporary manpower shortages, and delivering project-based work.",
+        "The company runs three specialist divisions: Professional (tax, accounting, bookkeeping, financial management, and payroll), Manpower (payroll and HR outsourcing, employer of record, engineering, and facility services), and Hospitality (people and operations for hotels, restaurants, and venues). Each division has its own team and its own website, under one company standard."
       ]
     },
     "values": {
@@ -174,20 +176,20 @@
     },
     "team": {
       "eyebrow": "Our team",
-      "title": "The people behind the group.",
-      "lead": "A small senior team sets the standard across all three chapters."
+      "title": "The people behind the company.",
+      "lead": "A small senior team sets the standard across all three divisions."
     },
     "cta": {
       "title": "Let’s talk about your operation.",
-      "lead": "Tell us where you need support — we will connect you with the right chapter.",
-      "button": "Contact the group"
+      "lead": "Tell us where you need support — we will connect you with the right division.",
+      "button": "Contact the company"
     }
   },
   "contact": {
     "eyebrow": "Contact",
     "title": "Let’s discuss your needs",
-    "lead": "Tell us what your operation needs. A member of the group team will reply and connect you with the right chapter.",
-    "infoTitle": "Group contact",
+    "lead": "Tell us what your operation needs. Someone from the Sigma Talenta team will reply and connect you with the right division.",
+    "infoTitle": "Company contact",
     "addressLabel": "Office",
     "emailLabel": "Email",
     "phoneLabel": "Phone",
