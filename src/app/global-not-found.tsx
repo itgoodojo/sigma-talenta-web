@@ -16,8 +16,8 @@ export default function GlobalNotFound() {
         <div className="site-theme flex min-h-full flex-1 flex-col bg-background text-foreground">
           <header className="border-b border-border/70 bg-background/90 backdrop-blur-md">
             <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between px-4 sm:px-6">
-              <Link href="/en" aria-label="Sigma Talenta — home" className="rounded-lg">
-                <Wordmark className="text-[1.25rem]" />
+              <Link href="/en" aria-label="Sigma Talenta Group — home" className="rounded-lg">
+                <Wordmark className="h-10" />
               </Link>
               <Link
                 href="/en/contact"
@@ -31,7 +31,7 @@ export default function GlobalNotFound() {
             <NotFoundView />
           </main>
           <footer className="border-t border-border py-6 text-center text-xs text-foreground/75">
-            © {new Date().getFullYear()} Sigma Talenta
+            © {new Date().getFullYear()} Sigma Talenta Group
           </footer>
         </div>
       </ThemeProvider>

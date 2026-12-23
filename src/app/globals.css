@@ -30,6 +30,8 @@
   --color-brand: var(--brand);
   --color-brand-deep: var(--brand-deep);
   --color-brand-light: var(--brand-light);
+  /* Sigma Talenta Group blue (heart + SIGMA lettering) */
+  --color-group-blue: var(--group-blue);
   --color-ink: var(--ink);
   --color-deep: var(--deep);
   --color-paper: var(--paper);
@@ -79,6 +81,7 @@
   --brand: #0f6b52;
   --brand-deep: #0a4d3b;
   --brand-light: #9fd8c0;
+  --group-blue: #002881;
   --ink: #12332c;
   --deep: #12332c;
   --paper: #f7f5ef;
@@ -125,6 +128,7 @@ html.dark .site-theme {
   --brand: #147a5c;
   --brand-deep: #93ddc0;
   --brand-light: #9fd8c0;
+  --group-blue: #7a93f2;
   --ink: #e9f2ed;
   --deep: #12332c;
   --paper: #0d1b16;

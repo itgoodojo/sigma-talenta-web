@@ -42,7 +42,7 @@ export function ChapterForm({
     <form action={formAction} className="space-y-6">
       <FormSection
         title="Basics"
-        description="How the division is named everywhere on the portal."
+        description="How the brand is named everywhere on the portal. Use the short form, e.g. Sigma Professional."
       >
         <FormGrid>
           <Field label="Name" htmlFor="name">
@@ -75,7 +75,7 @@ export function ChapterForm({
         <Field
           label="Tagline"
           htmlFor="tagline"
-          hint="One short line shown under the chapter name."
+          hint="One short line shown under the brand name."
         >
           <Input
             id="tagline"
@@ -105,9 +105,9 @@ export function ChapterForm({
 
       <FormSection
         title="Summary"
-        description="The structured summary shown on the chapter page and cards."
+        description="The structured summary shown on the brand page and cards."
       >
-        <Field label="Summary" htmlFor="summary" hint="Two or three sentences describing what this chapter does.">
+        <Field label="Summary" htmlFor="summary" hint="Two or three sentences describing what this brand does.">
           <Textarea
             id="summary"
             name="summary"
@@ -131,7 +131,7 @@ export function ChapterForm({
 
       <FormSection
         title="Links & appearance"
-        description="Where the division lives and how it is accented."
+        description="Where the brand lives and how it is accented."
       >
         <FormGrid>
           <Field
@@ -150,7 +150,7 @@ export function ChapterForm({
           <Field
             label="Product code"
             htmlFor="productCode"
-            hint="Which product's services this chapter lists (X-Product)."
+            hint="Which product's services this brand lists (X-Product)."
           >
             <NativeSelect
               id="productCode"
@@ -193,7 +193,7 @@ export function ChapterForm({
 
       {state.error && <FormError message={state.error} />}
 
-      <FormActions cancelHref="/admin/chapters" pending={pending} submitLabel="Save division" />
+      <FormActions cancelHref="/admin/chapters" pending={pending} submitLabel="Save brand" />
     </form>
   );
 }

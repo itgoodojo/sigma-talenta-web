@@ -17,11 +17,11 @@ const COPY = {
     lead: "The page you were looking for is not here. It may have been renamed, or the link is out of date — the rest of the site is right where you left it.",
     home: "Back to home",
     contact: "Contact us",
-    divisions: "Our divisions",
+    divisions: "Our brands",
     names: {
-      professional: "Professional",
-      manpower: "Manpower",
-      hospitality: "Hospitality",
+      professional: "Sigma Professional",
+      manpower: "Sigma Manpower",
+      hospitality: "Sigma Hospitality",
     },
   },
   id: {
@@ -30,11 +30,11 @@ const COPY = {
     lead: "Halaman yang Anda cari tidak ditemukan. Mungkin sudah dipindahkan atau tautannya sudah tidak berlaku — bagian lain situs masih ada di tempatnya.",
     home: "Kembali ke beranda",
     contact: "Hubungi kami",
-    divisions: "Divisi kami",
+    divisions: "Brand kami",
     names: {
-      professional: "Professional",
-      manpower: "Manpower",
-      hospitality: "Hospitality",
+      professional: "Sigma Professional",
+      manpower: "Sigma Manpower",
+      hospitality: "Sigma Hospitality",
     },
   },
 } as const;
@@ -66,8 +66,8 @@ export function NotFoundView() {
     // set the title once it has settled so the tab reads cleanly.
     const title =
       locale === "id"
-        ? "Halaman tidak ditemukan — Sigma Talenta"
-        : "Page not found — Sigma Talenta";
+        ? "Halaman tidak ditemukan — Sigma Talenta Group"
+        : "Page not found — Sigma Talenta Group";
     const timer = window.setTimeout(() => {
       if (document.title !== title) document.title = title;
     }, 300);

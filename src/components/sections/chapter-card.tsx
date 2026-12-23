@@ -58,28 +58,44 @@ export function ChapterCard({
   return (
     <Link
       href={localePath(locale, `/${chapter.slug}`)}
-      className="card-lift group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card"
+      className="card-lift group relative flex h-full flex-col overflow-hidden rounded-2xl border border-group-blue/15 bg-card hover:border-group-blue/40"
     >
       <span aria-hidden className={cn("h-1 w-full", accent.bar)} />
-      <div className="flex flex-1 flex-col p-6">
-        <div className="flex items-start justify-between gap-3">
-          <span className="flex h-12 items-center rounded-lg border border-border bg-white px-2.5">
-            <Image
-              src={logo.src}
-              alt={logo.alt}
-              width={logo.width}
-              height={logo.height}
-              loading="eager"
-              className="h-8 w-auto object-contain"
-            />
-          </span>
-          <ArrowUpRight
-            aria-hidden
-            className="size-4 text-foreground/40 transition-colors group-hover:text-brand-deep"
-          />
-        </div>
-
-        <h3 className="mt-5 font-heading text-xl font-semibold leading-snug tracking-[-0.01em] text-ink">
+      <span
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 top-0 h-44 bg-[radial-gradient(120%_100%_at_50%_0%,var(--group-blue),transparent_70%)] opacity-[0.10] transition-opacity duration-500 group-hover:opacity-[0.16]"
+      />
+      <span
+        aria-hidden
+        className={cn("pointer-events-none absolute -right-12 -top-12 size-36 rounded-full opacity-0 blur-3xl transition-opacity duration-500 group-hover:opacity-20", accent.dot)}
+      />
+      <span
+        aria-hidden
+        className="pointer-events-none absolute -right-6 -top-6 flex h-36 items-center opacity-[0.10] transition-all duration-500 group-hover:scale-[1.04] group-hover:opacity-[0.16] sm:h-40 dark:opacity-[0.16] dark:group-hover:opacity-[0.22]"
+      >
+        <Image
+          src={logo.emblem.src}
+          alt=""
+          width={logo.emblem.width}
+          height={logo.emblem.height}
+          loading="eager"
+          className="h-full w-auto object-contain dark:hidden"
+        />
+        <Image
+          src={logo.emblem.darkSrc}
+          alt=""
+          width={logo.emblem.width}
+          height={logo.emblem.height}
+          loading="eager"
+          className="hidden h-full w-auto object-contain dark:block"
+        />
+      </span>
+      <div className="relative flex flex-1 flex-col p-6">
+        <ArrowUpRight
+          aria-hidden
+          className="absolute right-6 top-6 size-4 text-foreground/40 transition-colors group-hover:text-group-blue"
+        />
+        <h3 className="pr-8 font-heading text-xl leading-snug font-semibold tracking-[-0.01em] text-ink">
           {chapter.name}
         </h3>
         {chapter.tagline ? (
@@ -103,8 +119,8 @@ export function ChapterCard({
               {chapter.subdomainUrl.replace(/^https?:\/\//, "")}
             </p>
           ) : null}
-          <span className="mt-3 inline-flex items-center gap-1.5 text-sm font-medium text-foreground transition-colors group-hover:text-brand-deep">
-            {openLabel}
+          <span className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-group-blue transition-opacity group-hover:opacity-80">
+            {openLabel} {chapter.name}
             <ArrowRight aria-hidden className="size-4 transition-transform group-hover:translate-x-0.5" />
           </span>
         </div>

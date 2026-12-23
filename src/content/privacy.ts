@@ -19,7 +19,7 @@ export const PRIVACY: Record<"en" | "id", PrivacyDocument> = {
     updatedLabel: "Last updated",
     updated: UPDATED,
     intro:
-      "This policy explains how Sigma Talenta (“we”, “the group”) handles personal data sent through sigma-talenta.com. The website is a group portal for three chapters — Professional, Manpower, and Hospitality — each of which operates its own site and services.",
+      "This policy explains how Sigma Talenta Group (“we”, “the group”) handles personal data sent through sigma-talenta.com. The website is a group portal for three chapters — Professional, Manpower, and Hospitality — each of which operates its own site and services.",
     sections: [
       {
         heading: "What we collect",
@@ -38,7 +38,7 @@ export const PRIVACY: Record<"en" | "id", PrivacyDocument> = {
       {
         heading: "Who can see it",
         paragraphs: [
-          "Your message is visible to authorised administrators of Sigma Talenta and, where relevant, to the team of the chapter you selected.",
+          "Your message is visible to authorised administrators of Sigma Talenta Group and, where relevant, to the team of the chapter you selected.",
           "We do not share your data with third parties except the service providers that host this website and our API, and where we are required to do so by law.",
         ],
       },
@@ -64,7 +64,7 @@ export const PRIVACY: Record<"en" | "id", PrivacyDocument> = {
       {
         heading: "Contact",
         paragraphs: [
-          "Questions about this policy can be sent to solutions@sigma-talenta.com or to Sigma Talenta, Jl. Bintaro Raya No. 8, Kebayoran Lama, Jakarta Selatan 12240, Indonesia.",
+          "Questions about this policy can be sent to solutions@sigma-talenta.com or to Sigma Talenta Group, Jl. Bintaro Raya No. 8, Kebayoran Lama, Jakarta Selatan 12240, Indonesia.",
         ],
       },
     ],
@@ -74,7 +74,7 @@ export const PRIVACY: Record<"en" | "id", PrivacyDocument> = {
     updatedLabel: "Terakhir diperbarui",
     updated: UPDATED,
     intro:
-      "Kebijakan ini menjelaskan bagaimana Sigma Talenta (“kami”, “grup”) menangani data pribadi yang dikirim melalui sigma-talenta.com. Situs ini adalah portal grup untuk tiga bab — Professional, Manpower, dan Hospitality — yang masing-masing memiliki situs dan layanan sendiri.",
+      "Kebijakan ini menjelaskan bagaimana Sigma Talenta Group (“kami”, “grup”) menangani data pribadi yang dikirim melalui sigma-talenta.com. Situs ini adalah portal grup untuk tiga bab — Professional, Manpower, dan Hospitality — yang masing-masing memiliki situs dan layanan sendiri.",
     sections: [
       {
         heading: "Data yang kami kumpulkan",
@@ -93,7 +93,7 @@ export const PRIVACY: Record<"en" | "id", PrivacyDocument> = {
       {
         heading: "Siapa yang dapat melihatnya",
         paragraphs: [
-          "Pesan Anda dapat dilihat oleh administrator Sigma Talenta yang berwenang dan, bila relevan, tim bab yang Anda pilih.",
+          "Pesan Anda dapat dilihat oleh administrator Sigma Talenta Group yang berwenang dan, bila relevan, tim bab yang Anda pilih.",
           "Kami tidak membagikan data Anda kepada pihak ketiga selain penyedia layanan yang menghosting situs ini dan API kami, serta bila diwajibkan oleh hukum.",
         ],
       },
@@ -119,7 +119,7 @@ export const PRIVACY: Record<"en" | "id", PrivacyDocument> = {
       {
         heading: "Kontak",
         paragraphs: [
-          "Pertanyaan tentang kebijakan ini dapat dikirim ke solutions@sigma-talenta.com atau ke Sigma Talenta, Jl. Bintaro Raya No. 8, Kebayoran Lama, Jakarta Selatan 12240, Indonesia.",
+          "Pertanyaan tentang kebijakan ini dapat dikirim ke solutions@sigma-talenta.com atau ke Sigma Talenta Group, Jl. Bintaro Raya No. 8, Kebayoran Lama, Jakarta Selatan 12240, Indonesia.",
         ],
       },
     ],

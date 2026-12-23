@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useActionState, useState } from "react";
 import { ArrowLeft, Check, Eye, EyeOff } from "lucide-react";
@@ -11,7 +12,7 @@ import { Label } from "@/components/ui/label";
 const initialState: LoginState = {};
 
 const HIGHLIGHTS = [
-  "Three divisions of one company",
+  "Three specialist brands. One company.",
   "Contact leads inbox",
   "Media library",
 ];
@@ -34,10 +35,13 @@ export default function LoginPage() {
         />
 
         <div className="relative">
-          <span className="font-heading text-lg leading-none tracking-[-0.02em] text-white">
-            <span className="font-semibold">SIGMA</span>{" "}
-            <span className="font-normal text-brand-light">TALENTA</span>
-          </span>
+          <Image
+            src="/brand/talenta-group/stacked-dark.svg"
+            alt="Sigma Talenta Group"
+            width={1090}
+            height={862}
+            className="h-16 w-auto"
+          />
         </div>
 
         <div className="relative max-w-md">
@@ -49,7 +53,7 @@ export default function LoginPage() {
             The company portal, in one place.
           </h2>
           <p className="mt-4 text-sm leading-6 text-secondary-foreground/75">
-            Manage the three divisions, read contact leads, and keep the
+            Manage the three brands, read contact leads, and keep the
             sigma-talenta.com portal up to date.
           </p>
           <ul className="mt-8 space-y-3 text-sm text-secondary-foreground/85">
@@ -65,7 +69,7 @@ export default function LoginPage() {
         </div>
 
         <p className="relative font-mono text-xs text-secondary-foreground/60">
-          Internal tool · Sigma Talenta
+          Internal tool · Sigma Talenta Group
         </p>
       </div>
 
@@ -87,7 +91,7 @@ export default function LoginPage() {
               Admin login
             </h1>
             <p className="text-sm text-muted-foreground">
-              Portal management for Sigma Talenta
+              Portal management for Sigma Talenta Group
             </p>
           </div>
           <span aria-hidden className="mt-5 block h-[3px] w-12 bg-brand" />

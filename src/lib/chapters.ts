@@ -1,4 +1,4 @@
-/** The three divisions of Sigma Talenta. Mirrors the `chapters` rows seeded for MAIN. */
+/** The three specialist brands of Sigma Talenta Group. Mirrors the `chapters` rows seeded for MAIN. */
 export const CHAPTER_SLUGS = ["professional", "manpower", "hospitality"] as const;
 
 export type ChapterSlug = (typeof CHAPTER_SLUGS)[number];
@@ -12,9 +12,9 @@ export const CHAPTER_ACCENTS: Record<ChapterSlug, ChapterAccent> = {
 };
 
 export const CHAPTER_NAMES: Record<ChapterSlug, string> = {
-  professional: "Sigma Talenta Professional",
-  manpower: "Sigma Talenta Manpower",
-  hospitality: "Sigma Talenta Hospitality",
+  professional: "Sigma Professional",
+  manpower: "Sigma Manpower",
+  hospitality: "Sigma Hospitality",
 };
 
 export interface ChapterFallback {
@@ -26,7 +26,7 @@ export interface ChapterFallback {
 
 /**
  * Static content used when the CMS API is unreachable or does not expose the
- * chapters endpoint yet (older API deployments). Keeps the division pages fully
+ * chapters endpoint yet (older API deployments). Keeps the brand pages fully
  * rendered instead of 404-ing.
  */
 export const CHAPTER_FALLBACK: Record<ChapterSlug, ChapterFallback> = {
@@ -184,31 +184,52 @@ export function chapterSubdomain(slug: ChapterSlug): string {
 }
 
 export interface ChapterLogo {
+  /** Horizontal lockup (emblem + wordmark) for light surfaces. */
   src: string;
   alt: string;
   width: number;
   height: number;
+  /** Standalone emblem (no wordmark) for compact surfaces like nav cards. */
+  emblem: { src: string; darkSrc: string; width: number; height: number };
 }
 
-/** Brand lockups per division (from public/brand/). */
+/** Brand artwork per division (from public/brand/<slug>/). */
 export const CHAPTER_LOGOS: Record<ChapterSlug, ChapterLogo> = {
   professional: {
-    src: "/brand/professional.svg",
-    alt: "Sigma Talenta Professional Services",
-    width: 500,
-    height: 120,
+    src: "/brand/professional/horizontal.svg",
+    alt: "Sigma Professional",
+    width: 1100,
+    height: 404,
+    emblem: {
+      src: "/brand/professional/emblem.svg",
+      darkSrc: "/brand/professional/emblem-dark.svg",
+      width: 344,
+      height: 247,
+    },
   },
   manpower: {
-    src: "/brand/manpower.svg",
-    alt: "Sigma Talenta Manpower Services",
-    width: 500,
-    height: 120,
+    src: "/brand/manpower/horizontal.svg",
+    alt: "Sigma Manpower",
+    width: 1100,
+    height: 404,
+    emblem: {
+      src: "/brand/manpower/emblem.svg",
+      darkSrc: "/brand/manpower/emblem-dark.svg",
+      width: 344,
+      height: 247,
+    },
   },
   hospitality: {
-    src: "/brand/hospitality.svg",
-    alt: "Sigma Talenta Hospitality Services",
-    width: 500,
-    height: 120,
+    src: "/brand/hospitality/horizontal.svg",
+    alt: "Sigma Hospitality",
+    width: 1100,
+    height: 404,
+    emblem: {
+      src: "/brand/hospitality/emblem.svg",
+      darkSrc: "/brand/hospitality/emblem-dark.svg",
+      width: 344,
+      height: 247,
+    },
   },
 };
 

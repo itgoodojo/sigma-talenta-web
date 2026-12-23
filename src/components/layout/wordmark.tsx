@@ -1,9 +1,10 @@
+import Image from "next/image";
 import { cn } from "@/lib/utils";
 
 /**
  * Parent emblem: angular crown/wings + outlined globe + base point.
- * Mirrors public/brand/sigma-talenta.svg so the corporate mark and the three
- * division logos share one construction (only the globe colour differs).
+ * Inline legacy geometry — the public wordmark now renders the supplied
+ * artwork from public/brand/talenta-group/; this mark stays for the admin shell.
  */
 export function ParentMark({ className }: { className?: string }) {
   return (
@@ -41,7 +42,7 @@ export function ParentMark({ className }: { className?: string }) {
 
 /**
  * Group grid accent (three diamonds, one per division). Secondary motif kept
- * for decorative use; the corporate mark is ParentMark.
+ * for decorative use; the corporate mark is the brand artwork.
  */
 export function GroupMark({ className }: { className?: string }) {
   return (
@@ -82,20 +83,30 @@ export function GroupMark({ className }: { className?: string }) {
   );
 }
 
-/** Parent wordmark: emblem + SIGMA TALENTA in the pine/emerald identity. */
+/**
+ * Parent wordmark: the supplied horizontal group artwork — emblem beside
+ * SIGMA / TALENTA GROUP, so the lettering matches the logo files exactly and
+ * stays legible at navbar height. Size it with a height class (e.g. "h-12").
+ */
 export function Wordmark({ className }: { className?: string }) {
   return (
-    <span
-      className={cn(
-        "inline-flex items-center gap-2 font-heading text-xl leading-none tracking-[-0.02em] text-ink",
-        className,
-      )}
-    >
-      <ParentMark className="size-[1.4em]" />
-      <span className="inline-flex items-baseline gap-[0.35em]">
-        <span className="font-semibold">SIGMA</span>
-        <span className="font-normal text-brand-deep">TALENTA</span>
-      </span>
+    <span className={cn("inline-flex shrink-0 items-center", className)}>
+      <Image
+        src="/brand/talenta-group/horizontal.svg"
+        alt=""
+        width={1101}
+        height={405}
+        loading="eager"
+        className="h-full w-auto dark:hidden"
+      />
+      <Image
+        src="/brand/talenta-group/horizontal-dark.svg"
+        alt=""
+        width={1101}
+        height={405}
+        loading="eager"
+        className="hidden h-full w-auto dark:block"
+      />
     </span>
   );
 }

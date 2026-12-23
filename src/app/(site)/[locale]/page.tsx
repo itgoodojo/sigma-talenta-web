@@ -17,6 +17,7 @@ import {
   CHAPTER_NAMES,
   CHAPTER_SLUGS,
   chapterSubdomain,
+  isChapterSlug,
 } from "@/lib/chapters";
 
 const CONTACT_EMAIL = "solutions@sigma-talenta.com";
@@ -38,14 +39,20 @@ export async function generateMetadata({
   });
 }
 
-/** Divisions come from the MAIN product CMS. If the API is down, the portal still renders. */
+/** Specialist brands come from the MAIN product CMS. If the API is down, the portal still renders. */
 async function loadChapters(): Promise<Chapter[]> {
   try {
     const { items } = await getPublicList<Chapter>("/chapters?limit=50");
     const ordered = [...items].sort((a, b) => a.sortOrder - b.sortOrder);
-    if (ordered.length > 0) return ordered;
+    if (ordered.length > 0) {
+      return ordered.map((chapter) =>
+        isChapterSlug(chapter.slug)
+          ? { ...chapter, name: CHAPTER_NAMES[chapter.slug] }
+          : chapter,
+      );
+    }
   } catch (err) {
-    console.error("Failed to load divisions, using static fallback:", err);
+    console.error("Failed to load brands, using static fallback:", err);
   }
   return CHAPTER_SLUGS.map((slug, index) => {
     const copy = CHAPTER_FALLBACK[slug];
@@ -82,7 +89,7 @@ export default async function HomePage({
 
   return (
     <>
-      {/* Hero: centered company statement with the three division cards */}
+      {/* Hero: centered company statement with the three brand cards */}
       <section className="relative overflow-hidden border-b border-border bg-paper">
         <div aria-hidden className="hero-grid-light pointer-events-none absolute inset-0" />
         <Container className="relative py-14 sm:py-20">
@@ -99,7 +106,7 @@ export default async function HomePage({
             </p>
             <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
               <Button asChild variant="brand" size="cta">
-                <Link href="#divisions">
+                <Link href="#brands">
                   {hero.divisionsCta}
                   <ArrowRight aria-hidden />
                 </Link>
@@ -113,7 +120,7 @@ export default async function HomePage({
           </div>
 
           <ul
-            id="divisions"
+            id="brands"
             className="mt-12 grid scroll-mt-28 gap-5 text-left md:grid-cols-3 lg:mt-14"
           >
             {chapters.map((chapter) => (
@@ -143,7 +150,7 @@ export default async function HomePage({
         </Container>
       </section>
 
-      {/* Why Sigma Talenta — dark band, centered */}
+      {/* Why Sigma Talenta Group — dark band, centered */}
       <section id="why" className="relative overflow-hidden bg-deep text-white">
         <div aria-hidden className="hero-grid pointer-events-none absolute inset-0 opacity-70" />
         <Container className="relative py-16 sm:py-20">

@@ -1,24 +1,25 @@
 {
   "meta": {
-    "title": "Sigma Talenta — Satu perusahaan, tiga divisi spesialis",
-    "description": "Sigma Talenta adalah perusahaan asal Indonesia dengan tiga divisi spesialis: Professional untuk pajak, akuntansi, dan payroll; Manpower untuk pengelolaan tenaga kerja dan outsourcing; Hospitality untuk tim hotel, F&B, dan venue — satu perusahaan yang bertanggung jawab atas semuanya."
+    "title": "Sigma Talenta Group — Satu perusahaan, tiga brand spesialis",
+    "description": "Sigma Talenta Group adalah perusahaan asal Indonesia di balik tiga brand spesialis — Sigma Professional untuk pajak, akuntansi, dan payroll, Sigma Manpower untuk pengelolaan tenaga kerja dan outsourcing, serta Sigma Hospitality untuk tim hotel, F&B, dan venue — satu perusahaan yang bertanggung jawab atas semuanya."
   },
   "nav": {
     "home": "Beranda",
-    "chapters": "Divisi",
+    "explore": "Jelajahi",
     "about": "Tentang",
     "contact": "Kontak",
     "primary": "Navigasi utama",
     "language": "Bahasa",
     "toggleMenu": "Buka/tutup menu",
-    "logoAria": "Sigma Talenta — beranda",
+    "logoAria": "Sigma Talenta Group — beranda",
     "contactCta": "Hubungi perusahaan",
     "professional": "Professional",
     "manpower": "Manpower",
     "hospitality": "Hospitality",
     "chaptersMenu": {
-      "eyebrow": "Divisi kami",
+      "eyebrow": "Tiga brand spesialis",
       "all": "Bandingkan ketiganya",
+      "open": "Buka",
       "items": {
         "professional": "Pajak, akuntansi & payroll",
         "manpower": "Tenaga kerja & outsourcing",
@@ -27,13 +28,13 @@
     }
   },
   "footer": {
-    "description": "Sigma Talenta adalah perusahaannya. Professional, Manpower, dan Hospitality adalah tiga divisi spesialisnya — dengan satu standar layanan.",
-    "chaptersTitle": "Divisi",
+    "description": "Sigma Talenta Group adalah perusahaannya. Sigma Professional, Sigma Manpower, dan Sigma Hospitality adalah tiga brand spesialisnya — dengan satu standar layanan.",
+    "chaptersTitle": "Brand",
     "companyTitle": "Perusahaan",
     "contactTitle": "Kontak",
     "rights": "Seluruh hak dilindungi.",
     "privacy": "Kebijakan Privasi",
-    "about": "Tentang Sigma Talenta",
+    "about": "Tentang Sigma Talenta Group",
     "contact": "Kontak",
     "emailUs": "Email tim kami",
     "address": "Jl. Bintaro Raya No. 8, Kebayoran Lama, Jakarta Selatan 12240, Indonesia"
@@ -44,18 +45,18 @@
   },
   "home": {
     "hero": {
-      "eyebrow": "Sigma Talenta",
+      "eyebrow": "Sigma Talenta Group",
       "titleLead": "Satu perusahaan.",
-      "titleAccent": "Tiga divisi spesialis.",
-      "lead": "Sigma Talenta adalah perusahaan asal Indonesia yang didirikan oleh praktisi SDM. Tiga divisinya menangani operasi Anda secara menyeluruh — back office keuangan, pengelolaan tenaga kerja, dan SDM hospitality — dengan satu standar dan satu titik tanggung jawab.",
-      "divisionsCta": "Lihat ketiga divisi",
+      "titleAccent": "Tiga brand spesialis.",
+      "lead": "Sigma Talenta Group adalah perusahaan asal Indonesia yang didirikan oleh praktisi SDM. Tiga brand spesialisnya menangani operasi Anda secara menyeluruh — back office keuangan, pengelolaan tenaga kerja, dan SDM hospitality — dengan satu standar dan satu titik tanggung jawab.",
+      "divisionsCta": "Lihat ketiga brand",
       "contactCta": "Hubungi perusahaan",
-      "openLabel": "Buka divisi"
+      "openLabel": "Jelajahi"
     },
     "facts": [
       {
         "value": "3",
-        "label": "Divisi spesialis"
+        "label": "Brand spesialis"
       },
       {
         "value": "29",
@@ -67,7 +68,7 @@
       }
     ],
     "why": {
-      "eyebrow": "Mengapa Sigma Talenta",
+      "eyebrow": "Mengapa Sigma Talenta Group",
       "title": "Tertata untuk memberi hasil. Dijalankan oleh praktisi.",
       "quote": "Investasikan pada orang Anda, dan mereka akan berinvestasi pada bisnis Anda.",
       "quoteAuthor": "Richard Branson",
@@ -100,44 +101,44 @@
     "about": {
       "eyebrow": "Tentang perusahaan",
       "title": "Perusahaan yang dibangun oleh praktisi.",
-      "lead": "Sigma Talenta didirikan oleh profesional SDM berpengalaman dengan satu misi: mendukung operasional bisnis melalui keahlian tenaga kerja dan profesional untuk mencapai keunggulan dan efisiensi operasional.",
+      "lead": "Sigma Talenta Group didirikan oleh profesional SDM berpengalaman dengan satu misi: mendukung operasional bisnis melalui keahlian tenaga kerja dan profesional untuk mencapai keunggulan dan efisiensi operasional.",
       "cta": "Selengkapnya tentang perusahaan"
     },
     "cta": {
       "eyebrow": "Mulai percakapan",
-      "title": "Belum yakin divisi mana yang cocok?",
-      "lead": "Ceritakan kebutuhan operasi Anda — kami arahkan ke divisi dan tim yang tepat.",
+      "title": "Belum yakin brand mana yang cocok?",
+      "lead": "Ceritakan kebutuhan operasi Anda — kami arahkan ke brand dan tim yang tepat.",
       "button": "Hubungi perusahaan"
     }
   },
   "chapter": {
-    "eyebrow": "Divisi",
+    "eyebrow": "Brand",
     "breadcrumbHome": "Beranda",
     "backHome": "Kembali ke beranda",
-    "visitSite": "Kunjungi situs divisi",
-    "allServices": "Lihat semua layanan di situs divisi",
+    "visitSite": "Kunjungi situs brand",
+    "allServices": "Lihat semua layanan di situs brand",
     "glance": "Ringkasan",
     "facts": {
-      "site": "Situs divisi",
+      "site": "Situs brand",
       "services": "Layanan terdaftar",
       "contact": "Kontak perusahaan"
     },
     "siteCard": {
-      "label": "Situs divisi",
-      "note": "Divisi ini punya tim, layanan, dan situsnya sendiri.",
+      "label": "Situs brand",
+      "note": "Brand ini punya tim, layanan, dan situsnya sendiri.",
       "contactCta": "Hubungi perusahaan"
     },
     "services": {
       "eyebrow": "Layanan",
-      "title": "Lingkup divisi ini",
-      "lead": "Diterbitkan tim divisi di situsnya sendiri.",
+      "title": "Lingkup brand ini",
+      "lead": "Diterbitkan tim brand di situsnya sendiri.",
       "count": "{count} layanan",
       "emptyTitle": "Daftar layanan sedang disiapkan",
-      "emptyLead": "Divisi ini sedang menerbitkan layanannya di situs sendiri. Kunjungi situs divisi atau hubungi perusahaan dan kami akan menghubungkan Anda dengan tim yang tepat."
+      "emptyLead": "Brand ini sedang menerbitkan layanannya di situs sendiri. Kunjungi situs brand atau hubungi perusahaan dan kami akan menghubungkan Anda dengan tim yang tepat."
     },
     "closing": {
-      "title": "Butuh bantuan divisi ini?",
-      "lead": "Kunjungi situs divisi untuk layanan, atau mulai dari perusahaan dan kami arahkan ke tim yang tepat."
+      "title": "Butuh bantuan brand ini?",
+      "lead": "Kunjungi situs brand untuk layanan, atau mulai dari perusahaan dan kami arahkan ke tim yang tepat."
     }
   },
   "about": {
@@ -146,10 +147,10 @@
     "lead": "Didirikan oleh profesional SDM berpengalaman untuk mendukung operasional bisnis melalui keahlian tenaga kerja dan profesional, demi mencapai keunggulan dan efisiensi operasional.",
     "story": {
       "eyebrow": "Siapa kami",
-      "title": "Satu perusahaan, tiga divisi, satu standar.",
+      "title": "Satu perusahaan, tiga brand, satu standar.",
       "paragraphs": [
-        "Sigma Talenta adalah perusahaan asal Indonesia yang didirikan oleh sekelompok praktisi SDM yang bertahun-tahun menjalankan operasional SDM dan ingin menawarkannya sebagai layanan yang tertata. Kami membantu bisnis menghadapi tantangan nyata — mendirikan operasi, menutup kekurangan tenaga kerja sementara, dan mengerjakan proyek berbasis kebutuhan.",
-        "Perusahaan ini menaungi tiga divisi spesialis: Professional (pajak, akuntansi, pembukuan, manajemen keuangan, dan payroll), Manpower (payroll dan HR outsourcing, employer of record, engineering, dan layanan fasilitas), serta Hospitality (SDM dan operasi untuk hotel, restoran, dan venue). Setiap divisi punya tim dan situsnya sendiri, dengan satu standar perusahaan yang sama."
+        "Sigma Talenta Group adalah perusahaan asal Indonesia yang didirikan oleh sekelompok praktisi SDM yang bertahun-tahun menjalankan operasional SDM dan ingin menawarkannya sebagai layanan yang tertata. Kami membantu bisnis menghadapi tantangan nyata — mendirikan operasi, menutup kekurangan tenaga kerja sementara, dan mengerjakan proyek berbasis kebutuhan.",
+        "Perusahaan ini menaungi tiga brand spesialis: Sigma Professional (pajak, akuntansi, pembukuan, manajemen keuangan, dan payroll), Sigma Manpower (payroll dan HR outsourcing, employer of record, engineering, dan layanan fasilitas), serta Sigma Hospitality (SDM dan operasi untuk hotel, restoran, dan venue). Setiap brand punya tim dan situsnya sendiri, dengan satu standar perusahaan yang sama."
       ]
     },
     "values": {
@@ -177,18 +178,18 @@
     "team": {
       "eyebrow": "Tim kami",
       "title": "Orang-orang di balik perusahaan ini.",
-      "lead": "Tim senior yang ringkas menetapkan standar untuk ketiga divisi."
+      "lead": "Tim senior yang ringkas menetapkan standar untuk ketiga brand."
     },
     "cta": {
       "title": "Mari bicarakan operasi Anda.",
-      "lead": "Ceritakan di mana Anda butuh dukungan — kami akan menghubungkan Anda dengan divisi yang tepat.",
+      "lead": "Ceritakan di mana Anda butuh dukungan — kami akan menghubungkan Anda dengan brand yang tepat.",
       "button": "Hubungi perusahaan"
     }
   },
   "contact": {
     "eyebrow": "Kontak",
     "title": "Mari bicarakan kebutuhan Anda",
-    "lead": "Ceritakan kebutuhan operasi Anda. Anggota tim Sigma Talenta akan membalas dan menghubungkan Anda dengan divisi yang tepat.",
+    "lead": "Ceritakan kebutuhan operasi Anda. Anggota tim Sigma Talenta Group akan membalas dan menghubungkan Anda dengan brand yang tepat.",
     "infoTitle": "Kontak perusahaan",
     "addressLabel": "Kantor",
     "emailLabel": "Email",

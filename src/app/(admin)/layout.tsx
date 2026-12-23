@@ -6,8 +6,8 @@ import { SITE_URL } from "@/lib/env";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Admin — Sigma Talenta",
-    template: "%s | Admin — Sigma Talenta",
+    default: "Admin — Sigma Talenta Group",
+    template: "%s | Admin — Sigma Talenta Group",
   },
   robots: { index: false, follow: false },
 };

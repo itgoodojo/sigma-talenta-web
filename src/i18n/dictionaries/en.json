@@ -1,24 +1,25 @@
 {
   "meta": {
-    "title": "Sigma Talenta — One company, three specialist divisions",
-    "description": "Sigma Talenta is an Indonesian company running three specialist divisions: Professional for tax, accounting and payroll, Manpower for managed workforce and outsourcing, and Hospitality for hotel, F&B and venue teams — one company accountable for all of it."
+    "title": "Sigma Talenta Group — One company, three specialist brands",
+    "description": "Sigma Talenta Group is an Indonesian company behind three specialist brands — Sigma Professional for tax, accounting and payroll, Sigma Manpower for managed workforce and outsourcing, and Sigma Hospitality for hotel, F&B and venue teams — one company accountable for all of it."
   },
   "nav": {
     "home": "Home",
-    "chapters": "Divisions",
+    "explore": "Explore",
     "about": "About",
     "contact": "Contact",
     "primary": "Primary navigation",
     "language": "Language",
     "toggleMenu": "Toggle menu",
-    "logoAria": "Sigma Talenta — home",
+    "logoAria": "Sigma Talenta Group — home",
     "contactCta": "Talk to the company",
     "professional": "Professional",
     "manpower": "Manpower",
     "hospitality": "Hospitality",
     "chaptersMenu": {
-      "eyebrow": "Our divisions",
+      "eyebrow": "Three specialist brands",
       "all": "Compare all three",
+      "open": "Open",
       "items": {
         "professional": "Tax, accounting & payroll",
         "manpower": "Workforce & outsourcing",
@@ -27,13 +28,13 @@
     }
   },
   "footer": {
-    "description": "Sigma Talenta is the company. Professional, Manpower and Hospitality are its three specialist divisions — one team standard across all of them.",
-    "chaptersTitle": "Divisions",
+    "description": "Sigma Talenta Group is the company. Sigma Professional, Sigma Manpower and Sigma Hospitality are its three specialist brands — one team standard across all of them.",
+    "chaptersTitle": "Brands",
     "companyTitle": "Company",
     "contactTitle": "Contact",
     "rights": "All rights reserved.",
     "privacy": "Privacy Policy",
-    "about": "About Sigma Talenta",
+    "about": "About Sigma Talenta Group",
     "contact": "Contact",
     "emailUs": "Email our team",
     "address": "Jl. Bintaro Raya No. 8, Kebayoran Lama, Jakarta Selatan 12240, Indonesia"
@@ -44,18 +45,18 @@
   },
   "home": {
     "hero": {
-      "eyebrow": "Sigma Talenta",
+      "eyebrow": "Sigma Talenta Group",
       "titleLead": "One company.",
-      "titleAccent": "Three specialist divisions.",
-      "lead": "Sigma Talenta is an Indonesian company founded by HR practitioners. Its three divisions cover your operation end to end — finance back office, managed workforce, and hospitality people — with one standard and one point of accountability.",
-      "divisionsCta": "See the divisions",
+      "titleAccent": "Three specialist brands.",
+      "lead": "Sigma Talenta Group is an Indonesian company founded by HR practitioners. Its three specialist brands cover your operation end to end — finance back office, managed workforce, and hospitality people — with one standard and one point of accountability.",
+      "divisionsCta": "See the brands",
       "contactCta": "Talk to the company",
-      "openLabel": "Open division"
+      "openLabel": "Explore"
     },
     "facts": [
       {
         "value": "3",
-        "label": "Specialist divisions"
+        "label": "Specialist brands"
       },
       {
         "value": "29",
@@ -67,7 +68,7 @@
       }
     ],
     "why": {
-      "eyebrow": "Why Sigma Talenta",
+      "eyebrow": "Why Sigma Talenta Group",
       "title": "Structured to deliver. Run by practitioners.",
       "quote": "Invest in your people, and they will invest in your business.",
       "quoteAuthor": "Richard Branson",
@@ -100,44 +101,44 @@
     "about": {
       "eyebrow": "About the company",
       "title": "A company built by practitioners.",
-      "lead": "Sigma Talenta was founded by seasoned HR professionals with one mission: support business operations with the manpower and professional expertise needed to reach operational excellence and efficiency.",
+      "lead": "Sigma Talenta Group was founded by seasoned HR professionals with one mission: support business operations with the manpower and professional expertise needed to reach operational excellence and efficiency.",
       "cta": "More about the company"
     },
     "cta": {
       "eyebrow": "Start a conversation",
-      "title": "Not sure which division fits?",
-      "lead": "Tell us what your operation needs — we will point you to the right division and the right team.",
+      "title": "Not sure which brand fits?",
+      "lead": "Tell us what your operation needs — we will point you to the right brand and the right team.",
       "button": "Talk to the company"
     }
   },
   "chapter": {
-    "eyebrow": "Division",
+    "eyebrow": "Brand",
     "breadcrumbHome": "Home",
     "backHome": "Back to home",
-    "visitSite": "Visit division site",
-    "allServices": "See all services on the division site",
+    "visitSite": "Visit brand site",
+    "allServices": "See all services on the brand site",
     "glance": "At a glance",
     "facts": {
-      "site": "Division site",
+      "site": "Brand site",
       "services": "Services listed",
       "contact": "Company contact"
     },
     "siteCard": {
-      "label": "Division site",
-      "note": "This division runs its own team, its own services and its own website.",
+      "label": "Brand site",
+      "note": "This brand runs its own team, its own services and its own website.",
       "contactCta": "Talk to the company"
     },
     "services": {
       "eyebrow": "Services",
-      "title": "What this division covers",
-      "lead": "Published by the division team on its own site.",
+      "title": "What this brand covers",
+      "lead": "Published by the brand team on its own site.",
       "count": "{count} services",
       "emptyTitle": "Service list is being prepared",
-      "emptyLead": "This division is publishing its services on its own site. Visit the division site or contact the company and we will connect you with the right team."
+      "emptyLead": "This brand is publishing its services on its own site. Visit the brand site or contact the company and we will connect you with the right team."
     },
     "closing": {
-      "title": "Need this division’s help?",
-      "lead": "Visit the division site for services, or start with the company and we will connect you with the right team."
+      "title": "Need this brand’s help?",
+      "lead": "Visit the brand site for services, or start with the company and we will connect you with the right team."
     }
   },
   "about": {
@@ -146,10 +147,10 @@
     "lead": "Established by seasoned HR professionals to support business operations with the manpower and professional expertise needed to achieve operational excellence and efficiency.",
     "story": {
       "eyebrow": "Who we are",
-      "title": "One company, three divisions, one standard.",
+      "title": "One company, three brands, one standard.",
       "paragraphs": [
-        "Sigma Talenta is an Indonesian company founded by a group of HR practitioners who had spent years running people operations and wanted to offer them as a structured service. We help businesses facing real challenges — setting up operations, covering temporary manpower shortages, and delivering project-based work.",
-        "The company runs three specialist divisions: Professional (tax, accounting, bookkeeping, financial management, and payroll), Manpower (payroll and HR outsourcing, employer of record, engineering, and facility services), and Hospitality (people and operations for hotels, restaurants, and venues). Each division has its own team and its own website, under one company standard."
+        "Sigma Talenta Group is an Indonesian company founded by a group of HR practitioners who had spent years running people operations and wanted to offer them as a structured service. We help businesses facing real challenges — setting up operations, covering temporary manpower shortages, and delivering project-based work.",
+        "The company runs three specialist brands: Sigma Professional (tax, accounting, bookkeeping, financial management, and payroll), Sigma Manpower (payroll and HR outsourcing, employer of record, engineering, and facility services), and Sigma Hospitality (people and operations for hotels, restaurants, and venues). Each brand has its own team and its own website, under one company standard."
       ]
     },
     "values": {
@@ -177,18 +178,18 @@
     "team": {
       "eyebrow": "Our team",
       "title": "The people behind the company.",
-      "lead": "A small senior team sets the standard across all three divisions."
+      "lead": "A small senior team sets the standard across all three brands."
     },
     "cta": {
       "title": "Let’s talk about your operation.",
-      "lead": "Tell us where you need support — we will connect you with the right division.",
+      "lead": "Tell us where you need support — we will connect you with the right brand.",
       "button": "Contact the company"
     }
   },
   "contact": {
     "eyebrow": "Contact",
     "title": "Let’s discuss your needs",
-    "lead": "Tell us what your operation needs. Someone from the Sigma Talenta team will reply and connect you with the right division.",
+    "lead": "Tell us what your operation needs. Someone from the Sigma Talenta Group team will reply and connect you with the right brand.",
     "infoTitle": "Company contact",
     "addressLabel": "Office",
     "emailLabel": "Email",

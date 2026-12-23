@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -22,7 +23,6 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
 } from "@/components/ui/sidebar";
-import { ParentMark } from "@/components/layout/wordmark";
 import { logout } from "@/actions/auth";
 import { adminInitials, roleLabel } from "@/lib/admin";
 import type { AuthUser } from "@/lib/types";
@@ -34,7 +34,7 @@ const DASHBOARD: NavItem = { title: "Dashboard", url: "/admin", icon: LayoutDash
 const SECTIONS: { label: string; items: NavItem[] }[] = [
   {
     label: "Portal",
-    items: [{ title: "Divisions", url: "/admin/chapters", icon: Puzzle }],
+    items: [{ title: "Brands", url: "/admin/chapters", icon: Puzzle }],
   },
   {
     label: "Inbox",
@@ -74,11 +74,19 @@ export function AppSidebar({ user }: { user: AuthUser }) {
       <SidebarHeader>
         <div className="flex items-center justify-between gap-2 px-1 py-1">
           <Link href="/admin" className="rounded-lg" aria-label="Admin dashboard">
-            <span className="inline-flex items-center gap-2 font-heading text-base leading-none tracking-[-0.02em] text-white [--logo-globe:var(--brand-light)]">
-              <ParentMark className="size-5" />
-              <span>
-                <span className="font-semibold">SIGMA</span>{" "}
-                <span className="font-normal text-brand-light">TALENTA</span>
+            <span className="inline-flex items-center gap-2 font-heading leading-none">
+              <Image
+                src="/brand/talenta-group/emblem-dark.svg"
+                alt=""
+                width={344}
+                height={247}
+                className="h-7 w-auto"
+              />
+              <span className="flex flex-col gap-[0.22em]">
+                <span className="text-sm font-semibold text-white">SIGMA</span>
+                <span className="text-[0.5rem] font-medium uppercase tracking-[0.22em] text-brand-light">
+                  TALENTA GROUP
+                </span>
               </span>
             </span>
           </Link>

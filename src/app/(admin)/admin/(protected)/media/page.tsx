@@ -35,7 +35,7 @@ export default async function AdminMediaPage({
     <div>
       <PageHeader
         title="Media"
-        description="Upload images for chapter cards and pages. Paste the file URL into the image field of a chapter."
+        description="Upload images for brand cards and pages. Paste the file URL into the image field of a brand."
       />
 
       {sp.saved === "1" && (

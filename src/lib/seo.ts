@@ -8,7 +8,7 @@ import {
 } from "@/i18n/config";
 import type { Dictionary } from "@/i18n";
 
-export const SITE_NAME = "Sigma Talenta";
+export const SITE_NAME = "Sigma Talenta Group";
 export const TITLE_TEMPLATE = `%s | ${SITE_NAME}`;
 export const OG_IMAGE_SIZE = { width: 1200, height: 630 };
 

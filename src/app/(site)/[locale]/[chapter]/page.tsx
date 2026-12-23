@@ -54,16 +54,18 @@ function fallbackChapter(slug: ChapterSlug): Chapter {
 }
 
 /**
- * Always resolves: valid slugs are limited to the three divisions, so API
+ * Always resolves: valid slugs are limited to the three brands, so API
  * failures (or an API deployment without the chapters endpoint) fall back to
  * static content instead of turning the page into a 404.
  */
 async function loadChapter(slug: ChapterSlug): Promise<Chapter> {
   try {
     const chapter = await getPublic<Chapter>(`/chapters/${slug}`);
-    if (chapter && chapter.name) return chapter;
+    if (chapter && chapter.name) {
+      return { ...chapter, name: CHAPTER_NAMES[slug] };
+    }
   } catch (err) {
-    console.error(`Failed to load division "${slug}", using static fallback:`, err);
+    console.error(`Failed to load brand "${slug}", using static fallback:`, err);
   }
   return fallbackChapter(slug);
 }
@@ -163,14 +165,14 @@ export default async function ChapterPage({
             </span>
           </nav>
 
-          <span className="mx-auto mt-8 flex h-16 w-44 items-center justify-center rounded-xl border border-border bg-white px-3">
+          <span className="mx-auto mt-8 flex h-20 w-fit items-center justify-center rounded-2xl border border-group-blue/20 bg-[linear-gradient(135deg,#ffffff_0%,#eaf0fd_100%)] px-5 shadow-[0_16px_36px_-20px_rgba(0,40,129,0.55)]">
             <Image
               src={logo.src}
               alt={logo.alt}
               width={logo.width}
               height={logo.height}
               loading="eager"
-              className="h-9 w-auto object-contain"
+              className="h-12 w-auto object-contain"
             />
           </span>
 
@@ -220,7 +222,7 @@ export default async function ChapterPage({
         </Container>
       </section>
 
-      {/* At a glance + division site card — centered */}
+      {/* At a glance + brand site card — centered */}
       <section>
         <Container className="py-14 sm:py-16">
           <div className="mx-auto max-w-3xl text-center">
@@ -281,7 +283,7 @@ export default async function ChapterPage({
         </Container>
       </section>
 
-      {/* Services published by this division — centered */}
+      {/* Services published by this brand — centered */}
       <section className="border-y border-border bg-paper">
         <Container className="py-14 sm:py-16">
           <div className="mx-auto max-w-2xl text-center">

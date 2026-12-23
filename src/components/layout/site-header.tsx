@@ -4,17 +4,12 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { ArrowUpRight, ChevronDown, Menu, X } from "lucide-react";
+import { ArrowUpRight, Menu, X } from "lucide-react";
 import { Container } from "@/components/layout/container";
 import { Wordmark } from "@/components/layout/wordmark";
+import { DivisionMenu } from "@/components/layout/division-menu";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Button } from "@/components/ui/button";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
 import { cn } from "@/lib/utils";
 import { useI18n } from "@/i18n/provider";
 import {
@@ -24,11 +19,7 @@ import {
   stripLocale,
   switchLocalePath,
 } from "@/i18n/config";
-import {
-  CHAPTER_LOGOS,
-  CHAPTER_NAMES,
-  CHAPTER_SLUGS,
-} from "@/lib/chapters";
+import { CHAPTER_LOGOS, CHAPTER_NAMES, CHAPTER_SLUGS } from "@/lib/chapters";
 
 const NAV = [
   { href: "/about", key: "about" },
@@ -101,9 +92,6 @@ export function SiteHeader() {
   );
 
   const path = stripLocale(pathname);
-  const isChaptersActive = CHAPTER_SLUGS.some(
-    (slug) => path === `/${slug}` || path.startsWith(`/${slug}/`),
-  );
   const isActive = (href: string) =>
     href === "/" ? path === "/" : path.startsWith(href);
 
@@ -158,128 +146,46 @@ export function SiteHeader() {
       >
         <div
           className={cn(
-            "mx-auto flex w-full max-w-6xl items-center justify-between gap-3 transition-all duration-300",
+            "relative mx-auto grid w-full max-w-6xl grid-cols-[1fr_auto] items-center gap-3 transition-all duration-300 lg:grid-cols-[1fr_auto_1fr]",
             scrolled
-              ? "h-14 rounded-2xl border border-border/70 bg-background/95 px-3 shadow-[0_12px_32px_-18px_rgba(18,51,44,0.42)] backdrop-blur-xl sm:px-4"
-              : "h-16 px-4 sm:px-6",
+              ? "h-16 rounded-2xl border border-border/70 bg-background/95 px-3 shadow-[0_12px_32px_-18px_rgba(18,51,44,0.42)] backdrop-blur-xl sm:px-4"
+              : "h-[4.5rem] px-4 sm:px-6",
           )}
         >
           <Link
             href={localePath(locale, "/")}
             aria-label={dict.nav.logoAria}
-            className="shrink-0 rounded-lg"
+            className="shrink-0 justify-self-start rounded-lg"
           >
-            <Wordmark className="text-[1.25rem] sm:text-[1.35rem]" />
+            <Wordmark
+              className={scrolled ? "h-9 sm:h-10" : "h-10 sm:h-12"}
+            />
           </Link>
 
-          <div className="flex items-center gap-1.5 sm:gap-2">
-            <nav
-              aria-label={dict.nav.primary}
-              className="hidden items-center gap-0.5 lg:flex"
-            >
+          <nav
+            aria-label={dict.nav.primary}
+            className="hidden items-center gap-1 justify-self-center lg:flex"
+          >
               <NavLink
                 href={localePath(locale, "/")}
                 label={dict.nav.home}
                 active={isActive("/")}
               />
 
-              {/* One "Chapters" entry with a dropdown listing the three chapters */}
-              <DropdownMenu modal={false}>
-                <DropdownMenuTrigger asChild>
-                  <button
-                    type="button"
-                    className={cn(
-                      "group relative inline-flex items-center gap-1 rounded-full px-3 py-2 text-sm font-medium transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring/50",
-                      isChaptersActive
-                        ? "text-foreground"
-                        : "text-muted-foreground hover:bg-muted/60 hover:text-foreground data-[state=open]:bg-muted/60 data-[state=open]:text-foreground",
-                    )}
-                  >
-                    {dict.nav.chapters}
-                    <ChevronDown
-                      aria-hidden
-                      className="size-3.5 transition-transform duration-300 group-data-[state=open]:rotate-180"
-                    />
-                    <span
-                      className={cn(
-                        "absolute inset-x-3 -bottom-0.5 h-0.5 origin-left rounded-full bg-brand transition-all duration-300",
-                        isChaptersActive
-                          ? "scale-x-100 opacity-100"
-                          : "scale-x-0 opacity-0 group-data-[state=open]:scale-x-100 group-data-[state=open]:opacity-100",
-                      )}
-                    />
-                  </button>
-                </DropdownMenuTrigger>
-                <DropdownMenuContent
-                  align="center"
-                  sideOffset={12}
-                  className="w-[23.5rem] rounded-2xl border border-border/80 bg-popover/95 p-2 shadow-[0_24px_60px_-24px_rgba(18,51,44,0.45)] backdrop-blur-xl"
-                >
-                  <div className="px-2.5 pb-1.5 pt-1.5">
-                    <span className="font-mono text-[0.65rem] font-medium uppercase tracking-[0.18em] text-muted-foreground">
-                      {menu.eyebrow}
-                    </span>
-                  </div>
-                  {CHAPTER_SLUGS.map((slug) => {
-                    const logo = CHAPTER_LOGOS[slug];
-                    return (
-                      <DropdownMenuItem
-                        key={slug}
-                        asChild
-                        className="cursor-pointer rounded-xl p-0 focus:bg-muted"
-                      >
-                        <Link
-                          href={localePath(locale, `/${slug}`)}
-                          className="flex items-center gap-3 rounded-xl px-2.5 py-2.5"
-                        >
-                          <span className="flex h-11 w-auto shrink-0 items-center justify-center rounded-lg border border-border bg-white px-2">
-                            <Image
-                              src={logo.src}
-                              alt={logo.alt}
-                              width={logo.width}
-                              height={logo.height}
-                              loading="eager"
-                              className="h-7 w-auto object-contain"
-                            />
-                          </span>
-                          <span className="min-w-0 flex-1">
-                            <span className="block truncate text-sm font-semibold text-ink">
-                              {CHAPTER_NAMES[slug]}
-                            </span>
-                            <span className="mt-0.5 block truncate text-xs text-muted-foreground">
-                              {menu.items[slug]}
-                            </span>
-                          </span>
-                          <ArrowUpRight
-                            aria-hidden
-                            className="size-4 shrink-0 text-muted-foreground/70"
-                          />
-                        </Link>
-                      </DropdownMenuItem>
-                    );
-                  })}
-                  <div className="mt-1 border-t border-border/70 px-2.5 pb-0.5 pt-2">
-                    <Link
-                      href={`${localePath(locale, "/")}#chapters`}
-                      className="inline-flex items-center gap-1.5 text-xs font-medium text-brand-deep transition-colors hover:text-ink"
-                    >
-                      {menu.all}
-                      <ArrowUpRight aria-hidden className="size-3.5" />
-                    </Link>
-                  </div>
-                </DropdownMenuContent>
-              </DropdownMenu>
+              {/* One "Divisions" entry: glass panel with the three division cards */}
+              <DivisionMenu locale={locale} dict={dict} />
 
-              {NAV.map((item) => (
-                <NavLink
-                  key={item.href}
-                  href={localePath(locale, item.href)}
-                  label={dict.nav[item.key]}
-                  active={isActive(item.href)}
-                />
-              ))}
-            </nav>
+            {NAV.map((item) => (
+              <NavLink
+                key={item.href}
+                href={localePath(locale, item.href)}
+                label={dict.nav[item.key]}
+                active={isActive(item.href)}
+              />
+            ))}
+          </nav>
 
+          <div className="flex items-center gap-1.5 justify-self-end sm:gap-2">
             <LanguageSwitcher className="hidden sm:flex" />
 
             <ThemeToggle
@@ -305,7 +211,7 @@ export function SiteHeader() {
               aria-expanded={open}
               aria-controls="mobile-menu"
               aria-label={dict.nav.toggleMenu}
-              className="inline-flex size-9 items-center justify-center rounded-full border border-border text-foreground transition-colors hover:bg-muted lg:hidden"
+              className="inline-flex size-11 items-center justify-center rounded-full border border-border text-foreground transition-colors hover:bg-muted sm:size-10 lg:hidden"
             >
               {open ? (
                 <X aria-hidden className="size-5" />
@@ -324,7 +230,7 @@ export function SiteHeader() {
             tabIndex={-1}
             aria-hidden
             onClick={() => setOpen(false)}
-            className="fixed inset-x-0 bottom-0 top-16 z-30 cursor-default bg-foreground/25 backdrop-blur-[2px] lg:hidden"
+            className="fixed inset-x-0 bottom-0 top-[4.5rem] z-30 cursor-default bg-foreground/25 backdrop-blur-[2px] lg:hidden"
           />
           <div
             id="mobile-menu"
@@ -352,10 +258,11 @@ export function SiteHeader() {
               </nav>
 
               <div className="mt-2 border-t border-border/70 pt-3">
-                <p className="px-4 pb-1 font-mono text-[0.65rem] font-medium uppercase tracking-[0.18em] text-muted-foreground">
-                  {dict.nav.chapters}
+                <p className="inline-flex items-center gap-2 px-4 pb-2 font-mono text-[0.65rem] font-medium uppercase tracking-[0.18em] text-muted-foreground">
+                  <span aria-hidden className="size-1.5 rounded-full bg-brand" />
+                  {menu.eyebrow}
                 </p>
-                <div className="flex flex-col gap-0.5">
+                <div className="grid gap-2 px-1">
                   {CHAPTER_SLUGS.map((slug) => {
                     const logo = CHAPTER_LOGOS[slug];
                     return (
@@ -363,26 +270,39 @@ export function SiteHeader() {
                         key={slug}
                         href={localePath(locale, `/${slug}`)}
                         onClick={() => setOpen(false)}
-                        className="flex items-center gap-3 rounded-2xl px-4 py-2.5 transition-colors hover:bg-muted/60"
+                        className="group relative flex items-center gap-3 overflow-hidden rounded-2xl border border-border/70 bg-card/80 p-3 transition-colors hover:border-group-blue/35 hover:bg-card"
                       >
-                        <span className="flex h-11 w-auto shrink-0 items-center justify-center rounded-lg border border-border bg-white px-2">
+                        <span
+                          aria-hidden
+                          className="pointer-events-none absolute -bottom-4 -right-3 flex h-20 items-center opacity-[0.14] transition-all duration-500 group-hover:scale-[1.04] group-hover:opacity-[0.2] dark:opacity-[0.2] dark:group-hover:opacity-[0.28]"
+                        >
                           <Image
-                            src={logo.src}
-                            alt={logo.alt}
-                            width={logo.width}
-                            height={logo.height}
-                            className="h-7 w-auto object-contain"
+                            src={logo.emblem.src}
+                            alt=""
+                            width={logo.emblem.width}
+                            height={logo.emblem.height}
+                            className="h-full w-auto object-contain dark:hidden"
+                          />
+                          <Image
+                            src={logo.emblem.darkSrc}
+                            alt=""
+                            width={logo.emblem.width}
+                            height={logo.emblem.height}
+                            className="hidden h-full w-auto object-contain dark:block"
                           />
                         </span>
-                        <span className="min-w-0 flex-1">
-                          <span className="block truncate text-sm font-semibold text-ink">
+                        <span className="relative min-w-0 flex-1">
+                          <span className="block font-heading text-[0.95rem] leading-tight font-semibold text-ink">
                             {CHAPTER_NAMES[slug]}
                           </span>
-                          <span className="mt-0.5 block truncate text-xs text-muted-foreground">
+                          <span className="mt-1 block text-xs leading-snug text-muted-foreground">
                             {menu.items[slug]}
                           </span>
                         </span>
-                        <ArrowUpRight aria-hidden className="size-4 shrink-0 text-brand-deep/70" />
+                        <ArrowUpRight
+                          aria-hidden
+                          className="size-4 shrink-0 text-group-blue/80 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                        />
                       </Link>
                     );
                   })}
@@ -391,7 +311,7 @@ export function SiteHeader() {
 
               <div className="mt-3 space-y-3 border-t border-border/70 px-1 pt-4">
                 <div className="flex items-center justify-between gap-3">
-                  <LanguageSwitcher className="flex-1" />
+                  <LanguageSwitcher />
                   <ThemeToggle label={dict.a11y.toggleTheme} />
                 </div>
                 <Button

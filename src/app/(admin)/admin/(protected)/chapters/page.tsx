@@ -15,10 +15,11 @@ import {
 import { DeleteButton } from "@/components/admin/delete-button";
 import { StatusBadge } from "@/components/admin/status-badge";
 import { PageHeader } from "@/components/page-header";
+import { CHAPTER_NAMES, isChapterSlug } from "@/lib/chapters";
 import { EmptyState } from "@/components/empty-state";
 
 export const metadata: Metadata = {
-  title: "Divisions",
+  title: "Brands",
 };
 
 const ACCENT_LABELS: Record<string, string> = {
@@ -39,15 +40,15 @@ export default async function AdminChaptersPage({
 
   const newBtn = (
     <Button asChild size="sm" className="h-9 rounded-full px-4">
-      <Link href="/admin/chapters/new">New division</Link>
+      <Link href="/admin/chapters/new">New brand</Link>
     </Button>
   );
 
   return (
     <div>
       <PageHeader
-        title="Divisions"
-        description="The three divisions of the company — Professional, Manpower and Hospitality. Edit the summary shown on sigma-talenta.com."
+        title="Brands"
+        description="The three specialist brands — Sigma Professional, Sigma Manpower and Sigma Hospitality. Edit the summary shown on sigma-talenta.com."
         action={newBtn}
       />
 
@@ -64,15 +65,15 @@ export default async function AdminChaptersPage({
           role="status"
           className="mt-4 rounded-xl border border-border bg-muted px-4 py-3 text-sm text-foreground"
         >
-          Division deleted.
+          Brand deleted.
         </p>
       )}
 
       {chapters.length === 0 ? (
         <div className="mt-6">
           <EmptyState
-            title="No divisions yet"
-            description="Create the first division to show it on the portal."
+            title="No brands yet"
+            description="Create the first brand to show it on the portal."
             action={newBtn}
           />
         </div>
@@ -81,7 +82,7 @@ export default async function AdminChaptersPage({
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>Division</TableHead>
+                <TableHead>Brand</TableHead>
                 <TableHead>Accent</TableHead>
                 <TableHead>Order</TableHead>
                 <TableHead>Status</TableHead>
@@ -96,7 +97,9 @@ export default async function AdminChaptersPage({
                       href={`/admin/chapters/${chapter.id}`}
                       className="font-medium transition-colors hover:text-primary"
                     >
-                      {chapter.name}
+                      {isChapterSlug(chapter.slug)
+                        ? CHAPTER_NAMES[chapter.slug]
+                        : chapter.name}
                     </Link>
                     <div className="mt-0.5 font-mono text-xs text-muted-foreground">
                       /{chapter.slug}

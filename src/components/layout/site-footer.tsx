@@ -24,7 +24,7 @@ export function SiteFooter({ locale }: { locale: Locale }) {
             aria-label={dict.nav.logoAria}
             className="inline-block rounded-lg"
           >
-            <Wordmark className="text-2xl" />
+            <Wordmark className="h-12 sm:h-14" />
           </Link>
           <p className="mt-4 text-sm leading-relaxed text-foreground/75">
             {dict.footer.description}
@@ -118,7 +118,7 @@ export function SiteFooter({ locale }: { locale: Locale }) {
       <div className="border-t border-border">
         <Container className="flex flex-col gap-2 py-5 text-xs text-foreground/70 sm:flex-row sm:items-center sm:justify-between">
           <p>
-            © {new Date().getFullYear()} Sigma Talenta. {dict.footer.rights}
+            © {new Date().getFullYear()} Sigma Talenta Group. {dict.footer.rights}
           </p>
           <Link
             href={localePath(locale, "/privacy-policy")}

@@ -33,9 +33,9 @@ export default async function AdminDashboard() {
 
   const tiles = [
     {
-      title: "Divisions",
+      title: "Brands",
       value: stats ? stats.chapters : null,
-      sub: "Company divisions",
+      sub: "Specialist brands",
       href: "/admin/chapters",
       icon: Puzzle,
     },
@@ -59,7 +59,7 @@ export default async function AdminDashboard() {
     <div>
       <PageHeader
         title={`Welcome back, ${firstName}.`}
-        description="This is the admin console for sigma-talenta.com — the three-chapter group portal."
+        description="This is the admin console for sigma-talenta.com — the three-brand group portal."
       />
 
       <div className="mt-7 grid gap-4 sm:grid-cols-3">
