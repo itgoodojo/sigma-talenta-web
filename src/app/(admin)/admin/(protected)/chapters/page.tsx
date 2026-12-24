@@ -55,7 +55,7 @@ export default async function AdminChaptersPage({
       {sp.saved === "1" && (
         <p
           role="status"
-          className="mt-4 rounded-xl border border-emerald-600/20 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-700"
+          className="mt-4 rounded-xl border border-emerald-600/20 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-700 dark:text-emerald-300"
         >
           Saved. The public portal has been revalidated.
         </p>

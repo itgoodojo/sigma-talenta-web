@@ -8,6 +8,7 @@ import { login, type LoginState } from "@/actions/auth";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { ThemeToggle } from "@/components/theme-toggle";
 
 const initialState: LoginState = {};
 
@@ -75,6 +76,9 @@ export default function LoginPage() {
 
       {/* Login form */}
       <div className="relative flex items-center justify-center px-4 py-12 sm:px-8">
+        <div className="absolute right-4 top-4 z-10 sm:right-6 sm:top-6">
+          <ThemeToggle label="Toggle light / dark mode" />
+        </div>
         <span
           aria-hidden
           className="hero-grid-light pointer-events-none absolute inset-0 opacity-50"

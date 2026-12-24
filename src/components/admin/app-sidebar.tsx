@@ -8,14 +8,13 @@ import {
   BookOpen,
   Building2,
   Images,
-  KeyRound,
   LayoutDashboard,
   LogOut,
   Mail,
   Newspaper,
   Puzzle,
-  ShieldCheck,
   Users,
+  UsersRound,
   type LucideIcon,
 } from "lucide-react";
 import {
@@ -38,17 +37,16 @@ import type { AuthUser } from "@/lib/types";
 type NavItem = { title: string; url: string; icon: LucideIcon };
 type NavSection = { label: string; items: NavItem[] };
 
-/**
- * Sidebar navigation per role. SUPER_ADMIN sees everything; PRODUCT_ADMIN only
- * the sections scoped to their own brand.
- */
+const DASHBOARD: NavItem = {
+  title: "Dashboard",
+  url: "/admin",
+  icon: LayoutDashboard,
+};
+
+/** Group-portal modules only (Admin console) — role-filtered by caller. */
 function sectionsForRole(role: AuthUser["role"]): NavSection[] {
   const isSuper = role === "SUPER_ADMIN";
-  const sections: NavSection[] = [
-    {
-      label: "Overview",
-      items: [{ title: "Dashboard", url: "/admin", icon: LayoutDashboard }],
-    },
+  return [
     {
       label: "Portal",
       items: [
@@ -73,9 +71,8 @@ function sectionsForRole(role: AuthUser["role"]): NavSection[] {
       items: [
         { title: "Activity", url: "/admin/activity", icon: Activity },
         ...(isSuper
-          ? [{ title: "Admins", url: "/admin/users", icon: ShieldCheck }]
+          ? [{ title: "Users", url: "/admin/users", icon: UsersRound }]
           : []),
-        { title: "Change password", url: "/admin/account/password", icon: KeyRound },
       ],
     },
     {
@@ -83,8 +80,11 @@ function sectionsForRole(role: AuthUser["role"]): NavSection[] {
       items: [{ title: "Panduan", url: "/admin/panduan", icon: BookOpen }],
     },
   ];
-  return sections;
 }
+
+/** Shared nav item look: 36px rows, muted icon, brand bar + tinted bg when active. */
+const ITEM_CLASS =
+  "relative h-9 gap-2.5 rounded-lg px-2.5 text-[13px] font-medium text-sidebar-foreground/80 transition-colors hover:bg-white/10 hover:text-white data-active:bg-white/[0.13] data-active:font-semibold data-active:text-white data-active:shadow-[inset_2px_0_0_0_var(--sidebar-primary)] [&>svg]:size-4 [&>svg]:opacity-70 data-active:[&>svg]:text-[var(--sidebar-primary)] data-active:[&>svg]:opacity-100";
 
 function NavLink({ item, pathname }: { item: NavItem; pathname: string }) {
   const active =
@@ -95,10 +95,10 @@ function NavLink({ item, pathname }: { item: NavItem; pathname: string }) {
         asChild
         isActive={active}
         tooltip={item.title}
-        className="rounded-lg"
+        className={ITEM_CLASS}
       >
         <Link href={item.url} aria-current={active ? "page" : undefined}>
-          <item.icon />
+          <item.icon aria-hidden />
           <span>{item.title}</span>
         </Link>
       </SidebarMenuButton>
@@ -107,48 +107,58 @@ function NavLink({ item, pathname }: { item: NavItem; pathname: string }) {
 }
 
 export function AppSidebar({ user }: { user: AuthUser }) {
-  const pathname = usePathname();
+  const pathname = usePathname() ?? "";
   const sections = sectionsForRole(user.role);
   const displayName = user.name?.trim() || user.email.split("@")[0];
 
   return (
-    <Sidebar collapsible="icon">
-      <SidebarHeader>
-        <div className="flex items-center justify-between gap-2 px-1 py-1 group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:px-0">
+    <Sidebar collapsible="icon" className="border-sidebar-border/70">
+      <SidebarHeader className="p-3 pb-1 group-data-[collapsible=icon]:p-2">
+        <div className="flex items-center justify-between gap-2 group-data-[collapsible=icon]:justify-center">
           <Link
             href="/admin"
-            className="rounded-lg"
             aria-label="Admin dashboard"
             title="Admin dashboard"
+            className="flex items-center rounded-xl bg-white px-2.5 py-1.5 shadow-[0_2px_10px_rgba(0,0,0,0.18)] group-data-[collapsible=icon]:size-9 group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:px-0 group-data-[collapsible=icon]:py-0"
           >
-            <span className="inline-flex items-center gap-2 font-heading leading-none">
-              <Image
-                src="/brand/talenta-group/emblem-dark.svg"
-                alt=""
-                width={344}
-                height={247}
-                className="h-7 w-auto shrink-0 group-data-[collapsible=icon]:h-5"
-              />
-              <span className="flex flex-col gap-[0.22em] group-data-[collapsible=icon]:hidden">
-                <span className="text-sm font-semibold text-white">SIGMA</span>
-                <span className="text-[0.5rem] font-medium uppercase tracking-[0.22em] text-brand-light">
-                  TALENTA GROUP
-                </span>
-              </span>
-            </span>
+            <Image
+              src="/brand/talenta-group/horizontal.svg"
+              alt="Sigma Talenta Group"
+              width={1102}
+              height={405}
+              className="h-7 w-auto group-data-[collapsible=icon]:hidden"
+            />
+            <Image
+              src="/brand/talenta-group/emblem.svg"
+              alt=""
+              aria-hidden
+              width={344}
+              height={247}
+              className="hidden h-5 w-auto group-data-[collapsible=icon]:block"
+            />
           </Link>
-          <span className="rounded-full bg-white/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-sidebar-foreground/80 ring-1 ring-white/10 group-data-[collapsible=icon]:hidden">
+          <span className="rounded-full bg-white/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-sidebar-foreground/90 ring-1 ring-white/15 group-data-[collapsible=icon]:hidden">
             Admin
           </span>
         </div>
       </SidebarHeader>
 
-      <SidebarContent>
+      <SidebarContent className="gap-0">
+        <SidebarGroup className="p-2 pb-1 pt-2">
+          <SidebarGroupContent>
+            <SidebarMenu>
+              <NavLink item={DASHBOARD} pathname={pathname} />
+            </SidebarMenu>
+          </SidebarGroupContent>
+        </SidebarGroup>
+
         {sections.map((section) => (
-          <SidebarGroup key={section.label}>
-            <SidebarGroupLabel>{section.label}</SidebarGroupLabel>
+          <SidebarGroup key={section.label} className="p-2 pt-1">
+            <SidebarGroupLabel className="h-7 px-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-sidebar-foreground/50">
+              {section.label}
+            </SidebarGroupLabel>
             <SidebarGroupContent>
-              <SidebarMenu className="gap-0.5">
+              <SidebarMenu>
                 {section.items.map((item) => (
                   <NavLink key={item.url} item={item} pathname={pathname} />
                 ))}
@@ -158,32 +168,31 @@ export function AppSidebar({ user }: { user: AuthUser }) {
         ))}
       </SidebarContent>
 
-      <SidebarFooter>
-        <div className="rounded-xl bg-white/[0.06] p-3 ring-1 ring-white/10 group-data-[collapsible=icon]:bg-transparent group-data-[collapsible=icon]:p-0 group-data-[collapsible=icon]:ring-0">
+      <SidebarFooter className="border-t border-white/[0.08] p-3 group-data-[collapsible=icon]:p-2">
+        <div className="rounded-xl bg-white/[0.05] p-2.5 ring-1 ring-white/[0.08] group-data-[collapsible=icon]:bg-transparent group-data-[collapsible=icon]:p-0 group-data-[collapsible=icon]:ring-0">
           <div className="flex items-center gap-2.5 group-data-[collapsible=icon]:justify-center">
             <span
-              className="grid size-9 shrink-0 place-items-center rounded-full bg-sidebar-primary font-heading text-xs font-semibold text-sidebar-primary-foreground group-data-[collapsible=icon]:size-8"
               title={displayName}
+              className="grid size-9 shrink-0 place-items-center rounded-full bg-sidebar-primary font-heading text-xs font-semibold text-sidebar-primary-foreground group-data-[collapsible=icon]:size-8"
             >
               {adminInitials(user)}
             </span>
             <div className="min-w-0 leading-tight group-data-[collapsible=icon]:hidden">
-              <div className="truncate text-sm font-medium text-white">{displayName}</div>
-              <div className="truncate text-xs text-sidebar-foreground/70">
-                {user.email}
+              <div className="truncate text-[13px] font-semibold text-white">
+                {displayName}
               </div>
-              <div className="mt-0.5 truncate text-[10px] font-medium uppercase tracking-[0.1em] text-sidebar-foreground/65">
+              <div className="mt-0.5 truncate text-[10px] font-medium uppercase tracking-[0.1em] text-sidebar-foreground/60">
                 {roleLabel(user.role)}
-                {user.product?.code ? ` · ${user.product.code}` : ""}
+                {user.product ? ` · ${user.product.code}` : ""}
               </div>
             </div>
           </div>
-          <form action={logout} className="mt-3 group-data-[collapsible=icon]:mt-2">
+          <form action={logout} className="mt-2.5 group-data-[collapsible=icon]:mt-2">
             <button
               type="submit"
               aria-label="Sign out"
               title="Sign out"
-              className="flex h-9 w-full items-center justify-center gap-2 rounded-full border border-white/15 text-xs font-medium text-sidebar-foreground/85 transition-colors hover:bg-white/10 hover:text-white group-data-[collapsible=icon]:size-8 group-data-[collapsible=icon]:p-0"
+              className="flex h-8 w-full items-center justify-center gap-2 rounded-lg border border-white/10 bg-white/[0.04] text-xs font-medium text-sidebar-foreground/85 transition-colors hover:bg-white/10 hover:text-white group-data-[collapsible=icon]:size-8 group-data-[collapsible=icon]:border-0 group-data-[collapsible=icon]:bg-transparent group-data-[collapsible=icon]:hover:bg-white/10"
             >
               <LogOut aria-hidden className="size-3.5" />
               <span className="group-data-[collapsible=icon]:sr-only">Sign out</span>

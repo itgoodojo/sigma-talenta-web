@@ -59,7 +59,7 @@ export async function changeOwnPassword(
     return { error: actionMessage(e) };
   }
   revalidatePath("/admin");
-  redirect("/admin/account/password?saved=1");
+  redirect("/admin/account?saved=1");
 }
 
 /**

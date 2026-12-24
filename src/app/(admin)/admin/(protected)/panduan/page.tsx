@@ -8,6 +8,7 @@ import {
   BookOpen,
   Building2,
   ChevronRight,
+  Download,
   Images,
   Info,
   KeyRound,
@@ -17,15 +18,18 @@ import {
   Mail,
   Newspaper,
   Puzzle,
-  ShieldCheck,
   Users,
+  UsersRound,
   type LucideIcon,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
+  ADMIN_GUIDE,
+  ADMIN_GUIDE_PDF_PATH,
   ADMIN_GUIDE_SECTIONS,
   ADMIN_GUIDE_UPDATED,
   type GuideIcon,
+  type GuideSection,
   type GuideTone,
 } from "@/content/admin-guide";
 import { cn } from "@/lib/utils";
@@ -43,7 +47,7 @@ const SECTION_ICONS: Record<GuideIcon, LucideIcon> = {
   leads: Mail,
   media: Images,
   activity: Activity,
-  admins: ShieldCheck,
+  admins: UsersRound,
   password: KeyRound,
   faq: LifeBuoy,
 };
@@ -54,29 +58,30 @@ const TONE_STYLES: Record<
 > = {
   tip: {
     box: "border-emerald-600/20 bg-emerald-500/[0.07]",
-    icon: "text-emerald-700",
+    icon: "text-emerald-700 dark:text-emerald-300",
     Icon: Lightbulb,
   },
   important: {
     box: "border-sky-600/20 bg-sky-500/[0.07]",
-    icon: "text-sky-700",
+    icon: "text-sky-700 dark:text-sky-300",
     Icon: Info,
   },
   warning: {
     box: "border-amber-600/25 bg-amber-500/[0.08]",
-    icon: "text-amber-700",
+    icon: "text-amber-700 dark:text-amber-300",
     Icon: AlertTriangle,
   },
 };
 
-function shortTitle(title: string): string {
-  if (title.startsWith("Tanya Jawab")) return "Tanya Jawab";
-  return title.split(" — ")[0];
+function tocLabel(section: GuideSection): string {
+  if (section.shortTitle) return section.shortTitle;
+  if (section.title.startsWith("Tanya Jawab")) return "Tanya Jawab";
+  return section.title.split(" — ")[0];
 }
 
 export default function AdminGuidePage() {
   return (
-    <div>
+    <div className="panduan-print">
       {/* Hero */}
       <section className="relative overflow-hidden rounded-3xl border border-border bg-card p-6 shadow-[0_1px_2px_rgba(18,51,44,0.04)] sm:p-8">
         <div
@@ -89,12 +94,10 @@ export default function AdminGuidePage() {
             Panduan internal
           </p>
           <h1 className="mt-3 text-balance font-heading text-3xl font-semibold tracking-tight text-secondary sm:text-4xl">
-            Panduan Admin Sigma Talenta
+            {ADMIN_GUIDE.title}
           </h1>
           <p className="mt-3 max-w-2xl text-pretty text-sm leading-7 text-muted-foreground sm:text-base">
-            Semua yang perlu kamu ketahui untuk mengelola sigma-talenta.com —
-            mulai dari Dashboard, artikel blog, brand, klien, tim, lead, media,
-            kelola admin, sampai ganti password.
+            {ADMIN_GUIDE.intro}
           </p>
           <div className="mt-5 flex flex-wrap items-center gap-2 text-xs">
             <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-background px-2.5 py-1 text-foreground/75">
@@ -108,12 +111,18 @@ export default function AdminGuidePage() {
               Bahasa Indonesia
             </span>
           </div>
-          <div className="mt-6 flex flex-wrap gap-2">
+          <div className="no-print mt-6 flex flex-wrap gap-2">
             <Button asChild className="h-9 rounded-full px-4 text-sm">
               <Link href="/admin">
                 <LayoutDashboard aria-hidden className="size-4" />
                 Kembali ke Dashboard
               </Link>
+            </Button>
+            <Button asChild variant="outline" className="h-9 rounded-full px-4 text-sm">
+              <a href={ADMIN_GUIDE_PDF_PATH} download>
+                <Download aria-hidden className="size-4" />
+                Download PDF
+              </a>
             </Button>
             <Button asChild variant="outline" className="h-9 rounded-full px-4 text-sm">
               <a href="#faq">
@@ -128,7 +137,7 @@ export default function AdminGuidePage() {
       {/* Mobile TOC */}
       <nav
         aria-label="Isi panduan"
-        className="mt-5 flex gap-2 overflow-x-auto pb-1 lg:hidden"
+        className="no-print mt-5 flex gap-2 overflow-x-auto pb-1 lg:hidden"
       >
         {ADMIN_GUIDE_SECTIONS.map((section) => (
           <a
@@ -136,14 +145,14 @@ export default function AdminGuidePage() {
             href={`#${section.id}`}
             className="shrink-0 rounded-full border border-border bg-card px-3 py-1.5 text-xs font-medium text-foreground/75 transition-colors hover:border-brand/50 hover:text-foreground"
           >
-            {shortTitle(section.title)}
+            {tocLabel(section)}
           </a>
         ))}
       </nav>
 
       <div className="mt-6 grid gap-6 lg:grid-cols-[240px_minmax(0,1fr)] lg:gap-8">
         {/* Desktop TOC */}
-        <aside className="hidden lg:block">
+        <aside className="no-print hidden lg:block">
           <div className="sticky top-24">
             <div className="rounded-2xl border border-border bg-card p-4 shadow-[0_1px_2px_rgba(18,51,44,0.04)]">
               <p className="px-1 font-mono text-[0.65rem] font-medium uppercase tracking-[0.18em] text-muted-foreground">
@@ -161,8 +170,11 @@ export default function AdminGuidePage() {
                       <span className="font-mono text-[10px] text-muted-foreground/70">
                         {String(index + 1).padStart(2, "0")}
                       </span>
-                      <Icon aria-hidden className="size-4 shrink-0 text-muted-foreground group-hover:text-brand-deep" />
-                      <span className="truncate">{shortTitle(section.title)}</span>
+                      <Icon
+                        aria-hidden
+                        className="size-4 shrink-0 text-muted-foreground group-hover:text-brand-deep"
+                      />
+                      <span className="truncate">{tocLabel(section)}</span>
                     </a>
                   );
                 })}
@@ -203,7 +215,7 @@ export default function AdminGuidePage() {
                         {section.title}
                       </h2>
                       {section.badge ? (
-                        <span className="rounded-full bg-amber-500/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-amber-800 ring-1 ring-amber-600/20">
+                        <span className="rounded-full bg-amber-500/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-amber-800 ring-1 ring-amber-600/20 dark:text-amber-300">
                           {section.badge}
                         </span>
                       ) : null}
@@ -221,7 +233,10 @@ export default function AdminGuidePage() {
 
                 <div className="mt-5 space-y-5">
                   {section.paragraphs?.map((paragraph) => (
-                    <p key={paragraph} className="text-sm leading-7 text-foreground/85">
+                    <p
+                      key={paragraph.slice(0, 48)}
+                      className="text-sm leading-7 text-foreground/85"
+                    >
                       {paragraph}
                     </p>
                   ))}
@@ -265,6 +280,85 @@ export default function AdminGuidePage() {
                     </ul>
                   ) : null}
 
+                  {section.flows && section.flows.length > 0 ? (
+                    <div className="grid gap-3">
+                      {section.flows.map((flow) => (
+                        <div
+                          key={flow.name}
+                          className="rounded-xl border border-border bg-background/60 p-4"
+                        >
+                          <p className="text-sm font-semibold text-foreground">
+                            {flow.name}
+                          </p>
+                          <ol className="mt-2.5 flex flex-wrap items-center gap-x-1.5 gap-y-2">
+                            {flow.steps.map((step, stepIndex) => (
+                              <li key={step} className="flex items-center gap-1.5">
+                                <span className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-card px-2.5 py-1.5 text-xs leading-5 text-foreground/85">
+                                  <span className="font-mono text-[10px] font-semibold text-brand-deep">
+                                    {stepIndex + 1}
+                                  </span>
+                                  {step}
+                                </span>
+                                {stepIndex < flow.steps.length - 1 ? (
+                                  <ChevronRight
+                                    aria-hidden
+                                    className="size-3.5 shrink-0 text-muted-foreground/50"
+                                  />
+                                ) : null}
+                              </li>
+                            ))}
+                          </ol>
+                        </div>
+                      ))}
+                    </div>
+                  ) : null}
+
+                  {section.impact && section.impact.length > 0 ? (
+                    <div className="overflow-x-auto rounded-xl border border-border">
+                      <table className="w-full min-w-[520px] border-collapse text-left text-sm">
+                        <thead>
+                          <tr className="border-b border-border bg-muted/50">
+                            <th
+                              scope="col"
+                              className="px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.1em] text-muted-foreground"
+                            >
+                              Aksi / perubahan
+                            </th>
+                            <th
+                              scope="col"
+                              className="px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.1em] text-muted-foreground"
+                            >
+                              Dampak &amp; akibat
+                            </th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {section.impact.map((row) => (
+                            <tr
+                              key={row.action}
+                              className="border-b border-border/60 last:border-0"
+                            >
+                              <th
+                                scope="row"
+                                className="w-[38%] px-4 py-3 align-top text-sm font-medium text-foreground"
+                              >
+                                {row.action}
+                                {row.note ? (
+                                  <span className="mt-1 block text-xs font-normal text-muted-foreground">
+                                    {row.note}
+                                  </span>
+                                ) : null}
+                              </th>
+                              <td className="px-4 py-3 align-top text-sm leading-6 text-foreground/80">
+                                {row.result}
+                              </td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  ) : null}
+
                   {section.callouts && section.callouts.length > 0 ? (
                     <div className="grid gap-3">
                       {section.callouts.map((callout) => {
@@ -272,10 +366,7 @@ export default function AdminGuidePage() {
                         return (
                           <div
                             key={callout.title}
-                            className={cn(
-                              "flex gap-3 rounded-xl border p-4",
-                              tone.box,
-                            )}
+                            className={cn("flex gap-3 rounded-xl border p-4", tone.box)}
                           >
                             <tone.Icon
                               aria-hidden
@@ -322,10 +413,14 @@ export default function AdminGuidePage() {
           })}
 
           {/* Footer note */}
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-dashed border-border bg-muted/30 px-5 py-4 text-sm text-muted-foreground">
+          <div className="no-print flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-dashed border-border bg-muted/30 px-5 py-4 text-sm text-muted-foreground">
             <p className="max-w-xl leading-6">
-              Panduan ini ditulis langsung di kode console (hard-coded, Bahasa
-              Indonesia) dan diperbarui {ADMIN_GUIDE_UPDATED}. Ada yang belum
+              Panduan ini bersumber dari{" "}
+              <code className="rounded bg-background px-1 py-0.5 font-mono text-[11px]">
+                src/content/admin-guide.json
+              </code>{" "}
+              (hard-coded, Bahasa Indonesia) — halaman ini dan file PDF memakai
+              sumber yang sama, diperbarui {ADMIN_GUIDE_UPDATED}. Ada yang belum
               terjawab? Hubungi Super Admin.
             </p>
             <Button asChild variant="outline" size="sm" className="h-8 rounded-full px-3.5">

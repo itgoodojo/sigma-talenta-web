@@ -127,7 +127,7 @@ export default async function AdminDashboard() {
             icon: Users,
           },
           {
-            title: "New admin",
+            title: "New user",
             sub: "Create a console login",
             href: "/admin/users/new",
             icon: ShieldCheck,
@@ -163,13 +163,13 @@ export default async function AdminDashboard() {
       />
 
       {user?.mustChangePassword ? (
-        <p className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-600/25 bg-amber-500/10 px-4 py-3 text-sm text-amber-800">
+        <p className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-600/25 bg-amber-500/10 px-4 py-3 text-sm text-amber-800 dark:text-amber-200">
           <span>
             You are still using an initial password. Change it to keep your account
             secure.
           </span>
           <Button asChild variant="outline" size="sm" className="h-8 rounded-full px-3.5">
-            <Link href="/admin/account/password">Change password</Link>
+            <Link href="/admin/account">Change password</Link>
           </Button>
         </p>
       ) : null}
@@ -346,7 +346,7 @@ export default async function AdminDashboard() {
 
         <div className="space-y-6">
           <section className="rounded-2xl border border-brand/20 bg-brand/[0.05] p-5">
-            <span className="grid size-10 place-items-center rounded-xl bg-brand text-white">
+            <span className="grid size-10 place-items-center rounded-xl bg-brand text-primary-foreground">
               <BookOpen aria-hidden className="size-5" />
             </span>
             <h2 className="mt-4 font-heading text-lg font-semibold text-ink">
@@ -354,7 +354,7 @@ export default async function AdminDashboard() {
             </h2>
             <p className="mt-1.5 text-sm leading-6 text-foreground/75">
               Panduan lengkap berbahasa Indonesia — dari Dashboard, artikel, brand,
-              klien, tim, lead, media, kelola admin, sampai ganti password.
+              klien, tim, lead, media, kelola pengguna, sampai ganti password.
             </p>
             <Button asChild className="mt-4 h-9 rounded-full px-4 text-sm">
               <Link href="/admin/panduan">
@@ -371,9 +371,9 @@ export default async function AdminDashboard() {
             </p>
             <div className="mt-3 flex flex-wrap gap-2">
               <Button asChild variant="outline" size="sm" className="h-8 rounded-full px-3.5">
-                <Link href="/admin/account/password">
+                <Link href="/admin/account">
                   <KeyRound aria-hidden className="size-3.5" />
-                  Change password
+                  Account &amp; password
                 </Link>
               </Button>
               <Button asChild variant="outline" size="sm" className="h-8 rounded-full px-3.5">
@@ -390,7 +390,7 @@ export default async function AdminDashboard() {
                   <dd className="font-semibold text-foreground">{stats.chapters}</dd>
                 </div>
                 <div className="flex items-center justify-between gap-2">
-                  <dt className="text-muted-foreground">Admins</dt>
+                  <dt className="text-muted-foreground">Users</dt>
                   <dd className="font-semibold text-foreground">{stats.admins}</dd>
                 </div>
                 {teamTotal !== null ? (

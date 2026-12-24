@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { RootShell } from "@/components/layout/root-shell";
+import { ThemeProvider } from "@/components/theme-provider";
 import { Toaster } from "@/components/ui/sonner";
 import { SITE_URL } from "@/lib/env";
 
@@ -19,10 +20,12 @@ export default function AdminRootLayout({
 }) {
   return (
     <RootShell lang="en">
-      <div className="admin-theme flex min-h-full flex-1 flex-col bg-background text-foreground">
-        {children}
-        <Toaster />
-      </div>
+      <ThemeProvider>
+        <div className="admin-theme flex min-h-full flex-1 flex-col bg-background text-foreground">
+          {children}
+          <Toaster />
+        </div>
+      </ThemeProvider>
     </RootShell>
   );
 }

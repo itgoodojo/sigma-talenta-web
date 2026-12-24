@@ -76,7 +76,7 @@ export default async function AdminArticlesPage({
       {sp.saved === "1" ? (
         <p
           role="status"
-          className="mt-4 rounded-xl border border-emerald-600/20 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-700"
+          className="mt-4 rounded-xl border border-emerald-600/20 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-700 dark:text-emerald-300"
         >
           Saved. The public site has been revalidated.
         </p>
@@ -97,7 +97,7 @@ export default async function AdminArticlesPage({
             className={cn(
               "rounded-full border px-3 py-1.5 text-xs font-medium transition-colors",
               !sp.brand
-                ? "border-brand bg-brand text-white"
+                ? "border-brand bg-brand text-primary-foreground"
                 : "border-border text-foreground/75 hover:border-brand/50 hover:text-foreground",
             )}
           >
@@ -110,7 +110,7 @@ export default async function AdminArticlesPage({
               className={cn(
                 "inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium transition-colors",
                 sp.brand === product.id
-                  ? "border-brand bg-brand text-white"
+                  ? "border-brand bg-brand text-primary-foreground"
                   : "border-border text-foreground/75 hover:border-brand/50 hover:text-foreground",
               )}
             >
@@ -216,7 +216,7 @@ export default async function AdminArticlesPage({
                             className={cn(
                               "inline-flex h-4 shrink-0 items-center rounded-full px-1.5 text-[9px] font-semibold uppercase tracking-wide ring-1 ring-inset",
                               article.titleId
-                                ? "bg-emerald-500/10 text-emerald-700 ring-emerald-600/20"
+                                ? "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 ring-emerald-600/20"
                                 : "bg-muted text-muted-foreground ring-border",
                             )}
                           >

@@ -8,7 +8,7 @@ import { UserForm } from "@/components/admin/user-form";
 import { AdminFormShell } from "@/components/admin/admin-form-shell";
 
 export const metadata: Metadata = {
-  title: "New admin",
+  title: "New user",
 };
 
 export default async function NewAdminPage() {
@@ -18,7 +18,7 @@ export default async function NewAdminPage() {
   const brands = products.filter((product) => product.code !== "MAIN");
 
   return (
-    <AdminFormShell title="New admin" backHref="/admin/users">
+    <AdminFormShell title="New user" backHref="/admin/users">
       <UserForm action={createUser} products={brands} />
     </AdminFormShell>
   );

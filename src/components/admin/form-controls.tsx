@@ -71,16 +71,18 @@ export function FormActions({
   cancelHref,
   pending,
   submitLabel = "Save",
+  submitDisabled = false,
 }: {
   cancelHref: string;
   pending: boolean;
   submitLabel?: string;
+  submitDisabled?: boolean;
 }) {
   return (
     <div className="flex flex-wrap items-center gap-3 border-t border-border/70 pt-5">
       <Button
         type="submit"
-        disabled={pending}
+        disabled={pending || submitDisabled}
         className="h-10 rounded-full px-6 text-sm font-semibold"
       >
         {pending ? "Saving…" : submitLabel}

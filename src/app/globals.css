@@ -2,7 +2,7 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
-@custom-variant dark (&:is(.dark .site-theme *));
+@custom-variant dark (&:is(.dark .site-theme *, .dark .admin-theme *));
 
 @theme inline {
   --color-background: var(--background);
@@ -141,6 +141,109 @@ html.dark .site-theme {
   --logo-globe: #58c79e;
 }
 
+/* Admin console theme tokens — light/dark scoped to .admin-theme.
+   Group palette (pine + emerald), never Professional's navy/gold. */
+.admin-theme {
+  --background: #fbfaf7;
+  --foreground: #14201c;
+  --card: #ffffff;
+  --card-foreground: #14201c;
+  --popover: #ffffff;
+  --popover-foreground: #14201c;
+  --primary: #0f6b52;
+  --primary-foreground: #ffffff;
+  --secondary: #12332c;
+  --secondary-foreground: #f1f7f3;
+  --muted: #f1efe7;
+  --muted-foreground: #55605a;
+  --accent: #e6f0ea;
+  --accent-foreground: #0a4d3b;
+  --destructive: #b42318;
+  --border: #e2ddd0;
+  --input: #cbc5b7;
+  --ring: #0f6b52;
+  --brand: #0f6b52;
+  --brand-deep: #0a4d3b;
+  --brand-light: #9fd8c0;
+  --group-blue: #002881;
+  --ink: #12332c;
+  --deep: #12332c;
+  --paper: #f7f5ef;
+  --logo-globe: #0f6b52;
+  --ch-professional: #8f6410;
+  --ch-professional-2: #bf8a1e;
+  --ch-manpower: #b8502c;
+  --ch-manpower-2: #d97557;
+  --ch-hospitality: #0b7a8c;
+  --ch-hospitality-2: #17a1b3;
+  --sidebar: #0e2a24;
+  --sidebar-foreground: #e7f1ec;
+  --sidebar-primary: #0f6b52;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: rgba(255, 255, 255, 0.12);
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #ffffff1a;
+  --sidebar-ring: #0f6b52;
+  color-scheme: light;
+}
+
+.dark .admin-theme {
+  --background: #0a1512;
+  --foreground: #e7f1ec;
+  --card: #10201b;
+  --card-foreground: #e7f1ec;
+  --popover: #10201b;
+  --popover-foreground: #e7f1ec;
+  --primary: #58c79e;
+  --primary-foreground: #06251c;
+  --secondary: #e7f1ec;
+  --secondary-foreground: #f1f7f3;
+  --muted: #152923;
+  --muted-foreground: #9fb3a9;
+  --accent: #1b3a32;
+  --accent-foreground: #9fd8c0;
+  --destructive: #f08a7e;
+  --border: #223c34;
+  --input: #2c4a40;
+  --ring: #58c79e;
+  --brand: #58c79e;
+  --brand-deep: #3fa982;
+  --brand-light: #9fd8c0;
+  --group-blue: #7a93f2;
+  --ink: #e7f1ec;
+  --deep: #0c211c;
+  --paper: #0d1b16;
+  --logo-globe: #58c79e;
+  --ch-professional: #e3b45a;
+  --ch-professional-2: #f0c87e;
+  --ch-manpower: #ff9a7c;
+  --ch-manpower-2: #ffc0ab;
+  --ch-hospitality: #6bd6e8;
+  --ch-hospitality-2: #9fe7f1;
+  --sidebar: #0c211c;
+  --sidebar-foreground: #e7f1ec;
+  --sidebar-primary: #58c79e;
+  --sidebar-primary-foreground: #06251c;
+  --sidebar-accent: rgba(255, 255, 255, 0.14);
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #ffffff1f;
+  --sidebar-ring: #58c79e;
+  color-scheme: dark;
+}
+
+/* Canvas behind the admin wrapper (prevents light overscroll flash in dark) */
+html:has(.admin-theme) {
+  background-color: #fbfaf7;
+}
+html.dark:has(.admin-theme) {
+  background-color: #0a1512;
+}
+
+/* Dot texture used by login/reset halves adapts in admin dark mode */
+.dark .admin-theme .hero-grid-light {
+  background-image: radial-gradient(rgba(159, 216, 192, 0.09) 1px, transparent 1px);
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
@@ -276,4 +379,76 @@ html.dark .site-theme .hero-grid-light {
   background: var(--muted);
   padding: 0.15em 0.4em;
   border-radius: 0.35rem;
+}
+
+
+/* Print: admin pages (e.g. /admin/panduan) print as a clean document.
+   The downloadable PDF is built separately from admin-guide.json. */
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm;
+  }
+  [data-slot="sidebar"],
+  [data-slot="sidebar-gap"],
+  [data-slot="sidebar-rail"],
+  [data-slot="sidebar-trigger"],
+  .no-print {
+    display: none !important;
+  }
+  html,
+  body {
+    background: #ffffff !important;
+  }
+  .admin-theme,
+  .dark .admin-theme {
+    --background: #ffffff;
+    --foreground: #14201c;
+    --card: #ffffff;
+    --card-foreground: #14201c;
+    --muted: #f1efe7;
+    --muted-foreground: #43524b;
+    --border: #d9d4c7;
+    --input: #d9d4c7;
+    --primary: #0f6b52;
+    --primary-foreground: #ffffff;
+    --secondary: #12332c;
+    --secondary-foreground: #f1f7f3;
+    --accent: #e6f0ea;
+    --accent-foreground: #0a4d3b;
+    --brand: #0f6b52;
+    --brand-deep: #0a4d3b;
+    --ink: #12332c;
+    --deep: #12332c;
+    --paper: #f7f5ef;
+    color-scheme: light !important;
+  }
+  [data-slot="sidebar-inset"] {
+    margin: 0 !important;
+  }
+  main {
+    padding: 0 !important;
+  }
+  .panduan-print,
+  .panduan-print * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .panduan-print section {
+    break-inside: auto;
+  }
+  .panduan-print h2 {
+    break-after: avoid;
+  }
+  .panduan-print .overflow-x-auto {
+    overflow: visible !important;
+  }
+  .panduan-print table {
+    min-width: 0 !important;
+  }
+  .panduan-print tr,
+  .panduan-print details,
+  .panduan-print .rounded-xl {
+    break-inside: avoid;
+  }
 }

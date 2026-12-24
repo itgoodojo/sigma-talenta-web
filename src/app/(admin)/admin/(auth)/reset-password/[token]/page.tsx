@@ -6,6 +6,7 @@ import { ResetPasswordForm } from "@/components/admin/reset-password-form";
 import { Button } from "@/components/ui/button";
 import { API_URL, PRODUCT_CODE } from "@/lib/env";
 import { formatDateTime } from "@/lib/admin";
+import { ThemeToggle } from "@/components/theme-toggle";
 
 interface ResetTokenInfo {
   valid: boolean;
@@ -38,7 +39,10 @@ export default async function ResetPasswordPage({
   const info = await validateResetToken(token);
 
   return (
-    <div className="flex flex-1 items-center justify-center px-4 py-12 sm:px-8">
+    <div className="relative flex flex-1 items-center justify-center px-4 py-12 sm:px-8">
+      <div className="absolute right-4 top-4 z-10 sm:right-6 sm:top-6">
+        <ThemeToggle label="Toggle light / dark mode" />
+      </div>
       <div className="w-full max-w-md rounded-2xl border border-border bg-card p-6 shadow-[0_1px_2px_rgba(16,42,76,0.04)] sm:p-8">
         <Link
           href="/admin/login"
@@ -50,7 +54,14 @@ export default async function ResetPasswordPage({
             alt=""
             width={344}
             height={247}
-            className="h-8 w-auto"
+            className="h-8 w-auto dark:hidden"
+          />
+          <Image
+            src="/brand/talenta-group/emblem-dark.svg"
+            alt=""
+            width={344}
+            height={247}
+            className="hidden h-8 w-auto dark:block"
           />
           <span className="flex flex-col gap-[0.2em] font-heading leading-none">
             <span className="text-sm font-semibold text-foreground">SIGMA</span>

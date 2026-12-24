@@ -174,7 +174,7 @@ export function ArticleForm({
             className={cn(
               "inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors",
               lang === "en"
-                ? "border-brand bg-brand text-white"
+                ? "border-brand bg-brand text-primary-foreground"
                 : "border-border text-foreground/75 hover:border-brand/50 hover:text-foreground",
             )}
           >
@@ -195,7 +195,7 @@ export function ArticleForm({
             className={cn(
               "inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors",
               lang === "id"
-                ? "border-brand bg-brand text-white"
+                ? "border-brand bg-brand text-primary-foreground"
                 : "border-border text-foreground/75 hover:border-brand/50 hover:text-foreground",
             )}
           >
@@ -255,7 +255,7 @@ export function ArticleForm({
         ) : (
           <div className="space-y-4">
             {!idFilled ? (
-              <p className="rounded-lg border border-amber-600/25 bg-amber-500/10 px-3 py-2 text-xs leading-5 text-amber-800">
+              <p className="rounded-lg border border-amber-600/25 bg-amber-500/10 px-3 py-2 text-xs leading-5 text-amber-800 dark:text-amber-200">
                 Indonesian fields are empty — /id visitors will see the English version
                 (fallback).
               </p>

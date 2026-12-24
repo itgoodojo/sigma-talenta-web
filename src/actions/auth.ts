@@ -54,7 +54,7 @@ export async function login(
 
   await setToken(body.data.token);
   if (body.data.user.mustChangePassword) {
-    redirect("/admin/account/password?first=1");
+    redirect("/admin/account?first=1");
   }
   redirect("/admin");
 }

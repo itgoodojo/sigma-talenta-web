@@ -45,3 +45,30 @@ export function checkPasswordRules(value: string) {
 export function isStrongPassword(value: string): boolean {
   return PASSWORD_RULES.every((rule) => rule.test(value));
 }
+
+/** Generates a random password guaranteed to satisfy every rule above. */
+export function generateStrongPassword(length = 16): string {
+  const target = Math.max(5, length);
+  const groups = [
+    "ABCDEFGHJKLMNPQRSTUVWXYZ",
+    "abcdefghijkmnopqrstuvwxyz",
+    "23456789",
+    "!@#$%^&*",
+  ];
+  const all = groups.join("");
+  const chars: string[] = groups.map((group) => group[randomIndex(group.length)]);
+  while (chars.length < target) {
+    chars.push(all[randomIndex(all.length)]);
+  }
+  for (let i = chars.length - 1; i > 0; i -= 1) {
+    const j = randomIndex(i + 1);
+    [chars[i], chars[j]] = [chars[j], chars[i]];
+  }
+  return chars.join("");
+}
+
+function randomIndex(max: number): number {
+  const values = new Uint32Array(1);
+  crypto.getRandomValues(values);
+  return values[0] % max;
+}

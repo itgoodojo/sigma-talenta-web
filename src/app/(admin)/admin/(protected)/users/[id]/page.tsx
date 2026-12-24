@@ -9,7 +9,7 @@ import { ResetLinkButton } from "@/components/admin/reset-link-button";
 import { AdminFormShell } from "@/components/admin/admin-form-shell";
 
 export const metadata: Metadata = {
-  title: "Edit admin",
+  title: "Edit user",
 };
 
 export default async function EditAdminPage({
@@ -32,7 +32,7 @@ export default async function EditAdminPage({
   const brands = products.filter((product) => product.code !== "MAIN");
 
   return (
-    <AdminFormShell title="Edit admin" backHref="/admin/users">
+    <AdminFormShell title="Edit user" backHref="/admin/users">
       <UserForm
         action={updateUser.bind(null, id)}
         initial={user}

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ExternalLink, KeyRound, LogOut } from "lucide-react";
+import { BookOpen, ExternalLink, LogOut, UserRound } from "lucide-react";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -15,6 +15,15 @@ import { adminInitials, roleLabel } from "@/lib/admin";
 import type { AuthUser } from "@/lib/types";
 
 export function UserMenu({ user }: { user: AuthUser }) {
+  const displayName = user.name?.trim() || user.email.split("@")[0];
+  const roleText = roleLabel(user.role);
+  // Avoid showing the same text twice ("Super Admin" / "Super Admin"): when the
+  // name equals the role label, the second line shows the email instead.
+  const subline =
+    displayName.toLowerCase() === roleText.toLowerCase()
+      ? user.email
+      : `${roleText}${user.product ? ` · ${user.product.code}` : ""}`;
+
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
@@ -28,11 +37,10 @@ export function UserMenu({ user }: { user: AuthUser }) {
           </span>
           <span className="hidden min-w-0 leading-tight sm:block">
             <span className="block max-w-[9.5rem] truncate text-xs font-semibold text-foreground">
-              {user.name?.trim() || user.email.split("@")[0]}
+              {displayName}
             </span>
             <span className="block max-w-[9.5rem] truncate text-[10px] text-muted-foreground">
-              {roleLabel(user.role)}
-              {user.product?.code ? ` · ${user.product.code}` : ""}
+              {subline}
             </span>
           </span>
         </button>
@@ -45,7 +53,7 @@ export function UserMenu({ user }: { user: AuthUser }) {
             </span>
             <div className="min-w-0">
               <div className="truncate text-sm font-semibold text-foreground">
-                {user.name?.trim() || user.email.split("@")[0]}
+                {displayName}
               </div>
               <div className="truncate text-xs text-muted-foreground">{user.email}</div>
               <div className="mt-0.5 text-[10px] font-medium uppercase tracking-[0.1em] text-muted-foreground/80">
@@ -57,15 +65,21 @@ export function UserMenu({ user }: { user: AuthUser }) {
         </DropdownMenuLabel>
         <DropdownMenuSeparator />
         <DropdownMenuItem asChild className="min-h-11 gap-2.5 px-2.5 text-sm sm:min-h-10">
-          <Link href="/en" target="_blank" rel="noreferrer">
-            <ExternalLink aria-hidden className="size-4" />
-            View site
+          <Link href="/admin/account">
+            <UserRound aria-hidden className="size-4" />
+            Account &amp; password
           </Link>
         </DropdownMenuItem>
         <DropdownMenuItem asChild className="min-h-11 gap-2.5 px-2.5 text-sm sm:min-h-10">
-          <Link href="/admin/account/password">
-            <KeyRound aria-hidden className="size-4" />
-            Change password
+          <Link href="/admin/panduan">
+            <BookOpen aria-hidden className="size-4" />
+            Panduan
+          </Link>
+        </DropdownMenuItem>
+        <DropdownMenuItem asChild className="min-h-11 gap-2.5 px-2.5 text-sm sm:min-h-10">
+          <Link href="/en" target="_blank" rel="noreferrer">
+            <ExternalLink aria-hidden className="size-4" />
+            View site
           </Link>
         </DropdownMenuItem>
         <DropdownMenuSeparator />

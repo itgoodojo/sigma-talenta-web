@@ -10,7 +10,7 @@ const LABELS: Record<string, string> = {
   articles: "Articles",
   activity: "Activity",
   panduan: "Panduan",
-  users: "Admins",
+  users: "Users",
   account: "Account",
   leads: "Leads",
   media: "Media",

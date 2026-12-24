@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useTransition } from "react";
-import { Check, Copy, KeyRound } from "lucide-react";
+import { Check, Copy, KeyRound, Loader2 } from "lucide-react";
 import { toast } from "sonner";
 import { createResetLink } from "@/actions/users";
 import { Button } from "@/components/ui/button";
@@ -15,6 +15,11 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { formatDateTime } from "@/lib/admin";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 
 /**
  * Asks the API for a one-time reset token, then shows the full reset URL once
@@ -23,9 +28,12 @@ import { formatDateTime } from "@/lib/admin";
 export function ResetLinkButton({
   userId,
   userName,
+  iconOnly = false,
 }: {
   userId: string;
   userName: string;
+  /** Compact icon-only trigger (used in dense tables); labelled by default. */
+  iconOnly?: boolean;
 }) {
   const [open, setOpen] = useState(false);
   const [result, setResult] = useState<{ url: string; expiresAt: string } | null>(null);
@@ -58,17 +66,43 @@ export function ResetLinkButton({
 
   return (
     <>
-      <Button
-        type="button"
-        variant="outline"
-        size="sm"
-        className="h-8 gap-1.5 rounded-full px-3.5"
-        onClick={generate}
-        disabled={pending}
-      >
-        <KeyRound aria-hidden className="size-3.5" />
-        {pending ? "Generating…" : "Reset link"}
-      </Button>
+      {iconOnly ? (
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <Button
+              type="button"
+              variant="outline"
+              size="icon"
+              className="size-8 rounded-full"
+              onClick={generate}
+              disabled={pending}
+              aria-label={
+                pending ? "Generating reset link…" : `Reset link for ${userName}`
+              }
+              title="Reset link"
+            >
+              {pending ? (
+                <Loader2 aria-hidden className="size-3.5 animate-spin" />
+              ) : (
+                <KeyRound aria-hidden className="size-3.5" />
+              )}
+            </Button>
+          </TooltipTrigger>
+          <TooltipContent side="top">Reset link</TooltipContent>
+        </Tooltip>
+      ) : (
+        <Button
+          type="button"
+          variant="outline"
+          size="sm"
+          className="h-8 gap-1.5 rounded-full px-3.5"
+          onClick={generate}
+          disabled={pending}
+        >
+          <KeyRound aria-hidden className="size-3.5" />
+          {pending ? "Generating…" : "Reset link"}
+        </Button>
+      )}
 
       <Dialog
         open={open}
@@ -84,7 +118,7 @@ export function ResetLinkButton({
           <DialogHeader>
             <DialogTitle>Reset link for {userName}</DialogTitle>
             <DialogDescription>
-              This link is shown once. Send it to the admin — it works for one
+              This link is shown once. Send it to the user — it works for one
               password reset and expires{" "}
               {result?.expiresAt ? formatDateTime(result.expiresAt) : "in 24 hours"}.
               Generating a new link invalidates earlier links.

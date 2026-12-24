@@ -8,7 +8,7 @@ const STYLES: Record<string, { wrap: string; dot: string }> = {
     dot: "bg-emerald-500",
   },
   QUALIFIED: {
-    wrap: "bg-emerald-500/10 text-emerald-700 ring-emerald-600/20",
+    wrap: "bg-emerald-500/10 text-emerald-700 ring-emerald-600/20 dark:bg-emerald-400/10 dark:text-emerald-300 dark:ring-emerald-400/25",
     dot: "bg-emerald-500",
   },
   NEW: {
@@ -16,7 +16,7 @@ const STYLES: Record<string, { wrap: string; dot: string }> = {
     dot: "bg-brand",
   },
   CONTACTED: {
-    wrap: "bg-sky-500/10 text-sky-800 ring-sky-600/20",
+    wrap: "bg-sky-500/10 text-sky-800 ring-sky-600/20 dark:bg-sky-400/10 dark:text-sky-300 dark:ring-sky-400/25",
     dot: "bg-sky-500",
   },
   CLOSED: {

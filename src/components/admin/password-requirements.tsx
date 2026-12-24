@@ -17,7 +17,7 @@ export function PasswordRequirements({ value }: { value: string }) {
             key={rule.id}
             className={cn(
               "flex items-center gap-2 text-xs transition-colors",
-              rule.met ? "text-emerald-700" : "text-muted-foreground",
+              rule.met ? "text-emerald-700 dark:text-emerald-300" : "text-muted-foreground",
             )}
           >
             {rule.met ? (
