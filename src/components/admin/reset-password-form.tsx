@@ -1,12 +1,18 @@
 "use client";
 
 import Link from "next/link";
-import { useActionState } from "react";
+import { useActionState, useState } from "react";
 import { CheckCircle2 } from "lucide-react";
 import type { PasswordFormState } from "@/actions/password";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Field, FormError, FormSection } from "@/components/admin/form-controls";
+import {
+  Field,
+  FormError,
+  FormSection,
+} from "@/components/admin/form-controls";
+import { PasswordField } from "@/components/admin/password-field";
+import { PasswordRequirements } from "@/components/admin/password-requirements";
+import { isStrongPassword } from "@/lib/password";
 
 export function ResetPasswordForm({
   action,
@@ -14,6 +20,13 @@ export function ResetPasswordForm({
   action: (prev: PasswordFormState, formData: FormData) => Promise<PasswordFormState>;
 }) {
   const [state, formAction, pending] = useActionState(action, {} as PasswordFormState);
+  const [newPassword, setNewPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
+
+  const strong = isStrongPassword(newPassword);
+  const mismatch = confirmPassword.length > 0 && confirmPassword !== newPassword;
+  const canSubmit =
+    strong && confirmPassword.length > 0 && confirmPassword === newPassword;
 
   if (state.success) {
     return (
@@ -43,7 +56,7 @@ export function ResetPasswordForm({
           Choose a new password
         </h1>
         <p className="mt-1.5 text-sm text-muted-foreground">
-          Set a new password for your admin account (at least 8 characters).
+          Set a new password for your admin account.
         </p>
       </div>
 
@@ -51,29 +64,31 @@ export function ResetPasswordForm({
         <FormSection title="Password">
           <div className="space-y-4">
             <Field label="New password" htmlFor="newPassword">
-              <Input
+              <PasswordField
                 id="newPassword"
                 name="newPassword"
-                type="password"
-                className="h-9 rounded-lg"
+                value={newPassword}
+                onChange={setNewPassword}
                 autoComplete="new-password"
-                minLength={8}
-                maxLength={128}
                 required
               />
             </Field>
             <Field label="Confirm new password" htmlFor="confirmPassword">
-              <Input
+              <PasswordField
                 id="confirmPassword"
                 name="confirmPassword"
-                type="password"
-                className="h-9 rounded-lg"
+                value={confirmPassword}
+                onChange={setConfirmPassword}
                 autoComplete="new-password"
-                minLength={8}
-                maxLength={128}
                 required
               />
+              {mismatch ? (
+                <p role="alert" className="mt-1.5 text-xs text-destructive">
+                  Passwords do not match.
+                </p>
+              ) : null}
             </Field>
+            <PasswordRequirements value={newPassword} />
           </div>
         </FormSection>
 
@@ -81,7 +96,7 @@ export function ResetPasswordForm({
 
         <Button
           type="submit"
-          disabled={pending}
+          disabled={pending || !canSubmit}
           className="h-10 w-full rounded-full px-6 text-sm font-semibold"
         >
           {pending ? "Saving…" : "Set new password"}

@@ -62,9 +62,12 @@ export interface Article {
   productId: string;
   authorId: string | null;
   title: string;
+  titleId: string | null;
   slug: string;
   excerpt: string | null;
+  excerptId: string | null;
   content: string | null;
+  contentId: string | null;
   coverImage: string | null;
   status: ArticleStatus;
   publishedAt: string | null;

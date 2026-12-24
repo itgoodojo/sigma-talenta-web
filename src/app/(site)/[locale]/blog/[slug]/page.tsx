@@ -14,7 +14,9 @@ import {
   articleBrand,
   formatArticleDate,
   loadBlogArticle,
+  localizeArticle,
 } from "@/lib/articles";
+import { articleBodyHtml } from "@/lib/article-html";
 import { CHAPTER_NAMES, chapterLogo, type ChapterSlug } from "@/lib/chapters";
 import { mediaUrl } from "@/lib/media";
 import { BRAND_DOTS } from "@/lib/product-brand";
@@ -33,12 +35,13 @@ export async function generateMetadata({
   if (!isLocale(locale)) return {};
   const article = await loadBlogArticle(slug);
   if (!article) return {};
-  const description = article.excerpt || article.title;
+  const copy = localizeArticle(article, locale);
+  const description = copy.excerpt || copy.title;
   const cover = article.coverImage ? absoluteUrl(mediaUrl(article.coverImage)) : undefined;
   return buildLocalizedMetadata({
     locale,
     path: `/blog/${article.slug}`,
-    title: article.title,
+    title: copy.title,
     description,
     type: "article",
     image: cover,
@@ -62,6 +65,8 @@ export default async function BlogArticlePage({
   const article = await loadBlogArticle(slug, brandParam);
   if (!article) notFound();
 
+  const copy = localizeArticle(article, locale);
+  const bodyHtml = articleBodyHtml(copy.content);
   const brand = articleBrand(article);
   const brandName = articleBrandName(brand.slug, brand.name);
   const logo = brand.slug ? chapterLogo(brand.slug) : null;
@@ -72,8 +77,9 @@ export default async function BlogArticlePage({
   const postingSchema = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
-    headline: article.title,
-    description: article.excerpt || article.title,
+    headline: copy.title,
+    description: copy.excerpt || copy.title,
+    inLanguage: locale,
     datePublished: article.publishedAt ?? undefined,
     dateModified: article.updatedAt,
     image: article.coverImage ? absoluteUrl(mediaUrl(article.coverImage)) : undefined,
@@ -91,7 +97,7 @@ export default async function BlogArticlePage({
         data={breadcrumbSchema(locale, [
           { name: dict.nav.home, path: "/" },
           { name: dict.nav.blog, path: "/blog" },
-          { name: article.title, path: `/blog/${article.slug}` },
+          { name: copy.title, path: `/blog/${article.slug}` },
         ])}
       />
 
@@ -126,11 +132,11 @@ export default async function BlogArticlePage({
             </div>
 
             <h1 className="mt-4 text-balance font-heading text-3xl font-semibold leading-[1.1] tracking-[-0.02em] text-ink sm:text-5xl">
-              {article.title}
+              {copy.title}
             </h1>
-            {article.excerpt ? (
+            {copy.excerpt ? (
               <p className="mt-4 text-pretty text-base leading-relaxed text-foreground/75 sm:text-lg">
-                {article.excerpt}
+                {copy.excerpt}
               </p>
             ) : null}
             {article.author?.name ? (
@@ -158,13 +164,13 @@ export default async function BlogArticlePage({
         ) : null}
 
         <Container className="max-w-3xl py-10 sm:py-14">
-          {article.content ? (
+          {bodyHtml ? (
             <div
               className="article-content"
-              dangerouslySetInnerHTML={{ __html: article.content }}
+              dangerouslySetInnerHTML={{ __html: bodyHtml }}
             />
-          ) : article.excerpt ? (
-            <p className="text-lg leading-relaxed text-foreground/80">{article.excerpt}</p>
+          ) : copy.excerpt ? (
+            <p className="text-lg leading-relaxed text-foreground/80">{copy.excerpt}</p>
           ) : null}
         </Container>
 

@@ -5,19 +5,26 @@ import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { API_URL, PRODUCT_CODE } from "@/lib/env";
 import { apiFetch } from "@/lib/api";
+import { isStrongPassword, PASSWORD_POLICY_MESSAGE } from "@/lib/password";
 import { setToken } from "@/lib/auth";
 import { actionMessage } from "@/lib/errors";
 import type { AuthUser } from "@/lib/types";
 
 export type PasswordFormState = { error?: string; success?: boolean };
 
+const strongPassword = z
+  .string()
+  .min(8, PASSWORD_POLICY_MESSAGE)
+  .max(128, PASSWORD_POLICY_MESSAGE)
+  .refine(isStrongPassword, { message: PASSWORD_POLICY_MESSAGE });
+
 const changeSchema = z.object({
   currentPassword: z.string().min(1, "Enter your current password").max(128),
-  newPassword: z.string().min(8, "New password must be at least 8 characters").max(128),
+  newPassword: strongPassword,
 });
 
 const resetSchema = z.object({
-  newPassword: z.string().min(8, "New password must be at least 8 characters").max(128),
+  newPassword: strongPassword,
 });
 
 export async function changeOwnPassword(

@@ -3,7 +3,12 @@ import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Newspaper } from "lucide-react";
 import type { Dictionary } from "@/i18n";
 import { localePath, type Locale } from "@/i18n/config";
-import { articleBrand, articleHref, formatArticleDate } from "@/lib/articles";
+import {
+  articleBrand,
+  articleHref,
+  formatArticleDate,
+  localizeArticle,
+} from "@/lib/articles";
 import { chapterLogo } from "@/lib/chapters";
 import { mediaUrl } from "@/lib/media";
 import { BRAND_DOTS } from "@/lib/product-brand";
@@ -20,6 +25,7 @@ export function ArticleCard({
   dict: Dictionary;
 }) {
   const brand = articleBrand(article);
+  const copy = localizeArticle(article, locale);
   const date = formatArticleDate(article.publishedAt, locale);
   const href = articleHref(locale, article);
   const logo = brand.slug ? chapterLogo(brand.slug) : null;
@@ -29,7 +35,7 @@ export function ArticleCard({
     <article className="group card-lift flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card transition-colors hover:border-group-blue/40">
       <Link
         href={href}
-        aria-label={article.title}
+        aria-label={copy.title}
         className="relative block aspect-video overflow-hidden bg-paper"
       >
         {article.coverImage ? (
@@ -83,12 +89,12 @@ export function ArticleCard({
         ) : null}
         <h3 className="mt-2 font-heading text-lg font-semibold leading-snug tracking-[-0.01em] text-ink">
           <Link href={href} className="transition-colors group-hover:text-brand-deep">
-            {article.title}
+            {copy.title}
           </Link>
         </h3>
-        {article.excerpt ? (
+        {copy.excerpt ? (
           <p className="mt-2 line-clamp-3 text-sm leading-6 text-foreground/75">
-            {article.excerpt}
+            {copy.excerpt}
           </p>
         ) : null}
 

@@ -3,6 +3,8 @@ import { localePath, type Locale } from "@/i18n/config";
 import { CHAPTER_NAMES, chapterSlugForProductCode, type ChapterSlug } from "@/lib/chapters";
 import type { Article } from "@/lib/types";
 
+export { articleBodyHtml } from "@/lib/article-html";
+
 /** Public blog list (MAIN aggregates PUBLISHED articles from every brand). */
 export async function loadBlogArticles(
   limit = 50,
@@ -34,6 +36,36 @@ export async function loadBlogArticle(
     console.error(`Failed to load article "${slug}":`, err);
     return null;
   }
+}
+
+export interface LocalizedArticle {
+  title: string;
+  excerpt: string | null;
+  content: string | null;
+}
+
+/**
+ * Pick the display copy for a locale. Indonesian fields fall back to English
+ * per field when empty, so switching /id ↔ /en never leaves an empty article.
+ */
+export function localizeArticle(
+  article: Pick<
+    Article,
+    "title" | "titleId" | "excerpt" | "excerptId" | "content" | "contentId"
+  >,
+  locale: Locale,
+): LocalizedArticle {
+  if (locale !== "id") {
+    return { title: article.title, excerpt: article.excerpt, content: article.content };
+  }
+  const titleId = article.titleId?.trim() || null;
+  const excerptId = article.excerptId?.trim() || null;
+  const contentId = article.contentId?.trim() || null;
+  return {
+    title: titleId ?? article.title,
+    excerpt: excerptId ?? article.excerpt,
+    content: contentId ?? article.content,
+  };
 }
 
 export interface ArticleBrand {

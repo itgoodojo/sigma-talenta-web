@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
+  BookOpen,
   Building2,
   Images,
   KeyRound,
@@ -74,6 +75,10 @@ function sectionsForRole(role: AuthUser["role"]): NavSection[] {
           : []),
         { title: "Change password", url: "/admin/account/password", icon: KeyRound },
       ],
+    },
+    {
+      label: "Bantuan",
+      items: [{ title: "Panduan", url: "/admin/panduan", icon: BookOpen }],
     },
   ];
   return sections;

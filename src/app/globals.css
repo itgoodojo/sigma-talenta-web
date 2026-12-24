@@ -261,7 +261,9 @@ html.dark .site-theme .hero-grid-light {
 .article-content img {
   max-width: 100%;
   height: auto;
+  display: block;
   border-radius: 1rem;
+  margin-block: 0.25em;
 }
 .article-content hr {
   border: 0;

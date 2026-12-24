@@ -200,12 +200,29 @@ export default async function AdminArticlesPage({
                         )}
                       </span>
                       <div className="min-w-0">
-                        <Link
-                          href={`/admin/articles/${article.id}`}
-                          className="block max-w-[15rem] truncate font-medium transition-colors hover:text-primary"
-                        >
-                          {article.title}
-                        </Link>
+                        <div className="flex items-center gap-2">
+                          <Link
+                            href={`/admin/articles/${article.id}`}
+                            className="block max-w-[12rem] truncate font-medium transition-colors hover:text-primary"
+                          >
+                            {article.title}
+                          </Link>
+                          <span
+                            title={
+                              article.titleId
+                                ? "English and Bahasa Indonesia are filled"
+                                : "English only — Indonesian falls back to English"
+                            }
+                            className={cn(
+                              "inline-flex h-4 shrink-0 items-center rounded-full px-1.5 text-[9px] font-semibold uppercase tracking-wide ring-1 ring-inset",
+                              article.titleId
+                                ? "bg-emerald-500/10 text-emerald-700 ring-emerald-600/20"
+                                : "bg-muted text-muted-foreground ring-border",
+                            )}
+                          >
+                            {article.titleId ? "EN·ID" : "EN"}
+                          </span>
+                        </div>
                         <span className="block truncate font-mono text-xs text-muted-foreground">
                           /{article.slug}
                         </span>
