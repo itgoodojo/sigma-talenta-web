@@ -2,6 +2,7 @@ import type { Dictionary } from "@/i18n";
 import { localePath, type Locale } from "@/i18n/config";
 import { CHAPTER_SLUGS, CHAPTER_NAMES, chapterSubdomain } from "@/lib/chapters";
 import { absoluteUrl, SITE_NAME } from "@/lib/seo";
+import { BRAND_SLOGAN } from "@/lib/brand";
 
 const CONTACT_EMAIL = "solutions@sigma-talenta.com";
 const CONTACT_PHONE = "+628****9009";
@@ -20,6 +21,7 @@ export function organizationSchema(locale: Locale, dict: Dictionary) {
     "@type": "Organization",
     "@id": ORGANIZATION_ID,
     name: SITE_NAME,
+    slogan: BRAND_SLOGAN,
     url: absoluteUrl(localePath(locale, "/")),
     logo: {
       "@type": "ImageObject",

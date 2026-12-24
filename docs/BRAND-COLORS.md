@@ -62,6 +62,9 @@ Folder `talenta-group` = logo induk (teks "SIGMA TALENTA GROUP").
 - Favicon (`src/app/icon.svg`), `apple-icon.png`, `logo-512.png`: tile `#F4F8F6` + emblem baru.
   Emblem di `/og`: `emblem-dark.svg` (#7A93F2 + #58C79E).
 - `ParentMark` / `GroupMark` inline di `wordmark.tsx` sudah tidak dipakai (legacy).
+- Slogan perusahaan: **Total Business Support Services** (konstanta `BRAND_SLOGAN` di
+  `src/lib/brand.ts`) — dipakai di hero beranda, footer, hero halaman about/contact/brand, subtitle
+  default `/og`, schema `Organization.slogan`, dan `meta.title` + awalan `meta.description`.
 - Istilah di UI: **brand**, bukan "divisi/division". Nama brand: Sigma Professional, Sigma Manpower,
   Sigma Hospitality (bukan "Sigma Talenta Professional").
 - Kartu di dropdown navbar, menu mobile, dan kartu brand homepage memakai `emblem.svg` /

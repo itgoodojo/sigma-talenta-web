@@ -1,4 +1,5 @@
 import { ImageResponse } from "next/og";
+import { BRAND_SLOGAN } from "@/lib/brand";
 
 export const contentType = "image/png";
 export const size = { width: 1200, height: 630 };
@@ -23,15 +24,8 @@ function clamp(value: string, max: number): string {
  */
 export function GET(request: Request) {
   const { searchParams } = new URL(request.url);
-  const isId = searchParams.get("locale") === "id";
   const title = clamp(searchParams.get("title") ?? "Sigma Talenta Group", 80);
-  const subtitle = clamp(
-    searchParams.get("subtitle") ??
-      (isId
-        ? "Satu perusahaan. Tiga brand spesialis."
-        : "One company. Three specialist brands."),
-    150,
-  );
+  const subtitle = clamp(searchParams.get("subtitle") ?? BRAND_SLOGAN, 150);
 
   return new ImageResponse(
     (

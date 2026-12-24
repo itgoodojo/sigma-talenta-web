@@ -41,6 +41,39 @@ export interface AuthUser {
   product: AuthProduct | null;
 }
 
+export interface AdminUser {
+  id: string;
+  name: string;
+  email: string;
+  role: "SUPER_ADMIN" | "PRODUCT_ADMIN";
+  productId: string | null;
+  status: "ACTIVE" | "DISABLED";
+  lastLoginAt: string | null;
+  mustChangePassword: boolean;
+  createdAt: string;
+  updatedAt: string;
+  product?: ProductRef | null;
+}
+
+export type ArticleStatus = "DRAFT" | "PUBLISHED" | "ARCHIVED";
+
+export interface Article {
+  id: string;
+  productId: string;
+  authorId: string | null;
+  title: string;
+  slug: string;
+  excerpt: string | null;
+  content: string | null;
+  coverImage: string | null;
+  status: ArticleStatus;
+  publishedAt: string | null;
+  createdAt: string;
+  updatedAt: string;
+  product?: ProductRef;
+  author?: { id: string; name: string; email?: string } | null;
+}
+
 export interface AdminStats {
   productId: string | null;
   allProducts: boolean;
@@ -131,6 +164,32 @@ export interface Chapter {
   status: "ACTIVE" | "INACTIVE";
   createdAt: string;
   updatedAt: string;
+}
+
+export interface Client {
+  id: string;
+  productId: string;
+  name: string;
+  logoUrl: string;
+  sortOrder: number;
+  status: "ACTIVE" | "INACTIVE";
+  createdAt: string;
+  updatedAt: string;
+  product?: ProductRef;
+}
+
+export interface TeamMember {
+  id: string;
+  productId: string;
+  name: string;
+  roleEn: string;
+  roleId: string;
+  photoUrl: string | null;
+  sortOrder: number;
+  status: "ACTIVE" | "INACTIVE";
+  createdAt: string;
+  updatedAt: string;
+  product?: ProductRef;
 }
 
 export interface Service {

@@ -1,13 +1,14 @@
 {
   "meta": {
-    "title": "Sigma Talenta Group — One company, three specialist brands",
-    "description": "Sigma Talenta Group is an Indonesian company behind three specialist brands — Sigma Professional for tax, accounting and payroll, Sigma Manpower for managed workforce and outsourcing, and Sigma Hospitality for hotel, F&B and venue teams — one company accountable for all of it."
+    "title": "Sigma Talenta Group — Total Business Support Services",
+    "description": "Total Business Support Services — Sigma Talenta Group is an Indonesian company behind three specialist brands: Sigma Professional for tax, accounting and payroll, Sigma Manpower for managed workforce and outsourcing, and Sigma Hospitality for hotel, F&B and venue teams — one company accountable for all of it."
   },
   "nav": {
     "home": "Home",
     "explore": "Explore",
     "about": "About",
     "contact": "Contact",
+    "blog": "Articles",
     "primary": "Primary navigation",
     "language": "Language",
     "toggleMenu": "Toggle menu",
@@ -223,6 +224,22 @@
         "generic": "We could not send your message right now. Please try again or email us directly."
       }
     }
+  },
+  "blog": {
+    "eyebrow": "Insights & articles",
+    "title": "Practical notes from our brands",
+    "lead": "Articles from Sigma Professional, Sigma Manpower and Sigma Hospitality — written by the teams who do the work.",
+    "filterAll": "All brands",
+    "emptyTitle": "Articles coming soon",
+    "emptyMessage": "Our teams are preparing the first articles. In the meantime, explore what each brand does.",
+    "errorTitle": "Articles are unavailable right now",
+    "errorMessage": "Please try again in a few moments.",
+    "readArticle": "Read article",
+    "back": "All articles",
+    "by": "By",
+    "ctaTitle": "Need help from {brand}?",
+    "ctaBody": "Talk to the {brand} team about your business.",
+    "ctaButton": "Explore {brand}"
   },
   "legal": {
     "eyebrow": "Legal"

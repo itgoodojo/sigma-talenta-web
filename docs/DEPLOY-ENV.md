@@ -115,3 +115,34 @@ content, main-portal chapters + lead type, chapter services (MANPOWER/HOSPITALIT
 `sigma-talenta-api` currently has the chapters/leads/lead-types/media/admin work in its working
 tree (not yet committed in that repo at the time of writing). Commit and deploy that API code
 before relying on CMS-managed chapters/services/leads in production.
+
+## 4. Clients & Team CMS rollout (no seed, uploads via R2)
+
+Tables `clients` and `team_members` are created by two new migrations
+(`20261223000001-create-clients`, `20261223000002-create-team-members`). There is **no seeder**:
+the database starts empty and the public site keeps showing the legacy fallback (18 client logos
+from `/public/clients/*`, 3 team members from `/public/team/*`) until the owner adds records in
+`/admin/clients` and `/admin/team`. As soon as one ACTIVE row exists, the DB list replaces the
+fallback for that section; deleting every ACTIVE row brings the fallback back.
+
+Deploy order for this feature:
+
+1. Deploy `sigma-talenta-api` (new routes `/api/admin/clients`, `/api/admin/team`,
+   `/api/public/clients`, `/api/public/team`). `entry.sh` runs `sequelize-cli db:migrate` on boot —
+   confirm the two migrations are applied (`SELECT name FROM "SequelizeMeta" WHERE name LIKE
+   '20261223%'`). Do **not** run `db:seed:all` for this feature.
+2. Make sure the R2 storage env is set on the API (`STORAGE_ENDPOINT`, `STORAGE_ACCESS_KEY`,
+   `STORAGE_SECRET_KEY`, `STORAGE_BUCKET`, `STORAGE_REGION=auto`, `STORAGE_PUBLIC_URL`) and the
+   bucket/CDN URL is publicly readable; uploaded client logos and team photos are stored there and
+   served directly by `STORAGE_PUBLIC_URL`. Without those vars uploads fall back to local
+   `/app/uploads` (needs a persistent volume).
+3. Deploy `sigma-talenta-web` (admin Clients/Team pages + public fetching). Admin: Portal → Clients
+   (SUPER_ADMIN sees all brands and can pick the owning brand; PRODUCT_ADMIN only manages clients
+   of their own brand) and Portal → Team (SUPER_ADMIN only).
+4. Smoke test: `/admin/clients` empty state → create one ACTIVE client with an uploaded logo →
+   `/en` clients wall shows only the DB client (alt text includes the brand); mark it INACTIVE →
+   it disappears; delete it → the 18 legacy logos return. Same loop for `/admin/team` on
+   `/en/about` (3 legacy members return when the table is empty). Image URLs must start with
+   `STORAGE_PUBLIC_URL` (R2) or `/uploads/...` (local fallback) and load with HTTP 200.
+5. Rollback: reverting the FE deployment alone is safe (old hard-coded lists stay); the two tables
+   are additive and can be left in place or dropped with `sequelize-cli db:migrate:undo` twice.

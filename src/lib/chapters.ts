@@ -175,6 +175,21 @@ export const CHAPTER_SERVICE_FALLBACK: Record<ChapterSlug, ServiceFallback[]> = 
   ],
 };
 
+/** Map a product code (article/client ownership) to its public brand page slug. */
+export const PRODUCT_CODE_TO_CHAPTER: Record<string, ChapterSlug> = {
+  PROFESSIONAL: "professional",
+  MANPOWER: "manpower",
+  HOSPITALITY: "hospitality",
+};
+
+/** Returns the brand page slug for a product code; MAIN (group) returns null. */
+export function chapterSlugForProductCode(
+  code: string | null | undefined,
+): ChapterSlug | null {
+  if (!code) return null;
+  return PRODUCT_CODE_TO_CHAPTER[code.toUpperCase()] ?? null;
+}
+
 export function isChapterSlug(value: string): value is ChapterSlug {
   return (CHAPTER_SLUGS as readonly string[]).includes(value);
 }

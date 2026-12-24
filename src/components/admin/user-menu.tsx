@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ExternalLink, LogOut } from "lucide-react";
+import { ExternalLink, KeyRound, LogOut } from "lucide-react";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -60,6 +60,12 @@ export function UserMenu({ user }: { user: AuthUser }) {
           <Link href="/en" target="_blank" rel="noreferrer">
             <ExternalLink aria-hidden className="size-4" />
             View site
+          </Link>
+        </DropdownMenuItem>
+        <DropdownMenuItem asChild className="min-h-11 gap-2.5 px-2.5 text-sm sm:min-h-10">
+          <Link href="/admin/account/password">
+            <KeyRound aria-hidden className="size-4" />
+            Change password
           </Link>
         </DropdownMenuItem>
         <DropdownMenuSeparator />

@@ -5,6 +5,11 @@ import { usePathname } from "next/navigation";
 const LABELS: Record<string, string> = {
   "": "Dashboard",
   chapters: "Brands",
+  clients: "Clients",
+  team: "Team",
+  articles: "Articles",
+  users: "Admins",
+  account: "Account",
   leads: "Leads",
   media: "Media",
 };
@@ -18,7 +23,14 @@ export function AdminTopbarTitle() {
     .filter(Boolean);
   const root = parts[0] ?? "";
   const base = LABELS[root] ?? "Dashboard";
-  const sub = parts.length > 1 ? (parts[1] === "new" ? "New" : "Edit") : null;
+  const sub =
+    parts.length > 1
+      ? parts[1] === "new"
+        ? "New"
+        : root === "account"
+          ? parts[1].charAt(0).toUpperCase() + parts[1].slice(1)
+          : "Edit"
+      : null;
 
   return (
     <span className="flex items-center gap-2 text-sm">

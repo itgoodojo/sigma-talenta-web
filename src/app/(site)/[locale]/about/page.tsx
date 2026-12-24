@@ -10,9 +10,44 @@ import { getDictionary } from "@/i18n";
 import { isLocale, localePath, type Locale } from "@/i18n/config";
 import { buildLocalizedMetadata } from "@/lib/seo";
 import { breadcrumbSchema } from "@/lib/schema";
-import { TEAM } from "@/content/team";
+import { FALLBACK_TEAM, type TeamMemberTile } from "@/content/team";
+import { getPublicList } from "@/lib/api";
+import { mediaUrl } from "@/lib/media";
+import type { TeamMember } from "@/lib/types";
+import { SloganLine } from "@/components/layout/slogan";
 
 const CONTACT_EMAIL = "solutions@sigma-talenta.com";
+
+function initials(name: string): string {
+  return name
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((word) => word[0]?.toUpperCase() ?? "")
+    .join("");
+}
+
+/**
+ * Team comes from the DB. While it is empty (or the API is unreachable), the
+ * legacy team stays visible so the About page never shows an empty section.
+ */
+async function loadTeam(): Promise<TeamMemberTile[]> {
+  try {
+    const { items } = await getPublicList<TeamMember>("/team?limit=100");
+    if (items.length > 0) {
+      return items.map((member) => ({
+        id: member.id,
+        name: member.name,
+        roleEn: member.roleEn,
+        roleId: member.roleId,
+        photoUrl: member.photoUrl,
+      }));
+    }
+  } catch (err) {
+    console.error("Failed to load team, using static fallback:", err);
+  }
+  return FALLBACK_TEAM;
+}
 
 export async function generateMetadata({
   params,
@@ -39,6 +74,7 @@ export default async function AboutPage({
   if (!isLocale(localeParam)) notFound();
   const locale = localeParam as Locale;
   const dict = getDictionary(locale);
+  const teamMembers = await loadTeam();
   const { eyebrow, title, lead, story, values, team, cta } = dict.about;
 
   return (
@@ -62,6 +98,7 @@ export default async function AboutPage({
           <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-foreground/75 sm:text-lg">
             {lead}
           </p>
+          <SloganLine variant="compact" className="mt-5" />
         </Container>
       </section>
 
@@ -127,22 +164,31 @@ export default async function AboutPage({
           </div>
 
           <ul className="mx-auto mt-8 grid max-w-4xl gap-6 sm:grid-cols-3">
-            {TEAM.map((member) => (
-              <li key={member.name} className="text-center">
+            {teamMembers.map((member) => (
+              <li key={member.id} className="text-center">
                 <div className="overflow-hidden rounded-2xl border border-border bg-paper">
-                  <Image
-                    src={member.photo}
-                    alt={member.name}
-                    width={720}
-                    height={900}
-                    sizes="(min-width: 640px) 33vw, 100vw"
-                    className="aspect-[4/5] w-full object-cover"
-                  />
+                  {member.photoUrl ? (
+                    <Image
+                      src={mediaUrl(member.photoUrl)}
+                      alt={member.name}
+                      width={720}
+                      height={900}
+                      sizes="(min-width: 640px) 33vw, 100vw"
+                      unoptimized
+                      className="aspect-[4/5] w-full object-cover"
+                    />
+                  ) : (
+                    <div className="flex aspect-[4/5] w-full items-center justify-center bg-paper font-heading text-4xl font-semibold text-foreground/40">
+                      {initials(member.name)}
+                    </div>
+                  )}
                 </div>
                 <h3 className="mt-4 font-heading text-lg font-semibold leading-snug tracking-[-0.01em] text-ink">
                   {member.name}
                 </h3>
-                <p className="mt-1 text-sm text-foreground/75">{member.role[locale]}</p>
+                <p className="mt-1 text-sm text-foreground/75">
+                  {locale === "id" ? member.roleId : member.roleEn}
+                </p>
               </li>
             ))}
           </ul>

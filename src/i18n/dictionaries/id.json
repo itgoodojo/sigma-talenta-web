@@ -1,13 +1,14 @@
 {
   "meta": {
-    "title": "Sigma Talenta Group — Satu perusahaan, tiga brand spesialis",
-    "description": "Sigma Talenta Group adalah perusahaan asal Indonesia di balik tiga brand spesialis — Sigma Professional untuk pajak, akuntansi, dan payroll, Sigma Manpower untuk pengelolaan tenaga kerja dan outsourcing, serta Sigma Hospitality untuk tim hotel, F&B, dan venue — satu perusahaan yang bertanggung jawab atas semuanya."
+    "title": "Sigma Talenta Group — Total Business Support Services",
+    "description": "Total Business Support Services — Sigma Talenta Group adalah perusahaan asal Indonesia di balik tiga brand spesialis: Sigma Professional untuk pajak, akuntansi, dan payroll, Sigma Manpower untuk pengelolaan tenaga kerja dan outsourcing, serta Sigma Hospitality untuk tim hotel, F&B, dan venue — satu perusahaan yang bertanggung jawab atas semuanya."
   },
   "nav": {
     "home": "Beranda",
     "explore": "Jelajahi",
     "about": "Tentang",
     "contact": "Kontak",
+    "blog": "Artikel",
     "primary": "Navigasi utama",
     "language": "Bahasa",
     "toggleMenu": "Buka/tutup menu",
@@ -223,6 +224,22 @@
         "generic": "Pesan belum bisa dikirim saat ini. Coba lagi atau email kami langsung."
       }
     }
+  },
+  "blog": {
+    "eyebrow": "Wawasan & artikel",
+    "title": "Catatan praktis dari brand kami",
+    "lead": "Artikel dari Sigma Professional, Sigma Manpower, dan Sigma Hospitality — ditulis oleh tim yang menjalankan pekerjaannya.",
+    "filterAll": "Semua brand",
+    "emptyTitle": "Artikel segera hadir",
+    "emptyMessage": "Tim kami sedang menyiapkan artikel pertama. Sementara itu, lihat apa yang dilakukan tiap brand.",
+    "errorTitle": "Artikel belum dapat ditampilkan",
+    "errorMessage": "Silakan coba lagi beberapa saat lagi.",
+    "readArticle": "Baca artikel",
+    "back": "Semua artikel",
+    "by": "Oleh",
+    "ctaTitle": "Butuh bantuan dari {brand}?",
+    "ctaBody": "Diskusikan kebutuhan bisnis Anda dengan tim {brand}.",
+    "ctaButton": "Lihat {brand}"
   },
   "legal": {
     "eyebrow": "Legal"

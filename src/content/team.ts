@@ -1,24 +1,32 @@
-export interface TeamMember {
+export interface TeamMemberTile {
+  id: string;
   name: string;
-  photo: string;
-  role: { en: string; id: string };
+  roleEn: string;
+  roleId: string;
+  photoUrl: string | null;
 }
 
-/** Public team shown on the About page (names/roles from the legacy site). */
-export const TEAM: TeamMember[] = [
+/** Legacy team shown on the About page only while the DB list is empty. */
+export const FALLBACK_TEAM: TeamMemberTile[] = [
   {
+    id: "fallback-1",
     name: "Morizio Runtuwene, S.H., M.M.",
-    photo: "/team/morizio.jpg",
-    role: { en: "Managing Partner", id: "Managing Partner" },
+    photoUrl: "/team/morizio.jpg",
+    roleEn: "Managing Partner",
+    roleId: "Managing Partner",
   },
   {
+    id: "fallback-2",
     name: "Rekke Juwita, S.Sos., CPR., CCMP.",
-    photo: "/team/rekke.jpg",
-    role: { en: "Director of Learning", id: "Director of Learning" },
+    photoUrl: "/team/rekke.jpg",
+    roleEn: "Director of Learning",
+    roleId: "Director of Learning",
   },
   {
+    id: "fallback-3",
     name: "Farha Safira, S.Ak.",
-    photo: "/team/farha.jpg",
-    role: { en: "Finance, Accounting, and Tax", id: "Keuangan, Akuntansi, dan Pajak" },
+    photoUrl: "/team/farha.jpg",
+    roleEn: "Finance, Accounting, and Tax",
+    roleId: "Keuangan, Akuntansi, dan Pajak",
   },
 ];

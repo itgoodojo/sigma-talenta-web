@@ -10,6 +10,7 @@ import { accentStyles } from "@/components/sections/chapter-card";
 import { getDictionary } from "@/i18n";
 import { formatMessage, isLocale, localePath, type Locale } from "@/i18n/config";
 import { buildLocalizedMetadata } from "@/lib/seo";
+import { SloganLine } from "@/components/layout/slogan";
 import { breadcrumbSchema } from "@/lib/schema";
 import { getPublic, getPublicList } from "@/lib/api";
 import type { Chapter, Service } from "@/lib/types";
@@ -187,6 +188,7 @@ export default async function ChapterPage({
               {chapter.tagline}
             </p>
           ) : null}
+          <SloganLine variant="compact" className="mt-5" />
 
           <dl className="mx-auto mt-10 grid max-w-4xl grid-cols-1 gap-6 border-t border-border/70 pt-6 sm:grid-cols-3">
             <div className="min-w-0">

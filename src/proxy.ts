@@ -22,7 +22,9 @@ export function proxy(req: NextRequest) {
   if (pathname.startsWith("/admin")) {
     const token = req.cookies.get("token")?.value;
     const isLogin = pathname === "/admin/login";
-    if (!isLogin && !token) {
+    // Reset-password links are opened by signed-out admins holding a token.
+    const isResetPassword = pathname.startsWith("/admin/reset-password/");
+    if (!isLogin && !isResetPassword && !token) {
       return NextResponse.redirect(new URL("/admin/login", req.url));
     }
     if (isLogin && token) {

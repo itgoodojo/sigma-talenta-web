@@ -6,11 +6,13 @@ import { Container } from "@/components/layout/container";
 import { Button } from "@/components/ui/button";
 import { ChapterCard } from "@/components/sections/chapter-card";
 import { ClientsWall } from "@/components/sections/clients-wall";
+import { FALLBACK_CLIENTS, type ClientTile } from "@/content/clients";
 import { getDictionary } from "@/i18n";
 import { isLocale, localePath, type Locale } from "@/i18n/config";
 import { buildLocalizedMetadata } from "@/lib/seo";
+import { SloganLine } from "@/components/layout/slogan";
 import { getPublicList } from "@/lib/api";
-import type { Chapter } from "@/lib/types";
+import type { Chapter, Client } from "@/lib/types";
 import {
   CHAPTER_ACCENTS,
   CHAPTER_FALLBACK,
@@ -76,6 +78,28 @@ async function loadChapters(): Promise<Chapter[]> {
   });
 }
 
+/**
+ * Clients come from the DB (all brands' ACTIVE clients, aggregated by the API
+ * for MAIN). While the DB list is empty — or the API is unreachable — the site
+ * shows the legacy logos so the clients wall never goes blank.
+ */
+async function loadClients(): Promise<ClientTile[]> {
+  try {
+    const { items } = await getPublicList<Client>("/clients?limit=100");
+    if (items.length > 0) {
+      return items.map((client) => ({
+        id: client.id,
+        name: client.name,
+        logoUrl: client.logoUrl,
+        product: client.product,
+      }));
+    }
+  } catch (err) {
+    console.error("Failed to load clients, using static fallback:", err);
+  }
+  return FALLBACK_CLIENTS;
+}
+
 export default async function HomePage({
   params,
 }: {
@@ -85,6 +109,7 @@ export default async function HomePage({
   if (!isLocale(locale)) notFound();
   const dict = getDictionary(locale as Locale);
   const chapters = await loadChapters();
+  const clientTiles = await loadClients();
   const { hero, facts, why, clients, about, cta } = dict.home;
 
   return (
@@ -101,6 +126,7 @@ export default async function HomePage({
               {hero.titleLead}
               <span className="block text-brand-deep">{hero.titleAccent}</span>
             </h1>
+            <SloganLine className="mt-5" />
             <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-foreground/75 sm:text-lg">
               {hero.lead}
             </p>
@@ -204,7 +230,7 @@ export default async function HomePage({
             <p className="mt-3 text-sm leading-relaxed text-foreground/75">{clients.lead}</p>
           </div>
           <div className="mt-8">
-            <ClientsWall label={clients.altLabel} />
+            <ClientsWall label={clients.altLabel} clients={clientTiles} />
           </div>
         </Container>
       </section>

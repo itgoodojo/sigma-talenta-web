@@ -62,6 +62,15 @@ export default async function AdminDashboard() {
         description="This is the admin console for sigma-talenta.com — the three-brand group portal."
       />
 
+      {user?.mustChangePassword ? (
+        <p className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-600/25 bg-amber-500/10 px-4 py-3 text-sm text-amber-800">
+          <span>You are still using an initial password. Change it to keep your account secure.</span>
+          <Button asChild variant="outline" size="sm" className="h-8 rounded-full px-3.5">
+            <Link href="/admin/account/password">Change password</Link>
+          </Button>
+        </p>
+      ) : null}
+
       <div className="mt-7 grid gap-4 sm:grid-cols-3">
         {tiles.map((tile) => (
           <Link

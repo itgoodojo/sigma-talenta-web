@@ -9,6 +9,7 @@ import { isLocale, type Locale } from "@/i18n/config";
 import { buildLocalizedMetadata } from "@/lib/seo";
 import { breadcrumbSchema } from "@/lib/schema";
 import { SITE_URL } from "@/lib/env";
+import { SloganLine } from "@/components/layout/slogan";
 
 const CONTACT_EMAIL = "solutions@sigma-talenta.com";
 const CONTACT_PHONE_DISPLAY = "0817-7080-9009";
@@ -61,6 +62,7 @@ export default async function ContactPage({
           <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-foreground/75 sm:text-lg">
             {t.lead}
           </p>
+          <SloganLine variant="compact" className="mt-5" />
         </Container>
       </section>
 

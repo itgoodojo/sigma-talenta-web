@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { getDictionary } from "@/i18n";
 import { localePath, type Locale } from "@/i18n/config";
 import { CHAPTER_SLUGS } from "@/lib/chapters";
+import { SloganLine } from "@/components/layout/slogan";
 
 const CONTACT_EMAIL = "solutions@sigma-talenta.com";
 const CONTACT_PHONE_DISPLAY = "0817-7080-9009";
@@ -26,7 +27,8 @@ export function SiteFooter({ locale }: { locale: Locale }) {
           >
             <Wordmark className="h-12 sm:h-14" />
           </Link>
-          <p className="mt-4 text-sm leading-relaxed text-foreground/75">
+          <SloganLine variant="compact" className="mt-3" />
+          <p className="mt-3 text-sm leading-relaxed text-foreground/75">
             {dict.footer.description}
           </p>
           <Button asChild variant="brand" size="cta" className="mt-6 h-10 px-5 text-[0.8rem]">
@@ -63,6 +65,14 @@ export function SiteFooter({ locale }: { locale: Locale }) {
                 className="text-foreground/75 transition-colors hover:text-brand-deep"
               >
                 {dict.nav.about}
+              </Link>
+            </li>
+            <li>
+              <Link
+                href={localePath(locale, "/blog")}
+                className="text-foreground/75 transition-colors hover:text-brand-deep"
+              >
+                {dict.nav.blog}
               </Link>
             </li>
             <li>
