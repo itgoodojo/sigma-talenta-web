@@ -132,7 +132,7 @@
     "services": {
       "eyebrow": "Services",
       "title": "What this brand covers",
-      "lead": "Published by the brand team on its own site.",
+      "lead": "The core services this brand delivers.",
       "count": "{count} services",
       "emptyTitle": "Service list is being prepared",
       "emptyLead": "This brand is publishing its services on its own site. Visit the brand site or contact the company and we will connect you with the right team."

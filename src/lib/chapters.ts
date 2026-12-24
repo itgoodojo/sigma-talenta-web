@@ -65,117 +65,120 @@ export const CHAPTER_FALLBACK: Record<ChapterSlug, ChapterFallback> = {
   },
 };
 
-export interface ServiceFallback {
+export interface ChapterService {
   title: string;
+  slug: string;
   shortDescription: string;
 }
 
-/** Static service catalogue mirrors the seeders; used when the API returns none. */
-export const CHAPTER_SERVICE_FALLBACK: Record<ChapterSlug, ServiceFallback[]> = {
+/**
+ * Official service catalogue for the Sigma Talenta Group portal.
+ * Hard-coded on purpose: the group site displays the canonical list for each
+ * brand, independent of the brand sites' own CMS entries.
+ */
+export const CHAPTER_SERVICES: Record<ChapterSlug, ChapterService[]> = {
   professional: [
     {
-      title: "Tax Compliance & Advisory",
+      title: "Tax & Bookkeeping Services",
+      slug: "tax-bookkeeping-services",
       shortDescription:
-        "Accurate tax reporting and practical advisory, aligned with current Indonesian regulations.",
+        "Tax compliance support and orderly bookkeeping handled by one team.",
     },
     {
-      title: "Accounting & Financial Statements",
+      title: "Accounting Process Outsourcing",
+      slug: "accounting-process-outsourcing",
       shortDescription:
-        "Financial statements that show the real condition and performance of your business.",
+        "Day-to-day accounting processes managed by an experienced team.",
     },
     {
-      title: "Bookkeeping",
+      title: "Payroll Services Outsourcing",
+      slug: "payroll-services-outsourcing",
       shortDescription:
-        "Accurate, orderly transaction records that stay audit-ready all year round.",
+        "Monthly payroll calculations, deductions, and reporting handled for you.",
     },
     {
-      title: "Financial Management",
+      title: "Finance Management Services",
+      slug: "finance-management-services",
       shortDescription:
-        "Cash flow, receivables, payables, and reconciliation kept under control.",
+        "Cash flow, budgeting, and financial reporting kept under control.",
     },
     {
-      title: "Payroll & HR Administration",
+      title: "Corporate Compliance & License Services",
+      slug: "corporate-compliance-license-services",
       shortDescription:
-        "Salary components, PPh 21, and BPJS administration handled end to end.",
+        "Company compliance and business licensing kept accurate and on time.",
     },
   ],
   manpower: [
     {
-      title: "Payroll Outsourcing",
+      title: "Project / Seasonal Manpower Outsourcing",
+      slug: "project-seasonal-manpower-outsourcing",
       shortDescription:
-        "Accurate monthly payroll, tax deductions, and BPJS administration handled for you.",
+        "Managed workforce for project, seasonal, or peak-demand needs.",
     },
     {
-      title: "HR Operations Outsourcing",
+      title: "Recruitment Process Outsourcing (RPO)",
+      slug: "recruitment-process-outsourcing-rpo",
       shortDescription:
-        "Day-to-day HR administration, contracts, and employee records handled by a dedicated team.",
-    },
-    {
-      title: "Manpower Outsourcing",
-      shortDescription:
-        "Managed contract workforce supplied, supervised, and administered by Sigma.",
+        "End-to-end recruitment handled by a dedicated sourcing team.",
     },
     {
       title: "Employer of Record (EOR)",
+      slug: "employer-of-record",
       shortDescription:
-        "Hire and pay staff in Indonesia through Sigma while your entity is being established.",
+        "Compliant employment, payroll, and administration without a local entity.",
     },
     {
-      title: "Engineering Technical Services",
+      title: "Business Process Outsourcing (BPO)",
+      slug: "business-process-outsourcing-bpo",
       shortDescription:
-        "Skilled engineering personnel, supervision, and project support for technical operations.",
-    },
-    {
-      title: "Housekeeping Services",
-      shortDescription:
-        "Housekeeping teams with professional supervision for consistently clean facilities.",
-    },
-    {
-      title: "Security Services",
-      shortDescription:
-        "Dedicated security units, assessments, and certified training for a safer environment.",
-    },
-    {
-      title: "Cleaning Services",
-      shortDescription:
-        "Residential, commercial, deep, and post-construction cleaning delivered with care.",
+        "Recurring business processes run by a trained, supervised team.",
     },
   ],
   hospitality: [
     {
-      title: "Hotel & F&B Staffing",
-      shortDescription:
-        "Front office, F&B service, kitchen, and banquet staff matched to your property.",
+      title: "Cleaning Services",
+      slug: "cleaning-services",
+      shortDescription: "Cleaning teams for hotels, venues, and commercial facilities.",
     },
     {
-      title: "Housekeeping & Public Area Teams",
-      shortDescription:
-        "Room attendants and public-area crews who keep your property guest-ready.",
+      title: "Security Services",
+      slug: "security-services",
+      shortDescription: "Trained security personnel for guest, asset, and site protection.",
     },
     {
-      title: "Guest Services & Front Office Support",
-      shortDescription:
-        "Guest relations, reception, and concierge support that carries your service standards.",
+      title: "Front Office Services Outsourcing",
+      slug: "front-office-services-outsourcing",
+      shortDescription: "Front desk and guest reception teams for hospitality venues.",
     },
     {
-      title: "Event & Banquet Crew",
-      shortDescription:
-        "Flexible, event-ready crews for banquets, conferences, and seasonal peaks.",
+      title: "Housekeeping Services",
+      slug: "housekeeping-services",
+      shortDescription: "Housekeeping teams for rooms, public areas, and back-of-house.",
     },
     {
-      title: "Training & Service Standards",
-      shortDescription:
-        "Practical hospitality training that lifts service quality across the team.",
+      title: "Driver Services",
+      slug: "driver-services",
+      shortDescription: "Professional drivers for guest transfers and daily operations.",
     },
     {
-      title: "On-site Supervisory Management",
-      shortDescription:
-        "Experienced supervisors who manage rosters, quality, and escalations on site.",
+      title: "Food & Beverages",
+      slug: "food-beverages",
+      shortDescription: "F&B service teams for restaurants, banquets, and hotel outlets.",
+    },
+    {
+      title: "Guest Attendant Services",
+      slug: "guest-attendant-services",
+      shortDescription: "Attentive guest attendants for lobbies, events, and facilities.",
+    },
+    {
+      title: "Daily Worker",
+      slug: "daily-worker",
+      shortDescription: "Flexible daily staff for short-term and event-based needs.",
     },
   ],
 };
 
-/** Map a product code (article/client ownership) to its public brand page slug. */
 export const PRODUCT_CODE_TO_CHAPTER: Record<string, ChapterSlug> = {
   PROFESSIONAL: "professional",
   MANPOWER: "manpower",

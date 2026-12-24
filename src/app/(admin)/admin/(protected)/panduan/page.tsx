@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import {
+  Activity,
   AlertTriangle,
   ArrowLeft,
   ArrowUpRight,
@@ -41,6 +42,7 @@ const SECTION_ICONS: Record<GuideIcon, LucideIcon> = {
   team: Users,
   leads: Mail,
   media: Images,
+  activity: Activity,
   admins: ShieldCheck,
   password: KeyRound,
   faq: LifeBuoy,

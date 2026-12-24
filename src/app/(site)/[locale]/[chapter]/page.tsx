@@ -12,13 +12,13 @@ import { formatMessage, isLocale, localePath, type Locale } from "@/i18n/config"
 import { buildLocalizedMetadata } from "@/lib/seo";
 import { SloganLine } from "@/components/layout/slogan";
 import { breadcrumbSchema } from "@/lib/schema";
-import { getPublic, getPublicList } from "@/lib/api";
+import { getPublic } from "@/lib/api";
 import type { Chapter, Service } from "@/lib/types";
 import {
   CHAPTER_ACCENTS,
   CHAPTER_FALLBACK,
   CHAPTER_NAMES,
-  CHAPTER_SERVICE_FALLBACK,
+  CHAPTER_SERVICES,
   CHAPTER_SLUGS,
   chapterLogo,
   chapterSubdomain,
@@ -71,15 +71,16 @@ async function loadChapter(slug: ChapterSlug): Promise<Chapter> {
   return fallbackChapter(slug);
 }
 
-async function loadServices(
-  productCode: string | null,
-  slug: ChapterSlug,
-): Promise<Service[]> {
-  const fallback = CHAPTER_SERVICE_FALLBACK[slug].map((item, index) => ({
-    id: `${slug}-fallback-${index}`,
+/**
+ * Services on the group portal are hard-coded (official catalogue per brand);
+ * brand sites manage their own service pages separately via their CMS/API.
+ */
+function groupServices(slug: ChapterSlug): Service[] {
+  return CHAPTER_SERVICES[slug].map((item, index) => ({
+    id: `${slug}-service-${index + 1}`,
     productId: "",
     title: item.title,
-    slug: `${slug}-${index}`,
+    slug: item.slug,
     shortDescription: item.shortDescription,
     description: null,
     icon: null,
@@ -89,16 +90,6 @@ async function loadServices(
     createdAt: "",
     updatedAt: "",
   }));
-  if (!productCode) return fallback;
-  try {
-    const { items } = await getPublicList<Service>("/services?limit=50", {
-      productCode,
-    });
-    if (items.length > 0) return [...items].sort((a, b) => a.sortOrder - b.sortOrder);
-  } catch (err) {
-    console.error(`Failed to load services for "${productCode}":`, err);
-  }
-  return fallback;
 }
 
 export async function generateMetadata({
@@ -129,7 +120,7 @@ export default async function ChapterPage({
   const chapterSlug = chapterParam;
   const chapter = await loadChapter(chapterSlug);
 
-  const services = await loadServices(chapter.productCode, chapterSlug);
+  const services = groupServices(chapterSlug);
   const dict = getDictionary(locale as Locale);
   const copy = dict.chapter;
   const accent = accentStyles(chapter.accent);

@@ -132,7 +132,7 @@
     "services": {
       "eyebrow": "Layanan",
       "title": "Lingkup brand ini",
-      "lead": "Diterbitkan tim brand di situsnya sendiri.",
+      "lead": "Layanan inti yang dijalankan brand ini.",
       "count": "{count} layanan",
       "emptyTitle": "Daftar layanan sedang disiapkan",
       "emptyLead": "Brand ini sedang menerbitkan layanannya di situs sendiri. Kunjungi situs brand atau hubungi perusahaan dan kami akan menghubungkan Anda dengan tim yang tepat."

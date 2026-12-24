@@ -6,6 +6,7 @@ export type GuideIcon =
   | "team"
   | "leads"
   | "media"
+  | "activity"
   | "admins"
   | "password"
   | "faq";
@@ -326,6 +327,43 @@ export const ADMIN_GUIDE_SECTIONS: GuideSection[] = [
         tone: "warning",
         title: "Hapus media berisiko",
         text: "Jika file dihapus, gambar yang memakai URL tersebut di artikel, klien, tim, atau brand akan rusak. Periksa dulu sebelum menghapus.",
+      },
+    ],
+  },
+  {
+    id: "activity",
+    title: "Activity — Log Aktivitas",
+    icon: "activity",
+    path: "/admin/activity",
+    summary:
+      "Jejak audit semua aksi admin: login, perubahan konten, event password, dan pengelolaan akun.",
+    bullets: [
+      {
+        label: "Yang dicatat",
+        text: "login & login gagal, logout, membuat/mengubah/menghapus konten (artikel, brand, klien, tim, lead, media, layanan, produk), publish/unpublish, ganti & reset password, serta pembuatan/perubahan admin.",
+      },
+      {
+        label: "Filter",
+        text: "filter Action, Entity, Product (khusus Super Admin), dan rentang tanggal From–To; klik Apply, atau Reset untuk menghapus semua filter.",
+      },
+      {
+        label: "Detail metadata",
+        text: "klik View di kolom Details untuk melihat data tambahan (perubahan field, alasan, dsb.) dalam format JSON.",
+      },
+      {
+        label: "Cakupan peran",
+        text: "Super Admin melihat aktivitas semua brand dan bisa memfilter produk; Brand Admin hanya melihat aktivitas brand-nya sendiri.",
+      },
+      {
+        label: "Urutan",
+        text: "entri terbaru tampil paling atas; 15 entri per halaman dengan navigasi Previous/Next.",
+      },
+    ],
+    callouts: [
+      {
+        tone: "important",
+        title: "Jejak audit hanya bisa dibaca",
+        text: "Halaman ini hanya baca. Entri tercatat otomatis oleh sistem untuk keamanan dan penelusuran.",
       },
     ],
   },

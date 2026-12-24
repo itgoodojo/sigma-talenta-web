@@ -209,3 +209,18 @@ export interface Service {
   createdAt: string;
   updatedAt: string;
 }
+
+export interface AuditLogEntry {
+  id: string;
+  userId: string | null;
+  productId: string | null;
+  action: string;
+  entity: string;
+  entityId: string | null;
+  metadata: Record<string, unknown> | null;
+  ipAddress: string | null;
+  userAgent: string | null;
+  createdAt: string;
+  user?: { id: string; name: string; email: string } | null;
+  product?: ProductRef | null;
+}

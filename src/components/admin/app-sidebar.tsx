@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
+  Activity,
   BookOpen,
   Building2,
   Images,
@@ -70,6 +71,7 @@ function sectionsForRole(role: AuthUser["role"]): NavSection[] {
     {
       label: "Administration",
       items: [
+        { title: "Activity", url: "/admin/activity", icon: Activity },
         ...(isSuper
           ? [{ title: "Admins", url: "/admin/users", icon: ShieldCheck }]
           : []),
