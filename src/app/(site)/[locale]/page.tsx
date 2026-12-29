@@ -6,6 +6,7 @@ import { Container } from "@/components/layout/container";
 import { Button } from "@/components/ui/button";
 import { ChapterCard } from "@/components/sections/chapter-card";
 import { ClientsWall } from "@/components/sections/clients-wall";
+import { GroupNetwork } from "@/components/lottie/group-network";
 import { FALLBACK_CLIENTS, type ClientTile } from "@/content/clients";
 import { getDictionary } from "@/i18n";
 import { isLocale, localePath, type Locale } from "@/i18n/config";
@@ -181,6 +182,7 @@ export default async function HomePage({
         <div aria-hidden className="hero-grid pointer-events-none absolute inset-0 opacity-70" />
         <Container className="relative py-16 sm:py-20">
           <div className="mx-auto max-w-2xl text-center">
+            <GroupNetwork className="mb-3 max-w-[460px]" />
             <p className="font-mono text-[0.7rem] font-medium uppercase tracking-[0.22em] text-brand-light">
               {why.eyebrow}
             </p>

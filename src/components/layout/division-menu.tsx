@@ -202,7 +202,7 @@ export function DivisionMenu({
           setOpen((value) => !value);
         }}
         className={cn(
-          "group relative inline-flex items-center justify-center rounded-full border px-8 py-2 text-sm font-medium outline-none transition-all duration-300 ease-out focus-visible:ring-2 focus-visible:ring-ring/50",
+          "group relative inline-flex items-center justify-center rounded-full border px-8 py-2 text-sm font-medium outline-none transition-all duration-300 ease-out after:absolute after:inset-x-0 after:-inset-y-[3px] after:content-[''] focus-visible:ring-2 focus-visible:ring-ring/50",
           open || isActive
             ? "border-group-blue/25 bg-background/85 text-foreground shadow-[0_10px_30px_-16px_rgba(0,40,129,0.45),inset_0_1px_0_rgba(255,255,255,0.7)] backdrop-blur-xl dark:shadow-[0_10px_30px_-16px_rgba(0,0,0,0.8),inset_0_1px_0_rgba(255,255,255,0.06)]"
             : "border-transparent text-muted-foreground hover:border-group-blue/20 hover:bg-group-blue/[0.05] hover:text-foreground",

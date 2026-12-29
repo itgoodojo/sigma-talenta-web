@@ -5,6 +5,7 @@ import { cn } from "@/lib/utils";
 import { localePath, type Locale } from "@/i18n/config";
 import type { Chapter } from "@/lib/types";
 import { chapterLogo, type ChapterAccent } from "@/lib/chapters";
+import { BrandMotif } from "@/components/lottie/brand-motif";
 
 /**
  * The CMS stores the accent as one of three keys (kept for compatibility);
@@ -89,6 +90,12 @@ export function ChapterCard({
           loading="eager"
           className="hidden h-full w-auto object-contain dark:block"
         />
+      </span>
+      <span
+        aria-hidden
+        className="pointer-events-none absolute -bottom-4 -right-4 h-36 aspect-[3/2] opacity-[0.28] transition-opacity duration-500 group-hover:opacity-[0.34] dark:opacity-[0.30] dark:group-hover:opacity-[0.36]"
+      >
+        <BrandMotif slug={chapter.slug} />
       </span>
       <div className="relative flex flex-1 flex-col p-6">
         <ArrowUpRight

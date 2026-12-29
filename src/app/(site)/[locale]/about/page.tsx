@@ -15,6 +15,9 @@ import { getPublicList } from "@/lib/api";
 import { mediaUrl } from "@/lib/media";
 import type { TeamMember } from "@/lib/types";
 import { SloganLine } from "@/components/layout/slogan";
+import { AboutStory } from "@/components/lottie/about-story";
+import { AboutValues } from "@/components/lottie/about-values";
+import { GroupNetwork } from "@/components/lottie/group-network";
 
 const CONTACT_EMAIL = "solutions@sigma-talenta.com";
 
@@ -106,6 +109,7 @@ export default async function AboutPage({
       <section>
         <Container className="py-14 sm:py-16">
           <div className="mx-auto max-w-3xl text-center">
+            <AboutStory />
             <p className="font-mono text-[0.7rem] font-medium uppercase tracking-[0.22em] text-brand-deep">
               {story.eyebrow}
             </p>
@@ -127,6 +131,7 @@ export default async function AboutPage({
       <section className="border-y border-border bg-paper">
         <Container className="py-14 sm:py-16">
           <div className="mx-auto max-w-2xl text-center">
+            <AboutValues />
             <p className="font-mono text-[0.7rem] font-medium uppercase tracking-[0.22em] text-brand-deep">
               {values.eyebrow}
             </p>
@@ -200,6 +205,7 @@ export default async function AboutPage({
         <div aria-hidden className="hero-grid pointer-events-none absolute inset-0 opacity-70" />
         <Container className="relative py-14 sm:py-16">
           <div className="mx-auto flex max-w-2xl flex-col items-center gap-6 text-center">
+            <GroupNetwork className="max-w-[340px]" />
             <div>
               <h2 className="font-heading text-3xl font-semibold leading-tight tracking-[-0.02em] sm:text-4xl">
                 {cta.title}

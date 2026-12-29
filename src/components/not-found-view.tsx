@@ -2,13 +2,14 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useSyncExternalStore } from "react";
-import lottie from "lottie-web";
+import { useEffect } from "react";
 import { ArrowRight, Home, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/layout/container";
+import { LottieFigure } from "@/components/lottie-figure";
 import { CHAPTER_SLUGS } from "@/lib/chapters";
-import animationData from "../../public/lottie/lost-page.json";
+import lostPageLight from "../../public/lottie/lost-page.json";
+import lostPageDark from "../../public/lottie/lost-page-dark.json";
 
 const COPY = {
   en: {
@@ -39,27 +40,11 @@ const COPY = {
   },
 } as const;
 
-function subscribeReducedMotion(onChange: () => void) {
-  const query = window.matchMedia("(prefers-reduced-motion: reduce)");
-  query.addEventListener("change", onChange);
-  return () => query.removeEventListener("change", onChange);
-}
-
-function getReducedMotion() {
-  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-}
-
 /** Shared 404 view — works inside the locale layout and in the global 404. */
 export function NotFoundView() {
   const pathname = usePathname() ?? "";
   const locale = pathname.split("/")[1] === "id" ? "id" : "en";
   const t = COPY[locale];
-  const reducedMotion = useSyncExternalStore(
-    subscribeReducedMotion,
-    getReducedMotion,
-    () => false,
-  );
-  const lottieRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     // Next.js marks not-found documents with a prefix emoji in the tab title;
@@ -74,31 +59,17 @@ export function NotFoundView() {
     return () => window.clearTimeout(timer);
   }, [locale]);
 
-  useEffect(() => {
-    const container = lottieRef.current;
-    if (!container) return;
-
-    const animation = lottie.loadAnimation({
-      container,
-      renderer: "svg",
-      loop: true,
-      autoplay: !reducedMotion,
-      animationData,
-    });
-    if (reducedMotion) animation.goToAndStop(0, true);
-
-    return () => animation.destroy();
-  }, [reducedMotion]);
-
   return (
     <section className="relative flex flex-1 items-center overflow-hidden bg-paper">
       <div aria-hidden className="hero-grid-light pointer-events-none absolute inset-0" />
       <Container className="relative py-14 sm:py-20">
         <div className="mx-auto flex max-w-xl flex-col items-center text-center">
-          <div
-            ref={lottieRef}
-            aria-hidden
-            data-testid="not-found-lottie"
+          <LottieFigure
+            light={lostPageLight}
+            dark={lostPageDark}
+            playOn="visible"
+            staticFrame={0}
+            testId="not-found-lottie"
             className="aspect-[3/2] w-full max-w-[330px]"
           />
 

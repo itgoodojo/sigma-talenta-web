@@ -65,7 +65,7 @@ function LanguageSwitcher({
           onClick={() => rememberLocale(loc)}
           aria-current={loc === locale ? "true" : undefined}
           className={cn(
-            "rounded-full px-2.5 py-1 text-xs font-semibold uppercase tracking-wide transition-colors",
+            "relative rounded-full px-2.5 py-1 text-xs font-semibold uppercase tracking-wide transition-colors before:absolute before:inset-x-0 before:-inset-y-2 before:content-['']",
             block && "flex-1 py-1.5 text-center",
             loc === locale
               ? "bg-brand text-white"
@@ -147,7 +147,7 @@ export function SiteHeader() {
       >
         <div
           className={cn(
-            "relative mx-auto grid w-full max-w-6xl grid-cols-[1fr_auto] items-center gap-3 transition-all duration-300 lg:grid-cols-[1fr_auto_1fr]",
+            "relative mx-auto grid w-full max-w-6xl grid-cols-[1fr_auto] items-center gap-3 transition-all duration-300 lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]",
             scrolled
               ? "h-16 rounded-2xl border border-border/70 bg-background/95 px-3 shadow-[0_12px_32px_-18px_rgba(18,51,44,0.42)] backdrop-blur-xl sm:px-4"
               : "h-[4.5rem] px-4 sm:px-6",
@@ -191,14 +191,14 @@ export function SiteHeader() {
 
             <ThemeToggle
               label={dict.a11y.toggleTheme}
-              className="hidden sm:grid"
+              className="hidden sm:grid after:absolute after:-inset-[3px] after:content-['']"
             />
 
             <Button
               asChild
               variant="brand"
               size="cta"
-              className="hidden h-9 px-5 text-[0.8rem] lg:inline-flex"
+              className="relative hidden h-9 px-5 text-[0.8rem] after:absolute after:inset-x-0 after:-inset-y-[3px] after:content-[''] xl:inline-flex"
             >
               <Link href={localePath(locale, "/contact")}>
                 {dict.nav.contactCta}
@@ -313,7 +313,10 @@ export function SiteHeader() {
               <div className="mt-3 space-y-3 border-t border-border/70 px-1 pt-4">
                 <div className="flex items-center justify-between gap-3">
                   <LanguageSwitcher />
-                  <ThemeToggle label={dict.a11y.toggleTheme} />
+                  <ThemeToggle
+                    label={dict.a11y.toggleTheme}
+                    className="after:absolute after:-inset-[3px] after:content-['']"
+                  />
                 </div>
                 <Button
                   asChild
@@ -351,7 +354,7 @@ function NavLink({
       href={href}
       aria-current={active ? "page" : undefined}
       className={cn(
-        "relative rounded-full px-3 py-2 text-sm font-medium transition-colors",
+        "relative rounded-full px-3 py-2 text-sm font-medium transition-colors after:absolute after:inset-x-0 after:-inset-y-0.5 after:content-['']",
         active
           ? "text-foreground"
           : "text-muted-foreground hover:bg-muted/60 hover:text-foreground",
