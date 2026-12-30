@@ -47,6 +47,8 @@ export type ArticleFormState = { error?: string };
 
 export type RevisionRestoreState = { error?: string };
 
+export type ReviewActionState = { error?: string };
+
 /** Empty editor output like `<p></p>` becomes null; images-only content counts as filled. */
 function normalizeHtml(raw: string): string | null {
   if (raw.trim() === "") return null;
@@ -197,4 +199,56 @@ export async function restoreArticleRevision(
   }
   revalidatePath(`/admin/articles/${articleId}`);
   redirect(`/admin/articles/${articleId}?restored=1`);
+}
+
+/** AUTHOR submits their own draft for editorial review. */
+export async function submitArticleForReview(
+  articleId: string,
+  slug: string,
+): Promise<ReviewActionState> {
+  try {
+    await apiFetch(`/admin/articles/${articleId}/submit-review`, { method: "POST" });
+  } catch (e) {
+    return { error: actionMessage(e) };
+  }
+  revalidateArticles(slug);
+  revalidatePath(`/admin/articles/${articleId}`);
+  redirect(`/admin/articles/${articleId}?review=submitted`);
+}
+
+/** AUTHOR withdraws a pending submission to keep editing. */
+export async function withdrawArticleReview(
+  articleId: string,
+  slug: string,
+): Promise<ReviewActionState> {
+  try {
+    await apiFetch(`/admin/articles/${articleId}/withdraw-review`, { method: "POST" });
+  } catch (e) {
+    return { error: actionMessage(e) };
+  }
+  revalidateArticles(slug);
+  revalidatePath(`/admin/articles/${articleId}`);
+  redirect(`/admin/articles/${articleId}?review=withdrawn`);
+}
+
+/** EDITOR/ADMIN approves (publishes) or requests changes on a pending article. */
+export async function reviewArticle(
+  articleId: string,
+  slug: string,
+  decision: "APPROVE" | "REQUEST_CHANGES",
+  note: string,
+): Promise<ReviewActionState> {
+  try {
+    await apiFetch(`/admin/articles/${articleId}/review`, {
+      method: "POST",
+      body: JSON.stringify({ decision, note: note.trim() || null }),
+    });
+  } catch (e) {
+    return { error: actionMessage(e) };
+  }
+  revalidateArticles(slug);
+  revalidatePath(`/admin/articles/${articleId}`);
+  redirect(
+    `/admin/articles/${articleId}?review=${decision === "APPROVE" ? "approved" : "changes-requested"}`,
+  );
 }

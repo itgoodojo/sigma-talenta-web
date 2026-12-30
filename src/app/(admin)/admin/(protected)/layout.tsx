@@ -29,14 +29,17 @@ export default async function AdminLayout({
   const cookieStore = await cookies();
   const sidebarDefaultOpen = cookieStore.get("sidebar_state")?.value !== "false";
 
+  const isEditorial = user.role === "EDITOR" || user.role === "AUTHOR";
   let newLeads = 0;
-  try {
-    const stats = await apiFetch<AdminStats>(
-      `/admin/stats${user.role === "SUPER_ADMIN" ? "?all=true" : ""}`,
-    );
-    newLeads = stats.leads?.NEW ?? 0;
-  } catch {
-    newLeads = 0;
+  if (!isEditorial) {
+    try {
+      const stats = await apiFetch<AdminStats>(
+        `/admin/stats${user.role === "SUPER_ADMIN" ? "?all=true" : ""}`,
+      );
+      newLeads = stats.leads?.NEW ?? 0;
+    } catch {
+      newLeads = 0;
+    }
   }
 
   return (

@@ -15,6 +15,7 @@ import {
   Users,
 } from "lucide-react";
 import { getSession } from "@/lib/auth";
+import { redirect } from "next/navigation";
 import { apiFetch, apiFetchList } from "@/lib/api";
 import { formatDateTime, roleLabel } from "@/lib/admin";
 import { mediaUrl } from "@/lib/media";
@@ -37,6 +38,9 @@ function formatBytes(bytes: number): string {
 
 export default async function AdminDashboard() {
   const user = await getSession();
+  if (user && (user.role === "AUTHOR" || user.role === "EDITOR")) {
+    redirect("/admin/articles");
+  }
   const isSuper = user?.role === "SUPER_ADMIN";
   const firstName =
     user?.name?.trim().split(/\s+/)[0] ?? user?.email?.split("@")[0] ?? "there";

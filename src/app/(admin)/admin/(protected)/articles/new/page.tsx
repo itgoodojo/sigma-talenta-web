@@ -26,6 +26,7 @@ export default async function NewArticlePage() {
         isSuperAdmin={isSuperAdmin}
         defaultProductId={mainProduct?.id ?? session?.productId ?? null}
         currentBrandName={session?.product?.name ?? null}
+        role={session?.role ?? "PRODUCT_ADMIN"}
       />
     </AdminFormShell>
   );

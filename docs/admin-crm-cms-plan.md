@@ -1,6 +1,6 @@
 # Rencana CRM & CMS Admin Sigma Talenta Group (v1.1)
 
-Status: **Semua batch wajib C1–C4 dan M1–M4 selesai (30 Des 2026). Menunggu review owner — tidak ada batch wajib berikutnya; C5 (email) dan M5 (role editorial) opsional dan menunggu keputusan owner.**
+Status: **Semua batch wajib C1–C4 dan M1–M5 selesai (30 Des 2026). C5 (email auto-reply/notifikasi) ditunda atas keputusan owner (30 Des 2026).**
 Repo frontend: `/home/popdev/Documents/2026/dev/sigma/sigma-talenta-web` (branch `dev`, produk `MAIN`).
 Repo backend: `/home/popdev/Documents/2026/dev/sigma/sigma-talenta-api` (Express + Sequelize + PostgreSQL, multi-product).
 Tanggal: 29 Desember 2026.
@@ -324,8 +324,8 @@ mengubah batch lain.
 | M2 — Artikel SEO, jadwal publish, preview draft | **selesai** | `docs/review/crm-cms/README.md` §M2: migrasi `20261229000003-article-seo-scheduling` (scratch up/down/up OK), SEO EN/ID + OG image, filter `publishedAt <= NOW()`, token preview idempotent + endpoint noindex/rate-limit, admin form jadwal WIB + SEO + Preview draft + badge Scheduled, halaman preview noindex, metadata/JSON-LD publik dengan fallback; backend 14 file / 92 test lulus; QA 1440/390 lolos |
 | M3 — Media metadata | **selesai** | `docs/review/crm-cms/README.md` §M3: migrasi `20261229000004-media-metadata` (scratch up/down/up OK), PATCH `altText/folder/tags` + audit UPDATE Media + scope, search nama file/alt/folder + filter folder + `GET /admin/media/folders`, admin Edit details + Copy URL publik, QA 1440/390 & clipboard lolos; backend 15 file / 93 test lulus |
 | M4 — Revisi artikel | **selesai** | `docs/review/crm-cms/README.md` §M4: migrasi `20261229000005-article-revisions` (scratch up/down/up OK; FK cascade/set null + index `(article_id, created_at DESC)`), GET revisions + POST restore (snapshot pre-update, snapshot pre-restore, audit `restoredFromRevisionId`, retensi 20, cascade delete), panel Revision history + konfirmasi restore + banner, fix overflow grid 390; backend 15 file / 95 test lulus; QA 1440/390 lolos |
-| C5 — Email notifikasi & auto-reply (opsional) | belum | menunggu keputusan provider email |
-| M5 — Role editorial & approval (opsional) | belum | menunggu keputusan owner |
+| C5 — Email notifikasi & auto-reply (opsional) | ditunda | keputusan owner 30 Des 2026: ditunda dulu, tidak ada provider email |
+| M5 — Role editorial & approval (opsional) | **selesai** | `docs/review/crm-cms/README.md` §M5: migrasi `20261229000006-article-review-workflow` (scratch up/down/up OK; backfill APPROVED, CHECK tervalidasi, 2 index), role EDITOR/AUTHOR product-scoped, workflow submit/withdraw/review/approve/request-changes + audit metadata, guard backend & layout/sidebar role-aware, form artikel author draft-only, panel Review status, badge/filter review, Users role baru; backend 16 file / 98 test lulus; QA 1440/390 lolos |
 
 ## 11. Risiko & mitigasi
 

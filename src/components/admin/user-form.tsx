@@ -21,7 +21,7 @@ import {
 import { brandLabel } from "@/lib/product-brand";
 import type { AdminUser, ProductRef } from "@/lib/types";
 
-type Role = "SUPER_ADMIN" | "PRODUCT_ADMIN";
+type Role = "SUPER_ADMIN" | "PRODUCT_ADMIN" | "EDITOR" | "AUTHOR";
 
 export function UserForm({
   action,
@@ -127,7 +127,7 @@ export function UserForm({
             hint={
               isSelf
                 ? "You cannot change your own role."
-                : "Super admins manage everything; brand admins manage only their brand."
+                : "Super admins manage everything; brand admins manage a brand; editors review & publish articles; authors write drafts."
             }
           >
             <NativeSelect
@@ -138,11 +138,13 @@ export function UserForm({
               onChange={(event) => setRole(event.target.value as Role)}
             >
               <option value="PRODUCT_ADMIN">Brand admin — one brand</option>
+              <option value="EDITOR">Editor — review & publish one brand</option>
+              <option value="AUTHOR">Author — write & submit drafts</option>
               <option value="SUPER_ADMIN">Super admin — everything</option>
             </NativeSelect>
           </Field>
 
-          {role === "PRODUCT_ADMIN" ? (
+          {role !== "SUPER_ADMIN" ? (
             <Field
               label="Brand"
               htmlFor="productId"

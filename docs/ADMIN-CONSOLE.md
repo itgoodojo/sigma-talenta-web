@@ -8,7 +8,7 @@ mengelola panduan beserta PDF-nya.
 | Modul | Rute | Catatan |
 |---|---|---|
 | Dashboard | `/admin` | KPI artikel/klien/lead/media, artikel & lead terbaru, aksi cepat, kartu Panduan Admin |
-| Articles | `/admin/articles` | Tiptap rich text, dwibahasa EN/ID (fallback per field), cover, Draft/Published/Archived; SEO EN/ID (meta title/description + OG image), jadwal publish WIB (Published + waktu depan = Scheduled, tersembunyi dari publik), Preview draft via token `/en/blog/preview/<token>` (noindex); Revision history (20 snapshot terakhir per artikel, restore dengan konfirmasi + snapshot pre-restore, cascade delete) |
+| Articles | `/admin/articles` | Tiptap rich text, dwibahasa EN/ID (fallback per field), cover, Draft/Published/Archived; SEO EN/ID (meta title/description + OG image), jadwal publish WIB (Published + waktu depan = Scheduled, tersembunyi dari publik), Preview draft via token `/en/blog/preview/<token>` (noindex); Revision history (20 snapshot terakhir per artikel, restore dengan konfirmasi + snapshot pre-restore, cascade delete); workflow review per role: Author submit/withdraw, Editor/Admin approve&publish atau request changes (catatan wajib), badge review + filter `reviewStatus` |
 | Brands | `/admin/chapters` | Konten chapter per brand (tagline, summary, highlights, accent, urutan). Daftar layanan portal grup di-hard-code di `CHAPTER_SERVICES` |
 | Clients | `/admin/clients` | Logo klien per brand; fallback 18 logo legacy bila belum ada klien ACTIVE |
 | Site Settings | `/admin/settings` | Kontak publik (email, telepon), alamat EN/ID, social links (maks 10) untuk MAIN via X-Product / produk sendiri; fallback ke konstanta lama; dipakai Contact, footer, About/Home/brand, dan Organization JSON-LD; audit `UPDATE SiteSetting` |
@@ -17,7 +17,7 @@ mengelola panduan beserta PDF-nya.
 | Lead types | `/admin/lead-types` | Form builder: CRUD varian formulir kontak + editor fieldSchema (key, label, type, required, maxLength, minItems, options) dengan preview; scope brand + Global read-only untuk PRODUCT_ADMIN; proteksi hapus saat dipakai; daftar dipakai `/en|/id/contact` lewat `GET /public/lead-types` dengan fallback GENERAL_CONTACT |
 | Media | `/admin/media` | Upload ke Cloudflare R2 (produksi) / `/uploads` (lokal), maks 10 MB; search nama file/alt/folder, filter folder, Edit details (alt text, folder, tags), Copy URL publik absolut, `GET /admin/media/folders`, audit UPDATE Media |
 | Activity | `/admin/activity` | Audit log; SUPER_ADMIN melihat semua brand + filter Product, PRODUCT_ADMIN ter-scope brandnya |
-| Users | `/admin/users` | Khusus SUPER_ADMIN. UI "Users"; aksi ikon (Edit, Reset link, Deactivate/Activate) + tooltip; pagination 10/halaman; password awal wajib kuat |
+| Users | `/admin/users` | Khusus SUPER_ADMIN. Role: SUPER_ADMIN, PRODUCT_ADMIN, EDITOR, AUTHOR (EDITOR/AUTHOR wajib brand); UI "Users"; aksi ikon (Edit, Reset link, Deactivate/Activate) + tooltip; pagination 10/halaman; password awal wajib kuat |
 | Account | `/admin/account` | Profil ringkas + ganti password (checklist live, ikon mata). `/admin/account/password` redirect ke sini (mempertahankan `?first=1`/`?saved=1`) |
 | Panduan | `/admin/panduan` | Panduan admin hard-coded Bahasa Indonesia + tombol Download PDF |
 

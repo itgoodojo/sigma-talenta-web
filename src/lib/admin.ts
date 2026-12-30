@@ -20,6 +20,21 @@ export function roleLabel(role?: string | null): string {
     .join(" ");
 }
 
+export function userRoleLabel(role?: string | null): string {
+  switch (role) {
+    case "SUPER_ADMIN":
+      return "Super admin";
+    case "PRODUCT_ADMIN":
+      return "Brand admin";
+    case "EDITOR":
+      return "Editor";
+    case "AUTHOR":
+      return "Author";
+    default:
+      return roleLabel(role);
+  }
+}
+
 export function formatDateTime(value: string | null | undefined): string {
   if (!value) return "—";
   return new Date(value).toLocaleString("en-US", {

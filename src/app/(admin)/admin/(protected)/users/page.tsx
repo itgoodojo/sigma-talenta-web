@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { Pencil, Plus } from "lucide-react";
 import { apiFetchList } from "@/lib/api";
 import { getSession } from "@/lib/auth";
-import { adminInitials, formatDateTime } from "@/lib/admin";
+import { adminInitials, formatDateTime, userRoleLabel } from "@/lib/admin";
 import { brandLabel } from "@/lib/product-brand";
 import type { AdminUser } from "@/lib/types";
 import { Button } from "@/components/ui/button";
@@ -71,7 +71,7 @@ export default async function AdminUsersPage({
     <div>
       <PageHeader
         title="Users"
-        description="User accounts for this console. Super admins manage everything; brand admins manage only their own brand."
+        description="User accounts for this console. Super admins manage everything; brand admins manage their brand; editors review & publish articles; authors write and submit drafts."
         action={newBtn}
       />
 
@@ -108,6 +108,8 @@ export default async function AdminUsersPage({
           <option value="">All roles</option>
           <option value="SUPER_ADMIN">Super admin</option>
           <option value="PRODUCT_ADMIN">Brand admin</option>
+          <option value="EDITOR">Editor</option>
+          <option value="AUTHOR">Author</option>
         </NativeSelect>
         <NativeSelect
           name="status"
@@ -190,7 +192,7 @@ export default async function AdminUsersPage({
                       </TableCell>
                       <TableCell className="whitespace-nowrap">
                         <span className="inline-flex h-5 items-center rounded-full bg-muted px-2 text-[11px] font-semibold uppercase tracking-wide text-foreground/75">
-                          {user.role === "SUPER_ADMIN" ? "Super admin" : "Brand admin"}
+                          {userRoleLabel(user.role)}
                         </span>
                       </TableCell>
                       <TableCell className="whitespace-nowrap text-sm text-foreground/75">

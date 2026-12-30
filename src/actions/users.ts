@@ -10,7 +10,7 @@ import { SITE_URL } from "@/lib/env";
 import { optStr, str } from "@/lib/form";
 import type { AdminUser } from "@/lib/types";
 
-const roleSchema = z.enum(["SUPER_ADMIN", "PRODUCT_ADMIN"]);
+const roleSchema = z.enum(["SUPER_ADMIN", "PRODUCT_ADMIN", "EDITOR", "AUTHOR"]);
 const statusSchema = z.enum(["ACTIVE", "DISABLED"]);
 
 const userName = z.string().trim().min(1, "Name is required").max(120);
@@ -52,9 +52,9 @@ export async function createUser(
   const roleParsed = roleSchema.safeParse(roleValue);
   if (!roleParsed.success) return { error: "Choose a role for this user." };
 
-  const productId = roleParsed.data === "PRODUCT_ADMIN" ? optStr(formData, "productId") : null;
-  if (roleParsed.data === "PRODUCT_ADMIN" && !productId) {
-    return { error: "Select a brand for a brand admin." };
+  const productId = roleParsed.data === "SUPER_ADMIN" ? null : optStr(formData, "productId");
+  if (roleParsed.data !== "SUPER_ADMIN" && !productId) {
+    return { error: "Select a brand for this role." };
   }
 
   const parsed = createSchema.safeParse({
@@ -100,7 +100,7 @@ export async function updateUser(
       payload.productId = null;
     } else {
       const productId = optStr(formData, "productId");
-      if (!productId) return { error: "Select a brand for a brand admin." };
+      if (!productId) return { error: "Select a brand for this role." };
       payload.productId = productId;
     }
   }

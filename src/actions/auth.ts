@@ -56,6 +56,9 @@ export async function login(
   if (body.data.user.mustChangePassword) {
     redirect("/admin/account?first=1");
   }
+  if (body.data.user.role === "EDITOR" || body.data.user.role === "AUTHOR") {
+    redirect("/admin/articles");
+  }
   redirect("/admin");
 }
 

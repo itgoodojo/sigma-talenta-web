@@ -29,11 +29,13 @@ export interface AuthProduct {
   name: string;
 }
 
+export type AdminRole = "SUPER_ADMIN" | "PRODUCT_ADMIN" | "EDITOR" | "AUTHOR";
+
 export interface AuthUser {
   id: string;
   name: string;
   email: string;
-  role: "SUPER_ADMIN" | "PRODUCT_ADMIN";
+  role: AdminRole;
   productId: string | null;
   status: string;
   lastLoginAt: string | null;
@@ -45,7 +47,7 @@ export interface AdminUser {
   id: string;
   name: string;
   email: string;
-  role: "SUPER_ADMIN" | "PRODUCT_ADMIN";
+  role: AdminRole;
   productId: string | null;
   status: "ACTIVE" | "DISABLED";
   lastLoginAt: string | null;
@@ -56,6 +58,7 @@ export interface AdminUser {
 }
 
 export type ArticleStatus = "DRAFT" | "PUBLISHED" | "ARCHIVED";
+export type ArticleReviewStatus = "NONE" | "PENDING" | "CHANGES_REQUESTED" | "APPROVED";
 
 export interface Article {
   id: string;
@@ -75,6 +78,12 @@ export interface Article {
   seoDescriptionId: string | null;
   ogImage: string | null;
   previewToken?: string | null;
+  reviewStatus: ArticleReviewStatus;
+  submittedBy: string | null;
+  submittedAt: string | null;
+  reviewedBy: string | null;
+  reviewedAt: string | null;
+  reviewNote: string | null;
   status: ArticleStatus;
   publishedAt: string | null;
   createdAt: string;
@@ -205,7 +214,7 @@ export interface LeadOwnerRef {
   id: string;
   name: string;
   email: string;
-  role: "SUPER_ADMIN" | "PRODUCT_ADMIN";
+  role: AdminRole;
 }
 
 export type LeadActivityType =

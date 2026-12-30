@@ -8,7 +8,7 @@ import { formatDateTime } from "@/lib/admin";
 import { isScheduledArticle } from "@/lib/articles";
 import { mediaUrl } from "@/lib/media";
 import { BRAND_DOTS, brandLabel } from "@/lib/product-brand";
-import type { Article, ProductRef } from "@/lib/types";
+import type { Article, ArticleReviewStatus, ProductRef } from "@/lib/types";
 import { deleteArticle } from "@/actions/articles";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -31,6 +31,25 @@ export const metadata: Metadata = {
   title: "Articles",
 };
 
+const REVIEW_BADGE: Record<ArticleReviewStatus, { label: string; className: string }> = {
+  NONE: {
+    label: "Not submitted",
+    className: "bg-muted text-muted-foreground ring-border",
+  },
+  PENDING: {
+    label: "In review",
+    className: "bg-indigo-500/10 text-indigo-700 ring-indigo-600/20 dark:text-indigo-300",
+  },
+  CHANGES_REQUESTED: {
+    label: "Changes requested",
+    className: "bg-amber-500/10 text-amber-800 ring-amber-600/25 dark:text-amber-200",
+  },
+  APPROVED: {
+    label: "Approved",
+    className: "bg-emerald-500/10 text-emerald-700 ring-emerald-600/20 dark:text-emerald-300",
+  },
+};
+
 export default async function AdminArticlesPage({
   searchParams,
 }: {
@@ -39,12 +58,15 @@ export default async function AdminArticlesPage({
     deleted?: string;
     brand?: string;
     status?: string;
+    reviewStatus?: string;
     q?: string;
   }>;
 }) {
   const sp = await searchParams;
   const session = await getSession();
-  const isSuperAdmin = session?.role === "SUPER_ADMIN";
+  const role = session?.role ?? "PRODUCT_ADMIN";
+  const isSuperAdmin = role === "SUPER_ADMIN";
+  const isAuthor = role === "AUTHOR";
 
   const { items: products } = isSuperAdmin
     ? await apiFetchList<ProductRef>("/admin/products?limit=50")
@@ -53,13 +75,16 @@ export default async function AdminArticlesPage({
   const query = new URLSearchParams({ limit: "50" });
   if (sp.q) query.set("search", sp.q);
   if (sp.status) query.set("status", sp.status);
+  if (sp.reviewStatus) query.set("reviewStatus", sp.reviewStatus);
   if (isSuperAdmin) {
     if (sp.brand) query.set("productId", sp.brand);
     else query.set("all", "true");
   }
   const { items: articles } = await apiFetchList<Article>(`/admin/articles?${query.toString()}`);
 
-  const hasFilters = Boolean(sp.q || sp.status || (isSuperAdmin && sp.brand));
+  const hasFilters = Boolean(
+    sp.q || sp.status || sp.reviewStatus || (isSuperAdmin && sp.brand),
+  );
   const newBtn = (
     <Button asChild size="sm" className="h-9 rounded-full px-4">
       <Link href="/admin/articles/new">New article</Link>
@@ -147,6 +172,18 @@ export default async function AdminArticlesPage({
           <option value="PUBLISHED">Published</option>
           <option value="ARCHIVED">Archived</option>
         </NativeSelect>
+        <NativeSelect
+          name="reviewStatus"
+          defaultValue={sp.reviewStatus ?? ""}
+          aria-label="Filter by review status"
+          className="h-9 w-auto"
+        >
+          <option value="">All review states</option>
+          <option value="PENDING">In review</option>
+          <option value="CHANGES_REQUESTED">Changes requested</option>
+          <option value="APPROVED">Approved</option>
+          <option value="NONE">Not submitted</option>
+        </NativeSelect>
         <Button type="submit" variant="outline" size="sm" className="h-9 rounded-full px-4">
           Filter
         </Button>
@@ -171,11 +208,12 @@ export default async function AdminArticlesPage({
         </div>
       ) : (
         <div className="mt-6 overflow-x-auto rounded-2xl border border-border bg-card shadow-[0_1px_2px_rgba(18,51,44,0.04)]">
-          <Table>
+          <Table className="min-w-[900px]">
             <TableHeader>
               <TableRow>
                 <TableHead>Article</TableHead>
                 <TableHead>Brand</TableHead>
+                {!isAuthor ? <TableHead>Author</TableHead> : null}
                 <TableHead>Status</TableHead>
                 <TableHead>Published</TableHead>
                 <TableHead className="text-right">Actions</TableHead>
@@ -246,6 +284,11 @@ export default async function AdminArticlesPage({
                       <span className="text-muted-foreground">—</span>
                     )}
                   </TableCell>
+                  {!isAuthor ? (
+                    <TableCell className="max-w-[10rem] truncate text-sm text-foreground/75">
+                      {article.author?.name ?? "—"}
+                    </TableCell>
+                  ) : null}
                   <TableCell>
                     <div className="flex flex-wrap items-center gap-1.5">
                       <StatusBadge status={article.status} />
@@ -257,6 +300,14 @@ export default async function AdminArticlesPage({
                           Scheduled
                         </span>
                       ) : null}
+                      <span
+                        className={cn(
+                          "inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide ring-1 ring-inset",
+                          REVIEW_BADGE[article.reviewStatus ?? "NONE"].className,
+                        )}
+                      >
+                        {REVIEW_BADGE[article.reviewStatus ?? "NONE"].label}
+                      </span>
                     </div>
                   </TableCell>
                   <TableCell className="text-xs text-muted-foreground">
@@ -272,10 +323,15 @@ export default async function AdminArticlesPage({
                       >
                         <Link href={`/admin/articles/${article.id}`}>Edit</Link>
                       </Button>
-                      <DeleteButton
-                        action={deleteArticle.bind(null, article.id)}
-                        itemName={article.title}
-                      />
+                      {!(
+                        isAuthor &&
+                        (article.status !== "DRAFT" || article.reviewStatus === "PENDING")
+                      ) ? (
+                        <DeleteButton
+                          action={deleteArticle.bind(null, article.id)}
+                          itemName={article.title}
+                        />
+                      ) : null}
                     </div>
                   </TableCell>
                 </TableRow>

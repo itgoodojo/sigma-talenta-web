@@ -48,6 +48,34 @@ const DASHBOARD: NavItem = {
 /** Group-portal modules only (Admin console) — role-filtered by caller. */
 function sectionsForRole(role: AuthUser["role"]): NavSection[] {
   const isSuper = role === "SUPER_ADMIN";
+  if (role === "AUTHOR") {
+    return [
+      {
+        label: "Editorial",
+        items: [{ title: "Articles", url: "/admin/articles", icon: Newspaper }],
+      },
+      {
+        label: "Bantuan",
+        items: [{ title: "Panduan", url: "/admin/panduan", icon: BookOpen }],
+      },
+    ];
+  }
+  if (role === "EDITOR") {
+    return [
+      {
+        label: "Editorial",
+        items: [{ title: "Articles", url: "/admin/articles", icon: Newspaper }],
+      },
+      {
+        label: "Library",
+        items: [{ title: "Media", url: "/admin/media", icon: Images }],
+      },
+      {
+        label: "Bantuan",
+        items: [{ title: "Panduan", url: "/admin/panduan", icon: BookOpen }],
+      },
+    ];
+  }
   return [
     {
       label: "Portal",
@@ -138,6 +166,8 @@ export function AppSidebar({
 }) {
   const pathname = usePathname() ?? "";
   const sections = sectionsForRole(user.role);
+  const showDashboard = user.role === "SUPER_ADMIN" || user.role === "PRODUCT_ADMIN";
+  const homeHref = showDashboard ? "/admin" : "/admin/articles";
   const displayName = user.name?.trim() || user.email.split("@")[0];
 
   return (
@@ -145,9 +175,9 @@ export function AppSidebar({
       <SidebarHeader className="p-3 pb-1 group-data-[collapsible=icon]:p-2">
         <div className="flex items-center justify-between gap-2 group-data-[collapsible=icon]:justify-center">
           <Link
-            href="/admin"
-            aria-label="Admin dashboard"
-            title="Admin dashboard"
+            href={homeHref}
+            aria-label={showDashboard ? "Admin dashboard" : "Articles"}
+            title={showDashboard ? "Admin dashboard" : "Articles"}
             className="flex items-center rounded-xl bg-white px-2.5 py-1.5 shadow-[0_2px_10px_rgba(0,0,0,0.18)] group-data-[collapsible=icon]:size-9 group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:px-0 group-data-[collapsible=icon]:py-0"
           >
             <Image
@@ -173,13 +203,15 @@ export function AppSidebar({
       </SidebarHeader>
 
       <SidebarContent className="gap-0">
-        <SidebarGroup className="p-2 pb-1 pt-2">
-          <SidebarGroupContent>
-            <SidebarMenu>
-              <NavLink item={DASHBOARD} pathname={pathname} />
-            </SidebarMenu>
-          </SidebarGroupContent>
-        </SidebarGroup>
+        {showDashboard ? (
+          <SidebarGroup className="p-2 pb-1 pt-2">
+            <SidebarGroupContent>
+              <SidebarMenu>
+                <NavLink item={DASHBOARD} pathname={pathname} />
+              </SidebarMenu>
+            </SidebarGroupContent>
+          </SidebarGroup>
+        ) : null}
 
         {sections.map((section) => (
           <SidebarGroup key={section.label} className="p-2 pt-1">

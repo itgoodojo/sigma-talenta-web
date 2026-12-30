@@ -121,6 +121,10 @@
           "text": "setiap Save article menyimpan snapshot versi sebelumnya (judul, slug, excerpt, konten, status, jadwal, SEO, OG) beserta editor dan waktunya; 20 revisi terakhir disimpan per artikel. Di halaman edit, panel Revision history menampilkan daftar revisi; klik Restore lalu Confirm restore untuk mengembalikan versi lama. Konten saat ini otomatis disimpan sebagai revisi baru lebih dulu, jadi restore selalu bisa dibatalkan."
         },
         {
+          "label": "Alur review & role (Editor/Author)",
+          "text": "Author hanya melihat artikelnya sendiri, menyimpan draft, lalu klik Submit for review di panel Review status (bisa Withdraw submission untuk mengedit lagi). Editor/Admin melihat filter In review, membuka artikel, lalu memilih Approve & publish (langsung terbit) atau Request changes (catatan review wajib, dikirim ke Author). Badge review di daftar artikel: Not submitted / In review / Changes requested / Approved. Author tidak melihat Revision history dan tidak bisa publish langsung."
+        },
+        {
           "label": "Satu artikel, dua bahasa",
           "text": "Slug yang sama dipakai untuk kedua bahasa: /en/blog/<slug> (English) dan /id/blog/<slug> (Bahasa Indonesia). Tombol bahasa di navbar membuat pengunjung tetap di artikel yang sama."
         },
@@ -768,7 +772,7 @@
         },
         {
           "title": "Klik New user",
-          "text": "Isi nama, email, password awal (minimal 8 karakter dengan huruf kecil, huruf besar, angka, dan karakter khusus — checklist live di bawah kolom; tombol Generate membuat password kuat acak), Role (Brand admin = satu brand, wajib pilih Brand; Super admin = semua brand), dan Status."
+          "text": "Isi nama, email, password awal (minimal 8 karakter dengan huruf kecil, huruf besar, angka, dan karakter khusus — checklist live di bawah kolom; tombol Generate membuat password kuat acak), Role (Brand admin / Editor / Author = satu brand, wajib pilih Brand; Super admin = semua brand), dan Status."
         },
         {
           "title": "Simpan",
@@ -801,6 +805,10 @@
           "text": "akun dinonaktifkan, bukan dihapus, agar jejak audit tetap utuh."
         },
         {
+          "label": "Empat role",
+          "text": "Super Admin = semua brand & semua modul; Brand Admin = satu brand & semua modul brandnya; Editor = Articles (review/publish/restore) + Media untuk brandnya; Author = Articles miliknya sendiri (draft, submit/withdraw, tidak bisa publish/restore) + upload gambar dari form artikel. Editor/Author tidak melihat menu Inbox/Administration dan diarahkan ke /admin/articles."
+        },
+        {
           "label": "Super Admin aktif terakhir",
           "text": "dilindungi sistem — role/statusnya tidak bisa diturunkan sebelum ada Super Admin aktif lain."
         }
@@ -809,7 +817,7 @@
         {
           "tone": "important",
           "title": "Role menentukan tampilan",
-          "text": "Super Admin melihat semua brand serta menu Team & Users. Brand Admin hanya melihat menu Portal, Inbox, Library, dan data brandnya sendiri."
+          "text": "Super Admin melihat semua brand serta menu Team & Users. Brand Admin melihat menu Portal, Inbox, Library, dan data brandnya sendiri. Editor hanya melihat menu Editorial (Articles) + Library (Media) + Panduan. Author hanya melihat Editorial (Articles) + Panduan."
         }
       ],
       "shortTitle": "Users",

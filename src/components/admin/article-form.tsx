@@ -22,7 +22,7 @@ import {
   generatePreviewToken,
   type ArticleFormState,
 } from "@/actions/articles";
-import type { Article, ArticleStatus, ProductRef } from "@/lib/types";
+import type { AdminRole, Article, ArticleStatus, ProductRef } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
 type Lang = "en" | "id";
@@ -56,6 +56,7 @@ export function ArticleForm({
   isSuperAdmin,
   defaultProductId,
   currentBrandName,
+  role,
 }: {
   action: (prev: ArticleFormState, formData: FormData) => Promise<ArticleFormState>;
   initial?: Article;
@@ -63,9 +64,15 @@ export function ArticleForm({
   isSuperAdmin: boolean;
   defaultProductId?: string | null;
   currentBrandName?: string | null;
+  role: AdminRole;
 }) {
   const [state, formAction, pending] = useActionState(action, {} as ArticleFormState);
   const isEdit = Boolean(initial);
+  const canPublish = role !== "AUTHOR";
+  const authorLocked =
+    role === "AUTHOR" &&
+    Boolean(initial) &&
+    (initial?.reviewStatus === "PENDING" || initial?.status !== "DRAFT");
   const slugTouchedRef = useRef(Boolean(initial));
 
   const [lang, setLang] = useState<Lang>("en");
@@ -198,54 +205,65 @@ export function ArticleForm({
           previewAlt={initial?.title ?? ""}
         />
 
-        <FormGrid>
-          <Field
-            label="Status"
-            htmlFor="status"
-            hint="Published uses the publish time below: now, or a future date to schedule."
-          >
-            <NativeSelect
-              id="status"
-              name="status"
-              value={status}
-              onChange={(event) => setStatus(event.target.value as ArticleStatus)}
-            >
-              <option value="DRAFT">Draft — hidden from the public site</option>
-              <option value="PUBLISHED">
-                Published — visible on /blog (scheduled when publish time is in the future)
-              </option>
-              <option value="ARCHIVED">Archived — hidden, kept for records</option>
-            </NativeSelect>
-          </Field>
-          {status === "PUBLISHED" ? (
+        {canPublish ? (
+          <FormGrid>
             <Field
-              label="Publish time (WIB)"
-              htmlFor="published-at"
-              hint="Leave empty to publish now. A future date/time schedules the article: hidden from /blog and its public URL until then."
+              label="Status"
+              htmlFor="status"
+              hint="Published uses the publish time below: now, or a future date to schedule."
             >
-              <div className="flex flex-wrap items-center gap-2">
-                <Input
-                  id="published-at"
-                  type="datetime-local"
-                  value={schedule}
-                  onChange={(event) => setSchedule(event.target.value)}
-                  className="h-9 min-w-0 flex-1 rounded-lg"
-                />
-                {schedule ? (
-                  <Button
-                    type="button"
-                    variant="ghost"
-                    size="sm"
-                    onClick={() => setSchedule("")}
-                    className="h-9 shrink-0 rounded-full px-3 text-xs"
-                  >
-                    Publish now
-                  </Button>
-                ) : null}
-              </div>
+              <NativeSelect
+                id="status"
+                name="status"
+                value={status}
+                onChange={(event) => setStatus(event.target.value as ArticleStatus)}
+              >
+                <option value="DRAFT">Draft — hidden from the public site</option>
+                <option value="PUBLISHED">
+                  Published — visible on /blog (scheduled when publish time is in the future)
+                </option>
+                <option value="ARCHIVED">Archived — hidden, kept for records</option>
+              </NativeSelect>
             </Field>
-          ) : null}
-        </FormGrid>
+            {status === "PUBLISHED" ? (
+              <Field
+                label="Publish time (WIB)"
+                htmlFor="published-at"
+                hint="Leave empty to publish now. A future date/time schedules the article: hidden from /blog and its public URL until then."
+              >
+                <div className="flex flex-wrap items-center gap-2">
+                  <Input
+                    id="published-at"
+                    type="datetime-local"
+                    value={schedule}
+                    onChange={(event) => setSchedule(event.target.value)}
+                    className="h-9 min-w-0 flex-1 rounded-lg"
+                  />
+                  {schedule ? (
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="sm"
+                      onClick={() => setSchedule("")}
+                      className="h-9 shrink-0 rounded-full px-3 text-xs"
+                    >
+                      Publish now
+                    </Button>
+                  ) : null}
+                </div>
+              </Field>
+            ) : null}
+          </FormGrid>
+        ) : (
+          <>
+            <input type="hidden" name="status" value="DRAFT" />
+            <p className="rounded-xl border border-border/70 bg-muted/20 px-3.5 py-3 text-xs leading-5 text-muted-foreground">
+              Draft only — authors save drafts and submit them for review. An editor or admin
+              will approve and publish the article. Check the Review status panel below the
+              form once the draft is saved.
+            </p>
+          </>
+        )}
 
         {isEdit && initial?.id ? (
           <div className="flex flex-wrap items-center gap-x-3 gap-y-2 rounded-xl border border-border/70 bg-muted/20 px-3.5 py-3">
@@ -497,11 +515,27 @@ export function ArticleForm({
       </FormSection>
 
       {state.error ? <FormError message={state.error} /> : null}
-      <FormActions
-        cancelHref="/admin/articles"
-        pending={pending}
-        submitLabel={isEdit ? "Save article" : "Create article"}
-      />
+      {authorLocked ? (
+        <p className="rounded-xl border border-border/70 bg-muted/20 px-4 py-3 text-xs leading-5 text-muted-foreground">
+          {initial?.reviewStatus === "PENDING"
+            ? "Editing is locked while the article is in review. Use Withdraw submission in the Review status section below to make changes."
+            : "This article is published or archived; only an editor or admin can change it."}
+        </p>
+      ) : (
+        <FormActions
+          cancelHref="/admin/articles"
+          pending={pending}
+          submitLabel={
+            isEdit
+              ? canPublish
+                ? "Save article"
+                : "Save draft"
+              : canPublish
+                ? "Create article"
+                : "Save draft"
+          }
+        />
+      )}
     </form>
   );
 }
