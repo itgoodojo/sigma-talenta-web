@@ -69,12 +69,45 @@ export interface Article {
   content: string | null;
   contentId: string | null;
   coverImage: string | null;
+  seoTitle: string | null;
+  seoTitleId: string | null;
+  seoDescription: string | null;
+  seoDescriptionId: string | null;
+  ogImage: string | null;
+  previewToken?: string | null;
   status: ArticleStatus;
   publishedAt: string | null;
   createdAt: string;
   updatedAt: string;
   product?: ProductRef;
   author?: { id: string; name: string; email?: string } | null;
+}
+
+export interface ArticleRevisionSnapshot {
+  title: string;
+  titleId: string | null;
+  slug: string;
+  excerpt: string | null;
+  excerptId: string | null;
+  content: string | null;
+  contentId: string | null;
+  coverImage: string | null;
+  status: ArticleStatus;
+  publishedAt: string | null;
+  seoTitle: string | null;
+  seoTitleId: string | null;
+  seoDescription: string | null;
+  seoDescriptionId: string | null;
+  ogImage: string | null;
+}
+
+export interface ArticleRevision {
+  id: string;
+  articleId: string;
+  editorId: string | null;
+  snapshot: ArticleRevisionSnapshot;
+  createdAt: string;
+  editor?: { id: string; name: string } | null;
 }
 
 export interface AdminStats {
@@ -88,7 +121,14 @@ export interface AdminStats {
   media: { total: number; bytes: number };
   admins: number;
   chapters: number;
-  leads: { total: number; NEW: number };
+  leads: {
+    total: number;
+    NEW: number;
+    byStatus?: Record<string, number>;
+    overdueFollowUps?: number;
+    newThisWeek?: number;
+    withoutOwner?: number;
+  };
 }
 
 export interface Media {
@@ -100,8 +140,27 @@ export interface Media {
   mimeType: string;
   size: number;
   url: string;
+  altText: string | null;
+  folder: string;
+  tags: string[];
   createdAt: string;
   updatedAt: string;
+}
+
+export interface SocialLink {
+  label: string;
+  url: string;
+}
+
+export interface SiteSettings {
+  id?: string | null;
+  productId?: string;
+  contactEmail: string | null;
+  contactPhone: string | null;
+  contactAddressEn: string | null;
+  contactAddressId: string | null;
+  socialLinks: SocialLink[];
+  updatedAt?: string | null;
 }
 
 export interface LeadFieldDef {
@@ -131,7 +190,43 @@ export interface LeadType {
   product?: ProductRef;
 }
 
-export type LeadStatus = "NEW" | "CONTACTED" | "QUALIFIED" | "CLOSED" | "SPAM";
+export type LeadStatus =
+  | "NEW"
+  | "CONTACTED"
+  | "QUALIFIED"
+  | "PROPOSAL"
+  | "CLOSED"
+  | "LOST"
+  | "SPAM";
+
+export type LeadPriority = "LOW" | "NORMAL" | "HIGH" | "URGENT";
+
+export interface LeadOwnerRef {
+  id: string;
+  name: string;
+  email: string;
+  role: "SUPER_ADMIN" | "PRODUCT_ADMIN";
+}
+
+export type LeadActivityType =
+  | "NOTE"
+  | "CALL"
+  | "EMAIL"
+  | "WHATSAPP"
+  | "TASK"
+  | "STATUS"
+  | "SYSTEM";
+
+export interface LeadActivity {
+  id: string;
+  leadId: string;
+  actorId: string | null;
+  type: LeadActivityType;
+  body: string | null;
+  meta: Record<string, unknown>;
+  createdAt: string;
+  actor?: { id: string; name: string; email?: string } | null;
+}
 
 export interface Lead {
   id: string;
@@ -145,10 +240,20 @@ export interface Lead {
   status: LeadStatus;
   adminNote: string | null;
   sourceUrl: string | null;
+  ownerId: string | null;
+  priority: LeadPriority;
+  tags: string[];
+  followUpAt: string | null;
+  lastContactedAt: string | null;
+  firstResponseAt: string | null;
+  consentAt: string | null;
+  tracking: Record<string, unknown>;
   createdAt: string;
   updatedAt: string;
   product?: ProductRef;
   leadType?: Pick<LeadType, "id" | "code" | "name">;
+  owner?: LeadOwnerRef | null;
+  activities?: LeadActivity[];
 }
 
 export interface Chapter {

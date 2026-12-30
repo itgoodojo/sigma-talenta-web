@@ -1,6 +1,8 @@
 "use client";
 
-import { useActionState, useRef, useState } from "react";
+import { useActionState, useRef, useState, useTransition } from "react";
+import { ExternalLink } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import {
@@ -13,15 +15,34 @@ import {
 } from "@/components/admin/form-controls";
 import { ImageField } from "@/components/admin/image-field";
 import { RichTextEditor } from "@/components/admin/rich-text-editor";
-import { formatDateTime } from "@/lib/admin";
 import { articleBodyHtml } from "@/lib/article-html";
 import { BRAND_DOTS, brandLabel } from "@/lib/product-brand";
 import { slugify } from "@/lib/slug";
-import type { ArticleFormState } from "@/actions/articles";
-import type { Article, ProductRef } from "@/lib/types";
+import {
+  generatePreviewToken,
+  type ArticleFormState,
+} from "@/actions/articles";
+import type { Article, ArticleStatus, ProductRef } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
 type Lang = "en" | "id";
+
+/** Render an ISO instant as a WIB (UTC+7) datetime-local value deterministically. */
+function toWibInputValue(iso: string | null): string {
+  if (!iso) return "";
+  const date = new Date(iso);
+  if (Number.isNaN(date.getTime())) return "";
+  const wib = new Date(date.getTime() + 7 * 60 * 60 * 1000);
+  const pad = (n: number) => String(n).padStart(2, "0");
+  return `${wib.getUTCFullYear()}-${pad(wib.getUTCMonth() + 1)}-${pad(wib.getUTCDate())}T${pad(wib.getUTCHours())}:${pad(wib.getUTCMinutes())}`;
+}
+
+/** Treat a datetime-local value as WIB and return its UTC ISO string. */
+function fromWibInputValue(local: string): string {
+  if (!local) return "";
+  const date = new Date(`${local}:00+07:00`);
+  return Number.isNaN(date.getTime()) ? "" : date.toISOString();
+}
 
 function hasBody(html: string): boolean {
   const text = html.replace(/<[^>]*>/g, "").trim();
@@ -56,6 +77,43 @@ export function ArticleForm({
   const [contentEn, setContentEn] = useState(articleBodyHtml(initial?.content) ?? "");
   const [contentId, setContentId] = useState(articleBodyHtml(initial?.contentId) ?? "");
 
+  const [status, setStatus] = useState<ArticleStatus>(initial?.status ?? "DRAFT");
+  const [schedule, setSchedule] = useState(() =>
+    toWibInputValue(initial?.publishedAt ?? null),
+  );
+  const publishedIso = status === "PUBLISHED" ? fromWibInputValue(schedule) : "";
+
+  const [seoTitle, setSeoTitle] = useState(initial?.seoTitle ?? "");
+  const [seoTitleId, setSeoTitleId] = useState(initial?.seoTitleId ?? "");
+  const [seoDescription, setSeoDescription] = useState(initial?.seoDescription ?? "");
+  const [seoDescriptionId, setSeoDescriptionId] = useState(
+    initial?.seoDescriptionId ?? "",
+  );
+
+  const [previewPending, startPreview] = useTransition();
+  const [previewError, setPreviewError] = useState<string | null>(null);
+  const [previewUrl, setPreviewUrl] = useState<string | null>(null);
+
+  function handlePreview() {
+    if (!initial?.id) return;
+    setPreviewError(null);
+    // Open the tab synchronously so popup blockers allow it; navigate once the
+    // token comes back from the server action.
+    const popup = window.open("about:blank", "_blank");
+    if (popup) popup.opener = null;
+    startPreview(async () => {
+      const res = await generatePreviewToken(initial.id);
+      if (res.error || !res.previewToken) {
+        if (popup) popup.close();
+        setPreviewError(res.error ?? "Could not create a preview link.");
+        return;
+      }
+      const url = `/en/blog/preview/${res.previewToken}`;
+      setPreviewUrl(url);
+      if (popup) popup.location.replace(url);
+    });
+  }
+
   const enFilled = titleEn.trim().length > 0;
   const idFilled =
     titleId.trim().length > 0 || excerptId.trim().length > 0 || hasBody(contentId);
@@ -69,10 +127,11 @@ export function ArticleForm({
       <input type="hidden" name="excerptId" value={excerptId} />
       <input type="hidden" name="content" value={contentEn} />
       <input type="hidden" name="contentId" value={contentId} />
+      <input type="hidden" name="publishedAt" value={publishedIso} />
 
       <FormSection
         title="Publishing"
-        description="Where the article appears: the group blog (/en/blog and /id/blog) shows published articles from every brand."
+        description="Where the article appears: the group blog (/en/blog and /id/blog) shows published articles from every brand. A future publish time schedules the article — it stays hidden from the public site until then."
       >
         <FormGrid>
           <Field
@@ -143,22 +202,80 @@ export function ArticleForm({
           <Field
             label="Status"
             htmlFor="status"
-            hint="Publishing sets the publish date automatically the first time."
+            hint="Published uses the publish time below: now, or a future date to schedule."
           >
-            <NativeSelect id="status" name="status" defaultValue={initial?.status ?? "DRAFT"}>
+            <NativeSelect
+              id="status"
+              name="status"
+              value={status}
+              onChange={(event) => setStatus(event.target.value as ArticleStatus)}
+            >
               <option value="DRAFT">Draft — hidden from the public site</option>
-              <option value="PUBLISHED">Published — visible on /blog</option>
+              <option value="PUBLISHED">
+                Published — visible on /blog (scheduled when publish time is in the future)
+              </option>
               <option value="ARCHIVED">Archived — hidden, kept for records</option>
             </NativeSelect>
           </Field>
-          {initial?.publishedAt ? (
-            <Field label="Published at" hint="Set automatically when the article is published.">
-              <div className="flex h-9 items-center rounded-lg border border-border bg-muted/40 px-3 text-sm text-foreground/80">
-                {formatDateTime(initial.publishedAt)}
+          {status === "PUBLISHED" ? (
+            <Field
+              label="Publish time (WIB)"
+              htmlFor="published-at"
+              hint="Leave empty to publish now. A future date/time schedules the article: hidden from /blog and its public URL until then."
+            >
+              <div className="flex flex-wrap items-center gap-2">
+                <Input
+                  id="published-at"
+                  type="datetime-local"
+                  value={schedule}
+                  onChange={(event) => setSchedule(event.target.value)}
+                  className="h-9 min-w-0 flex-1 rounded-lg"
+                />
+                {schedule ? (
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="sm"
+                    onClick={() => setSchedule("")}
+                    className="h-9 shrink-0 rounded-full px-3 text-xs"
+                  >
+                    Publish now
+                  </Button>
+                ) : null}
               </div>
             </Field>
           ) : null}
         </FormGrid>
+
+        {isEdit && initial?.id ? (
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-2 rounded-xl border border-border/70 bg-muted/20 px-3.5 py-3">
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              disabled={previewPending}
+              onClick={handlePreview}
+              className="h-9 rounded-full px-4"
+            >
+              <ExternalLink aria-hidden className="size-3.5" />
+              {previewPending ? "Creating preview…" : "Preview draft"}
+            </Button>
+            <p className="text-xs text-muted-foreground">
+              Private noindex link — works for drafts, archived, and scheduled articles.
+            </p>
+            {previewUrl ? (
+              <a
+                href={previewUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="text-xs font-semibold text-brand-deep underline underline-offset-2 hover:text-ink"
+              >
+                Open preview
+              </a>
+            ) : null}
+            {previewError ? <FormError message={previewError} /> : null}
+          </div>
+        ) : null}
       </FormSection>
 
       <FormSection
@@ -299,6 +416,84 @@ export function ArticleForm({
             </Field>
           </div>
         )}
+      </FormSection>
+
+      <FormSection
+        title="SEO & social sharing"
+        description="Optional overrides for search and social metadata. Empty fields fall back to the article title/excerpt; Indonesian SEO falls back to English SEO first, then the Indonesian title/excerpt."
+      >
+        <FormGrid>
+          <Field
+            label="Meta title (English)"
+            htmlFor="seo-title"
+            hint="Max 255 characters. Fallback: article title."
+          >
+            <Input
+              id="seo-title"
+              name="seoTitle"
+              value={seoTitle}
+              onChange={(event) => setSeoTitle(event.target.value)}
+              className="h-9 rounded-lg"
+              maxLength={255}
+              placeholder={titleEn || "Defaults to the article title"}
+            />
+          </Field>
+          <Field
+            label="Meta title (Bahasa Indonesia)"
+            htmlFor="seo-title-id"
+            hint="Optional. Fallback: English meta title, then localized title."
+          >
+            <Input
+              id="seo-title-id"
+              name="seoTitleId"
+              value={seoTitleId}
+              onChange={(event) => setSeoTitleId(event.target.value)}
+              className="h-9 rounded-lg"
+              maxLength={255}
+              placeholder={titleId || titleEn || "Defaults to the article title"}
+            />
+          </Field>
+          <Field
+            label="Meta description (English)"
+            htmlFor="seo-description"
+            hint="Max 1000 characters. Fallback: excerpt, then title."
+          >
+            <Textarea
+              id="seo-description"
+              name="seoDescription"
+              rows={2}
+              value={seoDescription}
+              onChange={(event) => setSeoDescription(event.target.value)}
+              maxLength={1000}
+              className="min-h-16 rounded-lg"
+              placeholder={excerptEn || "Defaults to the excerpt or title"}
+            />
+          </Field>
+          <Field
+            label="Meta description (Bahasa Indonesia)"
+            htmlFor="seo-description-id"
+            hint="Optional. Fallback: English meta description, then localized excerpt/title."
+          >
+            <Textarea
+              id="seo-description-id"
+              name="seoDescriptionId"
+              rows={2}
+              value={seoDescriptionId}
+              onChange={(event) => setSeoDescriptionId(event.target.value)}
+              maxLength={1000}
+              className="min-h-16 rounded-lg"
+              placeholder={excerptId || excerptEn || "Defaults to the excerpt or title"}
+            />
+          </Field>
+        </FormGrid>
+        <ImageField
+          name="ogImage"
+          label="Social share image (OG)"
+          hint="Optional 1200×630 PNG/JPG/WEBP up to 2 MB. Fallback: cover image, then the generated OG card."
+          defaultValue={initial?.ogImage}
+          aspect="cover"
+          previewAlt={initial?.title ?? ""}
+        />
       </FormSection>
 
       {state.error ? <FormError message={state.error} /> : null}

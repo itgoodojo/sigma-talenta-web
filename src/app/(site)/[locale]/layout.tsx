@@ -10,6 +10,7 @@ import { I18nProvider } from "@/i18n/provider";
 import { isLocale, LOCALES } from "@/i18n/config";
 import { buildRootMetadata } from "@/lib/seo";
 import { organizationSchema, websiteSchema } from "@/lib/schema";
+import { getSiteSettings } from "@/lib/site-settings";
 
 export function generateStaticParams() {
   return LOCALES.map((locale) => ({ locale }));
@@ -36,6 +37,7 @@ export default async function SiteLayout({
   if (!isLocale(locale)) notFound();
 
   const dict = getDictionary(locale);
+  const settings = await getSiteSettings();
 
   return (
     <RootShell lang={locale}>
@@ -52,8 +54,8 @@ export default async function SiteLayout({
             <main id="main-content" tabIndex={-1} className="flex-1 outline-none">
               {children}
             </main>
-            <SiteFooter locale={locale} />
-            <JsonLd data={organizationSchema(locale, dict)} />
+            <SiteFooter locale={locale} settings={settings} />
+            <JsonLd data={organizationSchema(locale, dict, settings)} />
             <JsonLd data={websiteSchema(locale, dict)} />
           </div>
         </I18nProvider>

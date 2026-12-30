@@ -19,9 +19,17 @@ const STYLES: Record<string, { wrap: string; dot: string }> = {
     wrap: "bg-sky-500/10 text-sky-800 ring-sky-600/20 dark:bg-sky-400/10 dark:text-sky-300 dark:ring-sky-400/25",
     dot: "bg-sky-500",
   },
+  PROPOSAL: {
+    wrap: "bg-indigo-500/10 text-indigo-700 ring-indigo-600/20 dark:bg-indigo-400/10 dark:text-indigo-300 dark:ring-indigo-400/25",
+    dot: "bg-indigo-500",
+  },
   CLOSED: {
     wrap: "bg-muted text-muted-foreground ring-border",
     dot: "bg-muted-foreground/60",
+  },
+  LOST: {
+    wrap: "bg-rose-500/10 text-rose-700 ring-rose-600/20 dark:bg-rose-400/10 dark:text-rose-300 dark:ring-rose-400/25",
+    dot: "bg-rose-500",
   },
   SPAM: {
     wrap: "bg-destructive/10 text-destructive ring-destructive/20",

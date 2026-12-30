@@ -13,6 +13,7 @@ import { buildLocalizedMetadata } from "@/lib/seo";
 import { SloganLine } from "@/components/layout/slogan";
 import { breadcrumbSchema } from "@/lib/schema";
 import { getPublic } from "@/lib/api";
+import { getSiteSettings } from "@/lib/site-settings";
 import type { Chapter, Service } from "@/lib/types";
 import {
   CHAPTER_ACCENTS,
@@ -26,8 +27,6 @@ import {
   type ChapterSlug,
 } from "@/lib/chapters";
 import { cn } from "@/lib/utils";
-
-const CONTACT_EMAIL = "solutions@sigma-talenta.com";
 
 export function generateStaticParams() {
   return CHAPTER_SLUGS.map((chapter) => ({ chapter }));
@@ -118,7 +117,11 @@ export default async function ChapterPage({
   const { locale, chapter: chapterParam } = await params;
   if (!isLocale(locale) || !isChapterSlug(chapterParam)) notFound();
   const chapterSlug = chapterParam;
-  const chapter = await loadChapter(chapterSlug);
+  const [chapter, settings] = await Promise.all([
+    loadChapter(chapterSlug),
+    getSiteSettings(),
+  ]);
+  const contactEmail = settings.contactEmail;
 
   const services = groupServices(chapterSlug);
   const dict = getDictionary(locale as Locale);
@@ -204,10 +207,10 @@ export default async function ChapterPage({
               </dt>
               <dd className="mt-1.5 truncate text-sm">
                 <a
-                  href={`mailto:${CONTACT_EMAIL}`}
+                  href={`mailto:${contactEmail}`}
                   className="text-brand-deep transition-colors hover:text-ink"
                 >
-                  {CONTACT_EMAIL}
+                  {contactEmail}
                 </a>
               </dd>
             </div>
@@ -369,9 +372,9 @@ export default async function ChapterPage({
                 </a>
               </Button>
               <Button asChild variant="brand-outline" size="cta">
-                <a href={`mailto:${CONTACT_EMAIL}`}>
+                <a href={`mailto:${contactEmail}`}>
                   <Mail aria-hidden />
-                  {CONTACT_EMAIL}
+                  {contactEmail}
                 </a>
               </Button>
             </div>

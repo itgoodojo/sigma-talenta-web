@@ -5,6 +5,7 @@ import { Newspaper } from "lucide-react";
 import { apiFetchList } from "@/lib/api";
 import { getSession } from "@/lib/auth";
 import { formatDateTime } from "@/lib/admin";
+import { isScheduledArticle } from "@/lib/articles";
 import { mediaUrl } from "@/lib/media";
 import { BRAND_DOTS, brandLabel } from "@/lib/product-brand";
 import type { Article, ProductRef } from "@/lib/types";
@@ -246,7 +247,17 @@ export default async function AdminArticlesPage({
                     )}
                   </TableCell>
                   <TableCell>
-                    <StatusBadge status={article.status} />
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <StatusBadge status={article.status} />
+                      {isScheduledArticle(article) ? (
+                        <span
+                          title="Scheduled — hidden from the public blog until the publish time"
+                          className="inline-flex items-center rounded-full bg-indigo-500/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-indigo-700 ring-1 ring-inset ring-indigo-600/20 dark:text-indigo-300"
+                        >
+                          Scheduled
+                        </span>
+                      ) : null}
+                    </div>
                   </TableCell>
                   <TableCell className="text-xs text-muted-foreground">
                     {formatDateTime(article.publishedAt)}

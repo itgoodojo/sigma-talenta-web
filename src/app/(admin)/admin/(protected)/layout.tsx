@@ -1,6 +1,8 @@
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { getSession } from "@/lib/auth";
+import { apiFetch } from "@/lib/api";
+import type { AdminStats } from "@/lib/types";
 import { AppSidebar } from "@/components/admin/app-sidebar";
 import { AdminTopbarTitle } from "@/components/admin/admin-topbar-title";
 import { UserMenu } from "@/components/admin/user-menu";
@@ -27,10 +29,20 @@ export default async function AdminLayout({
   const cookieStore = await cookies();
   const sidebarDefaultOpen = cookieStore.get("sidebar_state")?.value !== "false";
 
+  let newLeads = 0;
+  try {
+    const stats = await apiFetch<AdminStats>(
+      `/admin/stats${user.role === "SUPER_ADMIN" ? "?all=true" : ""}`,
+    );
+    newLeads = stats.leads?.NEW ?? 0;
+  } catch {
+    newLeads = 0;
+  }
+
   return (
     <TooltipProvider>
       <SidebarProvider defaultOpen={sidebarDefaultOpen}>
-        <AppSidebar user={user} />
+        <AppSidebar user={user} newLeads={newLeads} />
         <SidebarInset className="min-w-0">
           <ForcePasswordChange mustChange={user.mustChangePassword} />
           <header className="no-print sticky top-0 z-30 flex h-14 shrink-0 items-center gap-2 border-b border-border/70 bg-background/85 px-4 backdrop-blur-md sm:px-6">

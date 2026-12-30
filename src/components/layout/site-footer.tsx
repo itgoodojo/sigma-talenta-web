@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Mail, MapPin, Phone } from "lucide-react";
+import { Globe, Mail, MapPin, Phone } from "lucide-react";
 import { Container } from "@/components/layout/container";
 import { Wordmark } from "@/components/layout/wordmark";
 import { Button } from "@/components/ui/button";
@@ -7,13 +7,24 @@ import { getDictionary } from "@/i18n";
 import { localePath, type Locale } from "@/i18n/config";
 import { CHAPTER_SLUGS } from "@/lib/chapters";
 import { SloganLine } from "@/components/layout/slogan";
+import {
+  resolveSiteSettings,
+  siteAddress,
+  type ResolvedSiteSettings,
+} from "@/lib/site-settings";
 
-const CONTACT_EMAIL = "solutions@sigma-talenta.com";
-const CONTACT_PHONE_DISPLAY = "0817-7080-9009";
-const CONTACT_PHONE_TEL = "+628****9009";
-
-export function SiteFooter({ locale }: { locale: Locale }) {
+export function SiteFooter({
+  locale,
+  settings = resolveSiteSettings(null),
+}: {
+  locale: Locale;
+  settings?: ResolvedSiteSettings;
+}) {
   const dict = getDictionary(locale);
+  const contactEmail = settings.contactEmail;
+  const phoneDisplay = settings.contactPhone;
+  const phoneTel = settings.contactPhoneTel;
+  const address = siteAddress(settings, locale);
 
   return (
     <footer className="mt-auto border-t border-border bg-background text-foreground">
@@ -32,7 +43,7 @@ export function SiteFooter({ locale }: { locale: Locale }) {
             {dict.footer.description}
           </p>
           <Button asChild variant="brand" size="cta" className="mt-6 h-10 px-5 text-[0.8rem]">
-            <a href={`mailto:${CONTACT_EMAIL}`}>{dict.footer.emailUs}</a>
+            <a href={`mailto:${contactEmail}`}>{dict.footer.emailUs}</a>
           </Button>
         </div>
 
@@ -101,26 +112,39 @@ export function SiteFooter({ locale }: { locale: Locale }) {
           <ul className="mt-4 space-y-3 text-sm">
             <li>
               <a
-                href={`mailto:${CONTACT_EMAIL}`}
+                href={`mailto:${contactEmail}`}
                 className="inline-flex items-center gap-2 text-foreground/75 transition-colors hover:text-brand-deep"
               >
                 <Mail aria-hidden className="size-4 shrink-0 text-brand" />
-                {CONTACT_EMAIL}
+                {contactEmail}
               </a>
             </li>
             <li>
               <a
-                href={`tel:${CONTACT_PHONE_TEL}`}
+                href={`tel:${phoneTel}`}
                 className="inline-flex items-center gap-2 text-foreground/75 transition-colors hover:text-brand-deep"
               >
                 <Phone aria-hidden className="size-4 shrink-0 text-brand" />
-                {CONTACT_PHONE_DISPLAY}
+                {phoneDisplay}
               </a>
             </li>
             <li className="flex items-start gap-2 text-foreground/75">
               <MapPin aria-hidden className="mt-0.5 size-4 shrink-0 text-brand" />
-              <span>{dict.footer.address}</span>
+              <span>{address}</span>
             </li>
+            {settings.socialLinks.map((link) => (
+              <li key={`${link.label}-${link.url}`}>
+                <a
+                  href={link.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2 text-foreground/75 transition-colors hover:text-brand-deep"
+                >
+                  <Globe aria-hidden className="size-4 shrink-0 text-brand" />
+                  {link.label}
+                </a>
+              </li>
+            ))}
           </ul>
         </div>
       </Container>

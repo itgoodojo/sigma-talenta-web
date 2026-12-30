@@ -13,6 +13,7 @@ import { isLocale, localePath, type Locale } from "@/i18n/config";
 import { buildLocalizedMetadata } from "@/lib/seo";
 import { SloganLine } from "@/components/layout/slogan";
 import { getPublicList } from "@/lib/api";
+import { getSiteSettings } from "@/lib/site-settings";
 import type { Chapter, Client } from "@/lib/types";
 import {
   CHAPTER_ACCENTS,
@@ -22,8 +23,6 @@ import {
   chapterSubdomain,
   isChapterSlug,
 } from "@/lib/chapters";
-
-const CONTACT_EMAIL = "solutions@sigma-talenta.com";
 
 export async function generateMetadata({
   params,
@@ -109,8 +108,12 @@ export default async function HomePage({
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   const dict = getDictionary(locale as Locale);
-  const chapters = await loadChapters();
-  const clientTiles = await loadClients();
+  const [chapters, clientTiles, settings] = await Promise.all([
+    loadChapters(),
+    loadClients(),
+    getSiteSettings(),
+  ]);
+  const contactEmail = settings.contactEmail;
   const { hero, facts, why, clients, about, cta } = dict.home;
 
   return (
@@ -280,9 +283,9 @@ export default async function HomePage({
                 </Link>
               </Button>
               <Button asChild variant="brand-outline" size="cta">
-                <a href={`mailto:${CONTACT_EMAIL}`}>
+                <a href={`mailto:${contactEmail}`}>
                   <Mail aria-hidden />
-                  {CONTACT_EMAIL}
+                  {contactEmail}
                 </a>
               </Button>
             </div>

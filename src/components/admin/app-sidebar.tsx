@@ -7,12 +7,14 @@ import {
   Activity,
   BookOpen,
   Building2,
+  ClipboardList,
   Images,
   LayoutDashboard,
   LogOut,
   Mail,
   Newspaper,
   Puzzle,
+  Settings,
   Users,
   UsersRound,
   type LucideIcon,
@@ -53,6 +55,7 @@ function sectionsForRole(role: AuthUser["role"]): NavSection[] {
         { title: "Articles", url: "/admin/articles", icon: Newspaper },
         { title: "Brands", url: "/admin/chapters", icon: Puzzle },
         { title: "Clients", url: "/admin/clients", icon: Building2 },
+        { title: "Site Settings", url: "/admin/settings", icon: Settings },
         ...(isSuper
           ? [{ title: "Team", url: "/admin/team", icon: Users }]
           : []),
@@ -60,7 +63,10 @@ function sectionsForRole(role: AuthUser["role"]): NavSection[] {
     },
     {
       label: "Inbox",
-      items: [{ title: "Leads", url: "/admin/leads", icon: Mail }],
+      items: [
+        { title: "Leads", url: "/admin/leads", icon: Mail },
+        { title: "Lead types", url: "/admin/lead-types", icon: ClipboardList },
+      ],
     },
     {
       label: "Library",
@@ -86,7 +92,15 @@ function sectionsForRole(role: AuthUser["role"]): NavSection[] {
 const ITEM_CLASS =
   "relative h-9 gap-2.5 rounded-lg px-2.5 text-[13px] font-medium text-sidebar-foreground/80 transition-colors hover:bg-white/10 hover:text-white data-active:bg-white/[0.13] data-active:font-semibold data-active:text-white data-active:shadow-[inset_2px_0_0_0_var(--sidebar-primary)] [&>svg]:size-4 [&>svg]:opacity-70 data-active:[&>svg]:text-[var(--sidebar-primary)] data-active:[&>svg]:opacity-100";
 
-function NavLink({ item, pathname }: { item: NavItem; pathname: string }) {
+function NavLink({
+  item,
+  pathname,
+  badge,
+}: {
+  item: NavItem;
+  pathname: string;
+  badge?: number;
+}) {
   const active =
     item.url === "/admin" ? pathname === "/admin" : pathname.startsWith(item.url);
   return (
@@ -97,16 +111,31 @@ function NavLink({ item, pathname }: { item: NavItem; pathname: string }) {
         tooltip={item.title}
         className={ITEM_CLASS}
       >
-        <Link href={item.url} aria-current={active ? "page" : undefined}>
+        <Link
+          href={item.url}
+          aria-current={active ? "page" : undefined}
+          aria-label={badge ? `${item.title}, ${badge} new` : undefined}
+        >
           <item.icon aria-hidden />
           <span>{item.title}</span>
+          {badge ? (
+            <span className="ml-auto rounded-full bg-sidebar-primary px-1.5 py-0.5 text-[10px] font-semibold leading-none text-sidebar-primary-foreground group-data-[collapsible=icon]:hidden">
+              {badge > 99 ? "99+" : badge}
+            </span>
+          ) : null}
         </Link>
       </SidebarMenuButton>
     </SidebarMenuItem>
   );
 }
 
-export function AppSidebar({ user }: { user: AuthUser }) {
+export function AppSidebar({
+  user,
+  newLeads = 0,
+}: {
+  user: AuthUser;
+  newLeads?: number;
+}) {
   const pathname = usePathname() ?? "";
   const sections = sectionsForRole(user.role);
   const displayName = user.name?.trim() || user.email.split("@")[0];
@@ -160,7 +189,12 @@ export function AppSidebar({ user }: { user: AuthUser }) {
             <SidebarGroupContent>
               <SidebarMenu>
                 {section.items.map((item) => (
-                  <NavLink key={item.url} item={item} pathname={pathname} />
+                  <NavLink
+                    key={item.url}
+                    item={item}
+                    pathname={pathname}
+                    badge={item.url === "/admin/leads" ? newLeads : undefined}
+                  />
                 ))}
               </SidebarMenu>
             </SidebarGroupContent>

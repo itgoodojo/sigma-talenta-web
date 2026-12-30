@@ -6,14 +6,13 @@ import { JsonLd } from "@/components/json-ld";
 import { ContactForm } from "@/components/contact-form";
 import { getDictionary } from "@/i18n";
 import { isLocale, type Locale } from "@/i18n/config";
+import { getPublicList } from "@/lib/api";
+import type { ContactLeadType, ContactUtm } from "@/lib/lead-types";
+import { getSiteSettings, siteAddress } from "@/lib/site-settings";
 import { buildLocalizedMetadata } from "@/lib/seo";
 import { breadcrumbSchema } from "@/lib/schema";
 import { SITE_URL } from "@/lib/env";
 import { SloganLine } from "@/components/layout/slogan";
-
-const CONTACT_EMAIL = "solutions@sigma-talenta.com";
-const CONTACT_PHONE_DISPLAY = "0817-7080-9009";
-const CONTACT_PHONE_TEL = "+628****9009";
 
 export async function generateMetadata({
   params,
@@ -33,14 +32,48 @@ export async function generateMetadata({
 
 export default async function ContactPage({
   params,
+  searchParams,
 }: {
   params: Promise<{ locale: string }>;
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   const { locale: localeParam } = await params;
   if (!isLocale(localeParam)) notFound();
   const locale = localeParam as Locale;
   const dict = getDictionary(locale);
   const t = dict.contact;
+  const sp = await searchParams;
+
+  const utm: ContactUtm = {};
+  for (const key of ["source", "medium", "campaign", "content", "term"] as const) {
+    const value = sp[`utm_${key}`];
+    if (typeof value === "string" && value.trim() !== "") utm[key] = value.trim();
+  }
+
+  let leadTypes: ContactLeadType[] = [];
+  try {
+    const { items } = await getPublicList<ContactLeadType>("/lead-types", {
+      tags: ["lead-types"],
+    });
+    if (items.length > 0) {
+      leadTypes = items.map((type) => ({
+        id: type.id,
+        code: type.code,
+        name: type.name,
+        description: type.description,
+        fieldSchema: type.fieldSchema,
+      }));
+    }
+  } catch {
+    // Public API unavailable: ContactForm falls back to GENERAL_CONTACT.
+    leadTypes = [];
+  }
+
+  const settings = await getSiteSettings();
+  const contactEmail = settings.contactEmail;
+  const contactPhoneDisplay = settings.contactPhone;
+  const contactPhoneTel = settings.contactPhoneTel;
+  const contactAddress = siteAddress(settings, locale);
 
   return (
     <>
@@ -81,7 +114,7 @@ export default async function ContactPage({
                   {t.addressLabel}
                 </p>
                 <p className="mt-1.5 text-sm leading-relaxed text-foreground/85">
-                  {dict.footer.address}
+                  {contactAddress}
                 </p>
               </li>
               <li className="flex flex-col items-center rounded-2xl border border-border bg-card p-5">
@@ -92,10 +125,10 @@ export default async function ContactPage({
                   {t.emailLabel}
                 </p>
                 <a
-                  href={`mailto:${CONTACT_EMAIL}`}
+                  href={`mailto:${contactEmail}`}
                   className="mt-1.5 break-all text-sm text-foreground/85 transition-colors hover:text-brand-deep"
                 >
-                  {CONTACT_EMAIL}
+                  {contactEmail}
                 </a>
               </li>
               <li className="flex flex-col items-center rounded-2xl border border-border bg-card p-5">
@@ -106,10 +139,10 @@ export default async function ContactPage({
                   {t.phoneLabel}
                 </p>
                 <a
-                  href={`tel:${CONTACT_PHONE_TEL}`}
+                  href={`tel:${contactPhoneTel}`}
                   className="mt-1.5 text-sm text-foreground/85 transition-colors hover:text-brand-deep"
                 >
-                  {CONTACT_PHONE_DISPLAY}
+                  {contactPhoneDisplay}
                 </a>
               </li>
             </ul>
@@ -119,7 +152,11 @@ export default async function ContactPage({
           </div>
 
           <div className="mx-auto mt-10 max-w-2xl">
-            <ContactForm sourceUrl={`${SITE_URL}/${locale}/contact`} />
+            <ContactForm
+              sourceUrl={`${SITE_URL}/${locale}/contact`}
+              leadTypes={leadTypes}
+              utm={utm}
+            />
           </div>
         </Container>
       </section>

@@ -45,7 +45,7 @@ export default async function AdminDashboard() {
   const [statsResult, leadsResult, articlesResult, clientsResult, teamResult] =
     await Promise.allSettled([
       apiFetch<AdminStats>(`/admin/stats${isSuper ? "?all=true" : ""}`),
-      apiFetchList<Lead>("/admin/leads?limit=4"),
+      apiFetchList<Lead>(`/admin/leads?limit=4${isSuper ? "&all=true" : ""}`),
       apiFetchList<Article>(`/admin/articles?limit=4${isSuper ? "&all=true" : ""}`),
       apiFetchList<Client>(`/admin/clients?limit=1${isSuper ? "&all=true" : ""}`),
       isSuper
@@ -86,7 +86,9 @@ export default async function AdminDashboard() {
     {
       title: "New leads",
       value: stats ? stats.leads.NEW : null,
-      sub: stats ? `${stats.leads.total} messages in total` : "Unavailable",
+      sub: stats
+        ? `${stats.leads.total} total · ${stats.leads.overdueFollowUps ?? 0} overdue`
+        : "Unavailable",
       href: "/admin/leads?status=NEW",
       icon: Mail,
     },
@@ -199,6 +201,49 @@ export default async function AdminDashboard() {
           </Link>
         ))}
       </div>
+
+      {/* Lead pipeline snapshot */}
+      {stats?.leads.byStatus ? (
+        <section className="mt-6 rounded-2xl border border-border bg-card p-4 shadow-[0_1px_2px_rgba(18,51,44,0.04)]">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 className="font-heading text-sm font-semibold text-ink">Lead pipeline</h2>
+            <span className="text-xs text-muted-foreground">
+              {stats.leads.newThisWeek ?? 0} new this week ·{" "}
+              {stats.leads.withoutOwner ?? 0} without owner ·{" "}
+              <Link
+                href="/admin/leads/board?view=overdue"
+                className="font-medium text-destructive hover:underline"
+              >
+                {stats.leads.overdueFollowUps ?? 0} overdue follow-up
+              </Link>
+            </span>
+          </div>
+          <div className="mt-3 flex flex-wrap gap-2">
+            {(
+              [
+                "NEW",
+                "CONTACTED",
+                "QUALIFIED",
+                "PROPOSAL",
+                "CLOSED",
+                "LOST",
+                "SPAM",
+              ] as const
+            ).map((status) => (
+              <Link
+                key={status}
+                href={`/admin/leads?status=${status}`}
+                className="inline-flex items-center gap-2 rounded-full border border-border/70 bg-background/60 px-3 py-1.5 text-xs font-medium text-foreground/80 transition-colors hover:border-brand/50 hover:text-foreground"
+              >
+                <StatusBadge status={status} />
+                <span className="font-semibold tabular-nums">
+                  {stats.leads.byStatus?.[status] ?? 0}
+                </span>
+              </Link>
+            ))}
+          </div>
+        </section>
+      ) : null}
 
       {/* Recent articles + leads */}
       <div className="mt-6 grid gap-6 lg:grid-cols-3">

@@ -1,19 +1,36 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, Mail, MessageSquare, Phone } from "lucide-react";
+import {
+  ArrowLeft,
+  Clock,
+  Mail,
+  MessageSquare,
+  Phone,
+  UserRound,
+} from "lucide-react";
 import { apiFetch, ApiRequestError } from "@/lib/api";
 import { formatDateTime } from "@/lib/admin";
 import { getSession } from "@/lib/auth";
-import type { Lead } from "@/lib/types";
+import type { Lead, LeadOwnerRef, LeadPriority } from "@/lib/types";
 import { deleteLead } from "@/actions/admin-leads";
 import { LeadStatusForm } from "@/components/admin/lead-status-form";
+import { LeadActivityForm } from "@/components/admin/lead-activity-form";
+import { LeadQuickActions } from "@/components/admin/lead-quick-actions";
+import { LeadTimeline } from "@/components/admin/lead-timeline";
 import { StatusBadge } from "@/components/admin/status-badge";
 import { DeleteButton } from "@/components/admin/delete-button";
 import { Button } from "@/components/ui/button";
 
 export const metadata: Metadata = {
   title: "Lead",
+};
+
+const PRIORITY_STYLE: Record<LeadPriority, string> = {
+  LOW: "bg-muted text-muted-foreground",
+  NORMAL: "bg-muted text-foreground/75",
+  HIGH: "bg-amber-500/10 text-amber-800 dark:text-amber-300",
+  URGENT: "bg-destructive/10 text-destructive",
 };
 
 function waLink(phone: string): string {
@@ -40,12 +57,19 @@ export default async function AdminLeadDetailPage({
     throw e;
   }
   const user = await getSession();
+  const owners = await apiFetch<LeadOwnerRef[]>("/admin/leads/assignable-owners").catch(
+    () => [] as LeadOwnerRef[],
+  );
   const details = Object.entries(lead.details ?? {}).filter(
     ([, value]) => value !== null && value !== undefined && value !== "",
   );
+  const tracking = Object.entries(lead.tracking ?? {}).filter(
+    ([, value]) => typeof value === "string" && value.trim() !== "",
+  );
+  const activities = lead.activities ?? [];
 
   return (
-    <div className="mx-auto max-w-4xl">
+    <div className="mx-auto max-w-6xl">
       <div className="flex flex-wrap items-center gap-3">
         <Link
           href="/admin/leads"
@@ -60,9 +84,17 @@ export default async function AdminLeadDetailPage({
           </h1>
           <p className="mt-0.5 text-xs text-muted-foreground">
             {lead.leadType?.name ?? "Lead"} · received {formatDateTime(lead.createdAt)}
+            {lead.owner ? ` · owner ${lead.owner.name}` : " · unassigned"}
           </p>
         </div>
-        <StatusBadge status={lead.status} />
+        <div className="flex flex-wrap items-center gap-2">
+          <span
+            className={`inline-flex h-5 items-center rounded-full px-2 text-[11px] font-semibold uppercase tracking-wide ${PRIORITY_STYLE[lead.priority] ?? PRIORITY_STYLE.NORMAL}`}
+          >
+            {lead.priority}
+          </span>
+          <StatusBadge status={lead.status} />
+        </div>
       </div>
 
       {sp.saved === "1" && (
@@ -75,7 +107,7 @@ export default async function AdminLeadDetailPage({
       )}
 
       <div className="mt-6 grid gap-5 lg:grid-cols-[1.1fr_0.9fr]">
-        <div className="space-y-5">
+        <div className="min-w-0 space-y-5">
           <section className="rounded-2xl border border-border bg-card p-5 sm:p-6">
             <h2 className="font-heading text-base font-semibold text-ink">Contact</h2>
             <dl className="mt-4 space-y-3 text-sm">
@@ -113,6 +145,7 @@ export default async function AdminLeadDetailPage({
                   </dd>
                 </div>
               </div>
+
               {details.length > 0 && (
                 <div className="border-t border-border/70 pt-3">
                   <dt className="text-xs text-muted-foreground">Form answers</dt>
@@ -130,6 +163,56 @@ export default async function AdminLeadDetailPage({
                   </dd>
                 </div>
               )}
+
+              {tracking.length > 0 && (
+                <div className="border-t border-border/70 pt-3">
+                  <dt className="text-xs text-muted-foreground">Campaign / UTM</dt>
+                  <dd className="mt-2 grid gap-2">
+                    {tracking.map(([key, value]) => (
+                      <div key={key} className="flex gap-2 text-sm">
+                        <span className="w-28 shrink-0 font-mono text-xs uppercase tracking-wide text-muted-foreground">
+                          utm_{key}
+                        </span>
+                        <span className="min-w-0 break-all text-foreground">
+                          {String(value)}
+                        </span>
+                      </div>
+                    ))}
+                  </dd>
+                </div>
+              )}
+
+              <div className="grid gap-2 border-t border-border/70 pt-3 text-xs text-muted-foreground sm:grid-cols-2">
+                <div className="flex items-center gap-1.5">
+                  <Clock aria-hidden className="size-3.5" />
+                  First response:{" "}
+                  <span className="text-foreground/80">
+                    {formatDateTime(lead.firstResponseAt)}
+                  </span>
+                </div>
+                <div className="flex items-center gap-1.5">
+                  <Clock aria-hidden className="size-3.5" />
+                  Last contacted:{" "}
+                  <span className="text-foreground/80">
+                    {formatDateTime(lead.lastContactedAt)}
+                  </span>
+                </div>
+                <div className="flex items-center gap-1.5">
+                  <Clock aria-hidden className="size-3.5" />
+                  Follow-up:{" "}
+                  <span className="text-foreground/80">
+                    {formatDateTime(lead.followUpAt)}
+                  </span>
+                </div>
+                <div className="flex items-center gap-1.5">
+                  <UserRound aria-hidden className="size-3.5" />
+                  Consent:{" "}
+                  <span className="text-foreground/80">
+                    {lead.consentAt ? formatDateTime(lead.consentAt) : "—"}
+                  </span>
+                </div>
+              </div>
+
               {lead.sourceUrl && (
                 <div className="border-t border-border/70 pt-3">
                   <dt className="text-xs text-muted-foreground">Sent from</dt>
@@ -144,17 +227,44 @@ export default async function AdminLeadDetailPage({
               <MessageSquare aria-hidden className="size-4 text-brand" />
               Message
             </h2>
-            <p className="mt-3 whitespace-pre-line text-sm leading-relaxed text-foreground/80">
+            <p className="mt-3 whitespace-pre-line break-words text-sm leading-relaxed text-foreground/80">
               {lead.message || "—"}
             </p>
           </section>
+
+          <section className="rounded-2xl border border-border bg-card p-5 sm:p-6">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h2 className="font-heading text-base font-semibold text-ink">
+                Activity timeline
+              </h2>
+              <span className="text-xs text-muted-foreground">
+                {activities.length} {activities.length === 1 ? "entry" : "entries"}
+              </span>
+            </div>
+            <div className="mt-4">
+              <LeadActivityForm leadId={lead.id} />
+            </div>
+            <div className="mt-4">
+              <LeadTimeline activities={activities} />
+            </div>
+          </section>
         </div>
 
-        <aside className="space-y-5">
+        <aside className="min-w-0 space-y-5">
           <section className="rounded-2xl border border-border bg-card p-5 sm:p-6">
             <h2 className="font-heading text-base font-semibold text-ink">Follow-up</h2>
             <div className="mt-4">
-              <LeadStatusForm lead={lead} />
+              <LeadStatusForm lead={lead} owners={owners} />
+            </div>
+          </section>
+
+          <section className="rounded-2xl border border-border bg-card p-5 sm:p-6">
+            <h2 className="font-heading text-base font-semibold text-ink">Quick actions</h2>
+            <p className="mt-1 text-xs leading-5 text-muted-foreground">
+              Open WhatsApp/email with a ready message, or copy the template.
+            </p>
+            <div className="mt-4">
+              <LeadQuickActions lead={lead} />
             </div>
           </section>
 

@@ -15,6 +15,7 @@ import {
   formatArticleDate,
   loadBlogArticle,
   localizeArticle,
+  localizeArticleSeo,
 } from "@/lib/articles";
 import { articleBodyHtml } from "@/lib/article-html";
 import { CHAPTER_NAMES, chapterLogo, type ChapterSlug } from "@/lib/chapters";
@@ -35,16 +36,15 @@ export async function generateMetadata({
   if (!isLocale(locale)) return {};
   const article = await loadBlogArticle(slug);
   if (!article) return {};
-  const copy = localizeArticle(article, locale);
-  const description = copy.excerpt || copy.title;
-  const cover = article.coverImage ? absoluteUrl(mediaUrl(article.coverImage)) : undefined;
+  const seo = localizeArticleSeo(article, locale);
+  const image = seo.ogImage ? absoluteUrl(mediaUrl(seo.ogImage)) : undefined;
   return buildLocalizedMetadata({
     locale,
     path: `/blog/${article.slug}`,
-    title: copy.title,
-    description,
+    title: seo.metaTitle,
+    description: seo.metaDescription,
     type: "article",
-    image: cover,
+    image,
   });
 }
 
@@ -66,6 +66,7 @@ export default async function BlogArticlePage({
   if (!article) notFound();
 
   const copy = localizeArticle(article, locale);
+  const seo = localizeArticleSeo(article, locale);
   const bodyHtml = articleBodyHtml(copy.content);
   const brand = articleBrand(article);
   const brandName = articleBrandName(brand.slug, brand.name);
@@ -77,12 +78,12 @@ export default async function BlogArticlePage({
   const postingSchema = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
-    headline: copy.title,
-    description: copy.excerpt || copy.title,
+    headline: seo.metaTitle,
+    description: seo.metaDescription,
     inLanguage: locale,
     datePublished: article.publishedAt ?? undefined,
     dateModified: article.updatedAt,
-    image: article.coverImage ? absoluteUrl(mediaUrl(article.coverImage)) : undefined,
+    image: seo.ogImage ? absoluteUrl(mediaUrl(seo.ogImage)) : undefined,
     author: article.author?.name
       ? { "@type": "Person", name: article.author.name }
       : { "@type": "Organization", name: brandName, "@id": ORGANIZATION_ID },

@@ -4,9 +4,12 @@ import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { apiFetch, apiUpload, ApiRequestError } from "@/lib/api";
 import { actionMessage } from "@/lib/errors";
+import { optStr, str } from "@/lib/form";
 import type { Media } from "@/lib/types";
 
 export type MediaFormState = { error?: string; ok?: boolean };
+
+export type MediaMetadataState = { error?: string; ok?: boolean; media?: Media };
 
 export type LibraryUploadResult = { url?: string; error?: string };
 
@@ -57,6 +60,52 @@ export async function uploadMedia(
   revalidatePath("/admin/media");
   revalidatePath("/admin");
   redirect("/admin/media?saved=1");
+}
+
+function parseTags(raw: string): string[] {
+  const seen = new Set<string>();
+  const tags: string[] = [];
+  for (const part of raw.split(",")) {
+    const tag = part.trim();
+    if (!tag) continue;
+    const key = tag.toLowerCase();
+    if (seen.has(key)) continue;
+    seen.add(key);
+    tags.push(tag);
+  }
+  return tags;
+}
+
+export async function updateMediaMetadata(
+  id: string,
+  _prev: MediaMetadataState,
+  formData: FormData,
+): Promise<MediaMetadataState> {
+  const altText = optStr(formData, "altText");
+  const folder = str(formData, "folder").trim();
+  const tags = parseTags(str(formData, "tags"));
+
+  if (!folder) return { error: "Folder is required." };
+  if (folder.length > 100) return { error: "Folder must be at most 100 characters." };
+  if (altText && altText.length > 255) {
+    return { error: "Alt text must be at most 255 characters." };
+  }
+  if (tags.length > 10) return { error: "Maximum 10 tags." };
+  if (tags.some((tag) => tag.length > 30)) {
+    return { error: "Each tag must be at most 30 characters." };
+  }
+
+  let media: Media;
+  try {
+    media = await apiFetch<Media>(`/admin/media/${id}`, {
+      method: "PATCH",
+      body: JSON.stringify({ altText: altText ?? null, folder, tags }),
+    });
+  } catch (e) {
+    return { error: actionMessage(e) };
+  }
+  revalidatePath("/admin/media");
+  return { ok: true, media };
 }
 
 export async function deleteMedia(id: string) {

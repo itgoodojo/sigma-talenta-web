@@ -1,4 +1,5 @@
 import { ApiRequestError, getPublic, getPublicList } from "@/lib/api";
+import { API_URL, PRODUCT_CODE } from "@/lib/env";
 import { localePath, type Locale } from "@/i18n/config";
 import { CHAPTER_NAMES, chapterSlugForProductCode, type ChapterSlug } from "@/lib/chapters";
 import type { Article } from "@/lib/types";
@@ -42,6 +43,89 @@ export interface LocalizedArticle {
   title: string;
   excerpt: string | null;
   content: string | null;
+}
+
+/**
+ * Scheduled = PUBLISHED with a future published_at. Such articles stay in the
+ * admin (with a Scheduled badge) but are hidden from public list/detail until due.
+ */
+export function isScheduledArticle(
+  article: Pick<Article, "status" | "publishedAt">,
+): boolean {
+  if (article.status !== "PUBLISHED" || !article.publishedAt) return false;
+  const time = new Date(article.publishedAt).getTime();
+  return !Number.isNaN(time) && time > Date.now();
+}
+
+/**
+ * Preview fetch: bypasses the ISR cache and works for drafts/archived/scheduled
+ * articles through their opaque preview token.
+ */
+export async function loadPreviewArticle(token: string): Promise<Article | null> {
+  try {
+    const res = await fetch(
+      `${API_URL}/api/public/articles/preview/${encodeURIComponent(token)}`,
+      { headers: { "X-Product": PRODUCT_CODE }, cache: "no-store" },
+    );
+    if (res.status === 404) return null;
+    if (!res.ok) {
+      console.error(`Failed to load preview "${token}": API ${res.status}`);
+      return null;
+    }
+    const body = (await res.json()) as { data?: Article };
+    return body.data ?? null;
+  } catch (err) {
+    console.error(`Failed to load preview "${token}":`, err);
+    return null;
+  }
+}
+
+export interface LocalizedArticleSeo {
+  metaTitle: string;
+  metaDescription: string;
+  ogImage: string | null;
+}
+
+/**
+ * SEO metadata for a locale: ID SEO → EN SEO → localized title/excerpt.
+ * OG image prefers the explicit ogImage field, then the cover image.
+ */
+export function localizeArticleSeo(
+  article: Pick<
+    Article,
+    | "title"
+    | "titleId"
+    | "excerpt"
+    | "excerptId"
+    | "content"
+    | "contentId"
+    | "seoTitle"
+    | "seoTitleId"
+    | "seoDescription"
+    | "seoDescriptionId"
+    | "ogImage"
+    | "coverImage"
+  >,
+  locale: Locale,
+): LocalizedArticleSeo {
+  const copy = localizeArticle(article, locale);
+  const seoTitleEn = article.seoTitle?.trim() || null;
+  const seoTitleId = article.seoTitleId?.trim() || null;
+  const seoDescriptionEn = article.seoDescription?.trim() || null;
+  const seoDescriptionId = article.seoDescriptionId?.trim() || null;
+  const metaTitle =
+    (locale === "id" ? (seoTitleId ?? seoTitleEn) : seoTitleEn) || copy.title;
+  const metaDescription =
+    (locale === "id"
+      ? (seoDescriptionId ?? seoDescriptionEn)
+      : seoDescriptionEn) ||
+    copy.excerpt ||
+    copy.title;
+  return {
+    metaTitle,
+    metaDescription,
+    ogImage: article.ogImage?.trim() || article.coverImage || null,
+  };
 }
 
 /**

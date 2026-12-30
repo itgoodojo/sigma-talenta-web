@@ -13,13 +13,12 @@ import { breadcrumbSchema } from "@/lib/schema";
 import { FALLBACK_TEAM, type TeamMemberTile } from "@/content/team";
 import { getPublicList } from "@/lib/api";
 import { mediaUrl } from "@/lib/media";
+import { getSiteSettings } from "@/lib/site-settings";
 import type { TeamMember } from "@/lib/types";
 import { SloganLine } from "@/components/layout/slogan";
 import { AboutStory } from "@/components/lottie/about-story";
 import { AboutValues } from "@/components/lottie/about-values";
 import { GroupNetwork } from "@/components/lottie/group-network";
-
-const CONTACT_EMAIL = "solutions@sigma-talenta.com";
 
 function initials(name: string): string {
   return name
@@ -77,7 +76,8 @@ export default async function AboutPage({
   if (!isLocale(localeParam)) notFound();
   const locale = localeParam as Locale;
   const dict = getDictionary(locale);
-  const teamMembers = await loadTeam();
+  const [teamMembers, settings] = await Promise.all([loadTeam(), getSiteSettings()]);
+  const contactEmail = settings.contactEmail;
   const { eyebrow, title, lead, story, values, team, cta } = dict.about;
 
   return (
@@ -220,9 +220,9 @@ export default async function AboutPage({
                 </Link>
               </Button>
               <Button asChild variant="brand-outline" size="cta">
-                <a href={`mailto:${CONTACT_EMAIL}`}>
+                <a href={`mailto:${contactEmail}`}>
                   <Mail aria-hidden />
-                  {CONTACT_EMAIL}
+                  {contactEmail}
                 </a>
               </Button>
             </div>

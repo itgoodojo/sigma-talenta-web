@@ -199,6 +199,8 @@
     "form": {
       "title": "Kirim pesan",
       "lead": "Kolom bertanda * wajib diisi.",
+      "leadType": "Jenis permintaan",
+      "selectPlaceholder": "Pilih salah satu",
       "name": "Nama lengkap",
       "email": "Email",
       "whatsapp": "Nomor WhatsApp",
@@ -213,6 +215,9 @@
       },
       "message": "Pesan",
       "messageHint": "Beberapa baris tentang bisnis Anda dan kebutuhan Anda.",
+      "consentBefore": "Saya setuju dihubungi Sigma Talenta Group mengenai permintaan ini dan telah membaca",
+      "consentLink": "Kebijakan Privasi",
+      "consentAfter": ".",
       "submit": "Kirim pesan",
       "submitting": "Mengirim…",
       "successTitle": "Pesan diterima",

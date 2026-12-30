@@ -199,6 +199,8 @@
     "form": {
       "title": "Send a message",
       "lead": "Fields marked * are required.",
+      "leadType": "Inquiry type",
+      "selectPlaceholder": "Select an option",
       "name": "Full name",
       "email": "Email",
       "whatsapp": "WhatsApp number",
@@ -213,6 +215,9 @@
       },
       "message": "Message",
       "messageHint": "A few lines about your business and what you need.",
+      "consentBefore": "I agree to be contacted by Sigma Talenta Group about this enquiry and have read the",
+      "consentLink": "Privacy Policy",
+      "consentAfter": ".",
       "submit": "Send message",
       "submitting": "Sending…",
       "successTitle": "Message received",

@@ -1,7 +1,7 @@
 {
   "updated": "Desember 2026",
   "title": "Panduan Admin Sigma Talenta",
-  "intro": "Semua yang perlu kamu ketahui untuk mengelola sigma-talenta.com — mulai dari Dashboard, artikel blog, brand, klien, tim, lead, media, pengguna, sampai ganti password. Termasuk alur kerja, dampak perubahan, dan mode terang/gelap console.",
+  "intro": "Semua yang perlu kamu ketahui untuk mengelola sigma-talenta.com — mulai dari Dashboard, artikel blog, brand, klien, site settings, tim, lead, lead types, media, pengguna, sampai ganti password. Termasuk alur kerja, dampak perubahan, dan mode terang/gelap console.",
   "sections": [
     {
       "id": "dashboard",
@@ -105,8 +105,20 @@
           "text": "blok teks, klik ikon link, isi URL (tanpa https pun akan dilengkapi otomatis), lalu Apply link. Kosongkan URL atau klik Remove link untuk melepas link."
         },
         {
-          "label": "Status publikasi",
-          "text": "Draft = tersembunyi; Published = tampil di /en/blog & /id/blog beserta halaman detail; Archived = disembunyikan tetapi disimpan. Publikasi pertama mengisi tanggal terbit otomatis."
+          "label": "Status & jadwal publikasi",
+          "text": "Draft = tersembunyi; Published = tampil di /en/blog & /id/blog beserta halaman detail; Published dengan Publish time (WIB) di masa depan = Scheduled (tetap tersembunyi dari publik sampai waktunya tiba); Archived = disembunyikan tetapi disimpan."
+        },
+        {
+          "label": "SEO & social sharing",
+          "text": "opsional: Meta title EN/ID (maks 255), Meta description EN/ID (maks 1000), dan Social share image (OG) lewat Media library. Field kosong memakai fallback judul/excerpt artikel; SEO Indonesia kosong memakai SEO English dulu baru judul/excerpt Indonesia. Nilai ini dipakai di <title>, meta description, Open Graph, Twitter card, dan JSON-LD BlogPosting."
+        },
+        {
+          "label": "Preview draft",
+          "text": "tombol Preview draft di halaman edit membuat token preview rahasia lalu membuka /en/blog/preview/<token>. Link preview bekerja untuk Draft, Archived, dan Scheduled, ditandai noindex/nofollow, dan boleh dibagikan ke reviewer sebelum terbit."
+        },
+        {
+          "label": "Revision history",
+          "text": "setiap Save article menyimpan snapshot versi sebelumnya (judul, slug, excerpt, konten, status, jadwal, SEO, OG) beserta editor dan waktunya; 20 revisi terakhir disimpan per artikel. Di halaman edit, panel Revision history menampilkan daftar revisi; klik Restore lalu Confirm restore untuk mengembalikan versi lama. Konten saat ini otomatis disimpan sebagai revisi baru lebih dulu, jadi restore selalu bisa dibatalkan."
         },
         {
           "label": "Satu artikel, dua bahasa",
@@ -135,7 +147,7 @@
         {
           "tone": "warning",
           "title": "Artikel Published tidak muncul di blog?",
-          "text": "Pastikan Status = Published dan brand sudah benar. Simpan ulang dari admin untuk memicu refresh halaman publik; perubahan di luar admin bisa tampil paling lambat sekitar 60 detik."
+          "text": "Pastikan Status = Published, brand sudah benar, dan Publish time (WIB) tidak berada di masa depan. Artikel dengan jadwal masa depan berlabel Scheduled di daftar admin dan sengaja disembunyikan dari publik sampai waktunya tiba; gunakan Preview draft untuk mengeceknya lebih dulu."
         }
       ],
       "shortTitle": "Articles",
@@ -157,6 +169,25 @@
             "Ubah Status ke Archived",
             "Save → artikel hilang dari situs publik"
           ]
+        },
+        {
+          "name": "Jadwalkan artikel + preview",
+          "steps": [
+            "Buka artikel → Publishing",
+            "Status Published + isi Publish time (WIB) di masa depan",
+            "Klik Preview draft untuk membuka link noindex",
+            "Save article → badge Scheduled muncul di daftar admin",
+            "Publikasi otomatis mengikuti Publish time (WIB)"
+          ]
+        },
+        {
+          "name": "Kembalikan ke versi sebelumnya (restore)",
+          "steps": [
+            "Buka artikel → panel Revision history di bawah form",
+            "Pilih revisi lama → klik Restore",
+            "Klik Confirm restore (versi saat ini otomatis disimpan dulu sebagai revisi baru)",
+            "Form & halaman publik langsung memakai isi versi lama"
+          ]
         }
       ],
       "impact": [
@@ -175,6 +206,22 @@
         {
           "action": "Isi field Bahasa Indonesia",
           "result": "Pengunjung /id melihat versi Indonesia; field yang kosong memakai versi English."
+        },
+        {
+          "action": "Isi Publish time (WIB) di masa depan",
+          "result": "Artikel berstatus Scheduled: tidak tampil di /en/blog, /id/blog, maupun URL artikel publik sampai waktu terbit tiba; tetap bisa dibuka lewat link Preview draft."
+        },
+        {
+          "action": "Isi Meta title/description/OG",
+          "result": "Dipakai di <title>, meta description, Open Graph/Twitter, dan JSON-LD BlogPosting; field kosong memakai fallback judul, excerpt, cover image, lalu OG card otomatis."
+        },
+        {
+          "action": "Save artikel (update)",
+          "result": "Versi sebelumnya otomatis masuk Revision history (maksimal 20 revisi terakhir per artikel); revisi yang lebih lama dibersihkan otomatis."
+        },
+        {
+          "action": "Restore revisi lama",
+          "result": "Isi artikel kembali ke snapshot lama (termasuk slug, status, jadwal, SEO, OG); kondisi sebelum restore disimpan sebagai revisi baru, halaman admin & publik di-refresh, dan audit mencatat restorasi."
         },
         {
           "action": "Ganti slug",
@@ -330,6 +377,70 @@
       ]
     },
     {
+      "id": "settings",
+      "title": "Site Settings — Kontak & Sosial",
+      "icon": "settings",
+      "path": "/admin/settings",
+      "summary": "Atur email, telepon, alamat dwibahasa, dan social links yang tampil di situs publik dan JSON-LD.",
+      "bullets": [
+        {
+          "label": "Kontak & alamat",
+          "text": "email, telepon (nomor tampil; link tel: otomatis), alamat English, dan alamat Bahasa Indonesia. Dipakai di halaman Contact, footer, CTA About/Home/brand, dan Organization JSON-LD."
+        },
+        {
+          "label": "Social links",
+          "text": "maksimal 10 tautan {label, URL http/https}; tampil di footer dan masuk sebagai sameAs di JSON-LD Organization."
+        },
+        {
+          "label": "Fallback",
+          "text": "field yang dikosongkan memakai nilai bawaan lama (email solutions@sigma-talenta.com, telepon 0817-7080-9009, alamat Bintaro). Jika API mati, situs tetap menampilkan fallback tersebut."
+        },
+        {
+          "label": "Scope",
+          "text": "Brand Admin hanya mengubah pengaturan produknya sendiri; Super Admin memakai brand dari X-Product (portal MAIN). Setiap simpan tercatat di audit (UPDATE SiteSetting) dan me-revalidate halaman publik + JSON-LD."
+        }
+      ],
+      "callouts": [
+        {
+          "tone": "tip",
+          "title": "Langsung tampil setelah simpan",
+          "text": "Setelah Save settings, halaman publik (EN/ID, Contact, About, brand) dan JSON-LD di-refresh otomatis; tidak perlu rebuild."
+        },
+        {
+          "tone": "warning",
+          "title": "Kosongkan untuk fallback",
+          "text": "Jangan menghapus field hanya untuk mencoba-coba — nilai kosong kembali ke fallback bawaan, bukan kosong di halaman publik."
+        }
+      ],
+      "shortTitle": "Site Settings",
+      "flows": [
+        {
+          "name": "Ubah kontak publik",
+          "steps": [
+            "Portal → Site Settings",
+            "Ubah email/telepon/alamat EN-ID",
+            "Tambah/ubah social links bila perlu",
+            "Save settings",
+            "Cek /en/contact, /id/contact, footer & JSON-LD"
+          ]
+        }
+      ],
+      "impact": [
+        {
+          "action": "Ubah email/telepon",
+          "result": "Berubah di halaman Contact, footer, CTA About/Home/brand, dan JSON-LD Organization setelah revalidate."
+        },
+        {
+          "action": "Ubah alamat EN/ID",
+          "result": "Alamat EN dipakai di /en dan JSON-LD EN; alamat ID dipakai di /id dan JSON-LD ID."
+        },
+        {
+          "action": "Ubah social links",
+          "result": "Link tampil di footer dan URL-nya masuk sameAs JSON-LD Organization."
+        }
+      ]
+    },
+    {
       "id": "team",
       "title": "Team — Our Team",
       "icon": "team",
@@ -398,23 +509,23 @@
       "title": "Leads — Pesan Masuk",
       "icon": "leads",
       "path": "/admin/leads",
-      "summary": "Kotak masuk pesan dari formulir kontak sigma-talenta.com.",
+      "summary": "Kotak masuk pesan dari formulir kontak sigma-talenta.com dengan pipeline CRM internal.",
       "bullets": [
         {
           "label": "Daftar & filter",
-          "text": "cari nama/email/WhatsApp dan filter status (NEW, CONTACTED, QUALIFIED, CLOSED, SPAM). Klik baris untuk membuka detail."
+          "text": "cari nama/email/WhatsApp/isi pesan; filter status pipeline (NEW, CONTACTED, QUALIFIED, PROPOSAL, CLOSED, LOST, SPAM), prioritas, owner, jenis tipe, tanggal, dan brand (Super Admin). Tombol Export CSV dan Board/Overdue tersedia."
         },
         {
           "label": "Detail lead",
-          "text": "lihat kontak, pesan, dan halaman sumber; ubah Status dan isi Admin note internal."
+          "text": "panel kontak + jawaban form + UTM/consent; ubah status, owner, prioritas, tags, follow-up (WIB), dan tambah catatan; timeline aktivitas (note/call/email/WhatsApp/task) dan quick action WhatsApp/email."
         },
         {
-          "label": "Admin note bersifat internal",
-          "text": "catatan ini tidak pernah ditampilkan ke pengunjung."
+          "label": "Board & overdue",
+          "text": "Board Kanban 6 kolom (NEW→LOST) dengan drag/drop atau dropdown status (keyboard accessible); halaman Overdue menampilkan follow-up yang lewat tanggal pada status aktif. SPAM tidak tampil di board."
         },
         {
           "label": "Privasi",
-          "text": "data kontak bersifat privat untuk tim inti — jangan dibagikan ke luar."
+          "text": "data kontak bersifat privat untuk tim inti — jangan dibagikan ke luar; IP/user agent tidak pernah ditampilkan di response admin."
         }
       ],
       "callouts": [
@@ -453,6 +564,75 @@
       ]
     },
     {
+      "id": "lead-types",
+      "title": "Lead types — Form Builder",
+      "icon": "leadTypes",
+      "path": "/admin/lead-types",
+      "summary": "Kelola varian formulir kontak dan field-nya; tipe aktif otomatis muncul di halaman Contact publik.",
+      "bullets": [
+        {
+          "label": "Daftar",
+          "text": "kode unik (UPPER_SNAKE_CASE), nama, scope brand/Global, jumlah field, urutan, dan status ACTIVE/INACTIVE. PRODUCT_ADMIN hanya melihat tipe produknya + tipe Global (Global read-only); SUPER_ADMIN melihat semua brand."
+        },
+        {
+          "label": "Editor field",
+          "text": "tambah/urutkan/hapus field dengan key camelCase, label, tipe (short text, paragraph, dropdown, checkbox multi, checkbox, number), required, max length, min selections, dan options untuk dropdown/checkbox multi."
+        },
+        {
+          "label": "Preview",
+          "text": "panel kanan menampilkan pratinjau field yang akan dirender di formulir publik; core field (nama, email, WhatsApp, pesan) selalu ada."
+        },
+        {
+          "label": "Kontak publik",
+          "text": "bila tipe aktif lebih dari satu, pengunjung memilih Jenis permintaan; field berubah dinamis. Consent checkbox wajib, UTM dari URL (utm_source/medium/campaign/content/term) tersimpan di lead."
+        },
+        {
+          "label": "Proteksi",
+          "text": "kode tidak bisa diubah setelah dibuat; tipe yang sudah dipakai lead tidak bisa dihapus (409) — ubah status ke INACTIVE agar berhenti menerima kiriman."
+        }
+      ],
+      "callouts": [
+        {
+          "tone": "warning",
+          "title": "Hapus tipe berisiko",
+          "text": "Tipe yang sudah memiliki lead akan ditolak saat dihapus. Nonaktifkan saja agar data lead lama tetap utuh."
+        },
+        {
+          "tone": "tip",
+          "title": "Validasi field",
+          "text": "Dropdown/checkbox multi wajib punya minimal satu option unik; key harus unik; min selections tidak boleh melebihi jumlah option. Required field/option divalidasi ulang di backend saat visitor submit."
+        }
+      ],
+      "shortTitle": "Lead types",
+      "flows": [
+        {
+          "name": "Buat tipe formulir baru",
+          "steps": [
+            "Inbox → Lead types",
+            "New lead type",
+            "Isi code, nama, deskripsi, status",
+            "Tambah field (key, label, type, required, options)",
+            "Cek preview → Create lead type",
+            "Formulir publik /en|/id/contact menampilkan pilihan tipe baru"
+          ]
+        }
+      ],
+      "impact": [
+        {
+          "action": "Buat/ubah tipe ACTIVE",
+          "result": "Formulir Contact publik berubah setelah revalidate; visitor bisa memilih tipe dan submit dengan field dinamis."
+        },
+        {
+          "action": "Ubah status ke INACTIVE",
+          "result": "Tipe hilang dari formulir publik dan kiriman baru ditolak; lead lama tetap tersimpan."
+        },
+        {
+          "action": "Hapus tipe",
+          "result": "Permanen bila belum ada lead; bila sudah dipakai, backend menolak dan menyarankan INACTIVE."
+        }
+      ]
+    },
+    {
       "id": "media",
       "title": "Media — Pustaka Gambar",
       "icon": "media",
@@ -465,7 +645,19 @@
         },
         {
           "label": "Daftar file",
-          "text": "pratinjau gambar, ukuran file, tautan Open untuk membuka URL file di tab baru, dan tombol Delete."
+          "text": "pratinjau gambar, ukuran file, badge folder, alt text, tag, tautan Open, tombol Copy URL (menyalin URL publik absolut), Edit details, dan tombol Delete."
+        },
+        {
+          "label": "Edit details (alt/folder/tags)",
+          "text": "klik Edit details di kartu file untuk mengisi Alt text (maks 255, dipakai sebagai teks alternatif gambar), Folder (maks 100, default general), dan Tags dipisah koma (maks 10 tag, masing-masing 30 karakter). Simpan → data & daftar langsung berubah."
+        },
+        {
+          "label": "Search & filter folder",
+          "text": "kotak Search mencocokkan nama file, alt text, atau folder; dropdown folder memfilter media berdasarkan folder (pilihan folder diambil dari media yang ada). Reset menghapus filter."
+        },
+        {
+          "label": "Copy URL",
+          "text": "tombol Copy URL menyalin URL publik absolut file (mis. https://sigma-talenta.com/uploads/... atau URL R2) ke clipboard; tempel ke field gambar mana pun."
         },
         {
           "label": "Dipakai di mana",
@@ -477,6 +669,11 @@
           "tone": "warning",
           "title": "Hapus media berisiko",
           "text": "Jika file dihapus, gambar yang memakai URL tersebut di artikel, klien, tim, atau brand akan rusak. Periksa dulu sebelum menghapus."
+        },
+        {
+          "tone": "tip",
+          "title": "Alt text membantu aksesibilitas & pencarian",
+          "text": "Isi alt text yang deskriptif agar gambar punya teks alternatif dan mudah ditemukan lewat Search. Gunakan folder yang konsisten (mis. articles, clients, team, brands) supaya filter folder rapi."
         }
       ],
       "shortTitle": "Media",
@@ -489,12 +686,30 @@
             "Pilih dari form artikel/klien/tim/brand",
             "Save → gambar tampil di situs"
           ]
+        },
+        {
+          "name": "Rapikan metadata & salin URL",
+          "steps": [
+            "Media → klik Edit details pada kartu file",
+            "Isi Alt text, Folder, dan Tags",
+            "Save details → data & daftar berubah",
+            "Cari atau filter folder untuk menemukan file",
+            "Klik Copy URL → tempel ke field gambar"
+          ]
         }
       ],
       "impact": [
         {
           "action": "Upload file",
-          "result": "Tersedia di Media library dan bisa dipakai di artikel, logo klien, foto tim, atau gambar brand (maks 10 MB per file)."
+          "result": "Tersedia di Media library dengan folder default general dan alt text kosong; bisa dipakai di artikel, logo klien, foto tim, atau gambar brand (maks 10 MB per file)."
+        },
+        {
+          "action": "Simpan Alt text / Folder / Tags",
+          "result": "Data media berubah dan langsung tampil di daftar admin; nama file, alt text, dan folder bisa dicari, folder bisa difilter, dan perubahan tercatat di audit sebagai UPDATE Media."
+        },
+        {
+          "action": "Copy URL",
+          "result": "URL publik absolut file tersalin ke clipboard; tempel di field gambar artikel, cover, OG image, atau brand."
         },
         {
           "action": "Hapus file",
